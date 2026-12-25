@@ -70,6 +70,10 @@ static radio_settings_t shared_settings;	// the published copy, under view_lock
 // settings are the ones in force soon, so radio_get_settings answers with them. While taken lags sent, the radio task
 // has settings to take in: it looks on every pass, so a full request queue can't lose them
 static uint32_t settings_sent, settings_taken, settings_published;
+#if CONFIG_REPEATER_LIST
+static radio_try_t pending_try;
+static bool try_pending;
+#endif
 static radio_view_t shared_view;	// the published copy, under view_lock
 #if CONFIG_SATELLITE_TLE
 static radio_satellite_view_t shared_satellite_view;
@@ -378,6 +382,14 @@ static void radio_task(void *arg)
 					xSemaphoreGive(view_lock);
 					if (radio_ysf_wx_arm(wcmd, warg, text))
 						radio_sm_request(&sm, &req, hal_millis());
+#endif
+				#if CONFIG_REPEATER_LIST
+				} else if (req.type == RREQ_TRY) {
+					static radio_try_t t;
+					xSemaphoreTake(view_lock, portMAX_DELAY);
+					t = pending_try; try_pending = false;
+					xSemaphoreGive(view_lock);
+					(void)radio_sm_try(&sm, &t, hal_millis());
 #endif
 				} else if (req.type == RREQ_SETTINGS) {
 					apply_pending_settings();
@@ -744,6 +756,22 @@ void radio_req_zone(uint16_t index) { post(RREQ_ZONE, index, 0); }
 void radio_req_vfo(bool on) { post(RREQ_VFO, on, 0); }
 void radio_req_vfo_step(int8_t dir) { post(RREQ_VFO_STEP, dir, 0); }
 void radio_req_vfo_copy(void) { post(RREQ_VFO_COPY, 0, 0); }
+#if CONFIG_REPEATER_LIST
+bool radio_req_try(const radio_try_t *t)
+{
+	static const radio_req_t req = { .type = RREQ_TRY };
+	if (requests == NULL || view_lock == NULL || t == NULL)
+		return false;
+	xSemaphoreTake(view_lock, portMAX_DELAY);
+	pending_try = *t;	// a second try before the first is taken replaces it
+	bool sent = try_pending || send(&req, 0);
+	try_pending = sent;
+	xSemaphoreGive(view_lock);
+	return sent;
+}
+void radio_req_try_end(void) { post(RREQ_TRY_END, 0, 0); }
+#endif
+
 #if CONFIG_SATELLITE_TLE
 bool radio_req_satellite_tracking(bool enabled, uint8_t record_index)
 {

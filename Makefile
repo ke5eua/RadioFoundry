@@ -168,6 +168,9 @@ endif
 ifeq ($(CONFIG_APRS),y)
 CORE_DIRS += core/aprs
 endif
+ifeq ($(CONFIG_ACARS),y)
+CORE_DIRS += core/acars
+endif
 ifeq ($(CONFIG_AIR),y)
 CORE_DIRS += core/air core/fec
 endif

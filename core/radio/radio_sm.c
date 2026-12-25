@@ -8,6 +8,9 @@
 #include "board.h"
 #include "radio/voice_gain.h"
 #include "radio/radio_sm.h"
+#if CONFIG_ACARS
+#include "acars/acars.h"
+#endif
 #include "radio/tones.h"
 #include "settings/settings.h"
 #include "config.h"
@@ -6686,6 +6689,12 @@ static void aprs_poll(radio_sm_t *sm, uint32_t now_ms)
 	r.fm_rx = sm->aprs_phase == APRS_RF_OFF && sm->view.ch.mode == RADIO_MODE_FM && !sm->hotspot &&
 		  sm->view.state != RS_TX;
 	r.rx_hz = sm->view.ch.rx_hz;
+#if CONFIG_ACARS
+	r.acars_rx = sm->aprs_phase == APRS_RF_OFF && sm->view.am && !sm->view.am_fault &&
+		sm->view.ch.mode == RADIO_MODE_FM && sm->view.state != RS_TX && !sm->view.scan &&
+		!sm->hotspot && !BENCH_HELD(sm) && acars_frequency(r.rx_hz);
+	if (r.acars_rx) { r.can_rf = false; r.fm_rx = false; }
+#endif
 #endif
 #if CONFIG_DMR
 	// Dual watch: only on the selected channel, the one PTT and the beacon belong to, not the other it looks at
@@ -8635,6 +8644,9 @@ static void select_position(radio_sm_t *sm, uint16_t zi, uint16_t number, uint16
 // Note the position and the VFO in the settings (saved later, when they rest; settings_end only marks changes)
 static void persist(radio_sm_t *sm, uint32_t now_ms)
 {
+#if CONFIG_REPEATER_LIST
+	if (sm->view.trying) return;
+#endif
 	if (sm->hotspot) {
 		return;		// the hotspot's frequencies are the host's, not the radio's
 	}
@@ -9245,6 +9257,9 @@ static bool detour_return(radio_sm_t *sm, uint8_t why, uint32_t now_ms)
 	}
 #endif
 	d->armed = false;
+#if CONFIG_REPEATER_LIST
+	sm->view.trying = false;
+#endif
 	d->returning = false;
 	d->why = sm->detour_why;
 	d->ms = now_ms - sm->detour_ms;
@@ -9252,6 +9267,78 @@ static bool detour_return(radio_sm_t *sm, uint8_t why, uint32_t now_ms)
 	changed(sm);
 	return true;
 }
+
+#if CONFIG_REPEATER_LIST
+bool radio_sm_try(radio_sm_t *sm, const radio_try_t *t, uint32_t now_ms)
+{
+	if (!VFO_AVAILABLE || sm->ptt || sm->view.state == RS_TX || sm->hotspot || BENCH_HELD(sm) || sm->view.scan != 0 ||
+	    !board_in_band(t->ch.rx_hz, false) || (t->ch.tx_hz != 0 && !board_in_band(t->ch.tx_hz, false))) {
+		return false;
+	}
+	if ((t->ch.mode == RADIO_MODE_P25 && !p25_ok()) ||
+	    (t->ch.mode == RADIO_MODE_NXDN && !nxdn_ok()) ||
+	    (t->ch.mode == RADIO_MODE_YSF && !ysf_ok())) return false;
+	#if CONFIG_SATELLITE_TLE
+	if (sm->satellite_session || sm->satellite_pending) return false;
+#endif
+	if (sm->view.detour.armed && (!sm->view.trying || sm->view.detour.returning)) return false;
+	if (!sm->view.detour.armed && !settings_flush()) return false;
+	detour_mark(sm, 30u * 60u * 1000u, now_ms);
+	if (!sm->view.detour.armed) return false;
+#if CONFIG_P25
+	radio_p25_settings_t ps = sm->detour.p25;
+	if (t->ch.mode == RADIO_MODE_P25) {
+		ps.rx_nac = t->nac ? t->nac : P25_NAC_ANY;
+		ps.tx_nac = t->nac && t->nac < P25_NAC_ANY ? t->nac : P25_NAC_DEFAULT;
+		ps.talkaround = RADIO_P25_TA_AUTO;
+		ps.rx_tgid = 0; ps.tx_dst = 9; ps.unit_call = false;
+	}
+	radio_p25_set_settings(&ps);
+#endif
+#if CONFIG_NXDN
+	radio_nxdn_settings_t ns = sm->detour.nxdn;
+	if (t->ch.mode == RADIO_MODE_NXDN) {
+		ns.rx_ran = t->rx_code;
+		ns.tx_ran = t->tx_code;
+		ns.rate9600 = t->rate9600;
+		ns.rx_gid = 0; ns.tx_dst = 9; ns.unit_call = false;
+		ns.emergency = false;
+	}
+	radio_nxdn_set_settings(&ns);
+#endif
+#if CONFIG_YSF
+	radio_ysf_settings_t ys = sm->detour.ysf;
+	if (t->ch.mode == RADIO_MODE_YSF) {
+		ys.rx_dgid = t->rx_code;
+		ys.tx_dgid = t->tx_code;
+		ys.tx_vw = t->ysf_vw; ys.temp_chan = 0;
+	}
+	radio_ysf_set_settings(&ys);
+#endif
+	channel_t *v = &sm->vfo_ch;
+	*v = t->ch;
+	v->kind = CODEPLUG_KIND_NONE;
+	v->system = CODEPLUG_SYSTEM_NONE;
+	if (v->tx_hz == 0) {
+		v->tx_hz = v->rx_hz;
+	}
+	if (v->timeslot != 1 && v->timeslot != 2) {
+		v->timeslot = 2;
+	}
+	sm->vfo_seeded = true;
+	sm->vfo_talk_id = t->talk != 0 ? t->talk : 9;
+	sm->vfo_talk_private = false;
+	if (t->ch.tx_hz == 0 || !board_in_band(v->tx_hz, true)) v->rx_only = true;
+	sm->view.trying = true;
+	enter_vfo(sm, now_ms);
+	// load_vfo names the VFO "VFO"; Home shows the repeater's call while trying
+	memcpy(sm->view.ch.name, t->ch.name, sizeof(sm->view.ch.name));
+	sm->view.ch.name[sizeof(sm->view.ch.name) - 1u] = '\0';
+	changed(sm);
+	return true;
+}
+
+#endif
 
 // While armed: the summary's counters, the backstop, a return that waits for a transmission's end
 static void detour_poll(radio_sm_t *sm, uint32_t now_ms)
@@ -10361,6 +10448,17 @@ static void bench_request(radio_sm_t *sm, const radio_req_t *req, uint32_t now_m
 void radio_sm_request(radio_sm_t *sm, const radio_req_t *req, uint32_t now_ms)
 {
 	sm->led_now = now_ms;
+#if CONFIG_REPEATER_LIST
+	if (req->type == RREQ_TRY_END || (sm->view.trying &&
+	    (req->type == RREQ_CH_STEP || req->type == RREQ_VFO_STEP || req->type == RREQ_VFO ||
+	     req->type == RREQ_ZONE || req->type == RREQ_ZONE_POS || req->type == RREQ_VFO_SET ||
+	     req->type == RREQ_VFO_TX || req->type == RREQ_MODE || req->type == RREQ_RELOAD ||
+	     req->type == RREQ_VFO_COPY || req->type == RREQ_SCAN || req->type == RREQ_SCAN_VFO ||
+	     req->type == RREQ_DUAL || req->type == RREQ_SATELLITE_TRACK))) {
+		if (sm->view.trying) detour_return(sm, RADIO_DETOUR_WHY_ASKED, now_ms);
+		return;
+	}
+#endif
 	uint8_t flags = req->type < RREQ_COUNT ? req_flags[req->type] : 0;
 	if ((flags & (RQ_ALERT | RQ_KEEP_APRS)) == 0) {
 		aprs_rf_abort(sm, now_ms);	// the user does something: an APRS transmission gives way
@@ -11003,6 +11101,9 @@ void radio_sm_poll(radio_sm_t *sm, uint32_t now_ms)
 	// codeplug_serial() before zone_edit_busy(): a zone write that moved indexes has its log entry by then
 	if ((sm->reload_pending || codeplug_serial() != sm->codeplug_serial || ZONES_MOVED(sm)) && !ZONE_WRITE_BUSY() &&
 	    !sm->hotspot && !BENCH_HELD(sm) && !sm->ptt && sm->view.state != RS_TX) {
+#if CONFIG_REPEATER_LIST
+		if (sm->view.trying) detour_return(sm, RADIO_DETOUR_WHY_ASKED, now_ms);
+#endif
 		reload(sm, now_ms);
 		persist(sm, now_ms);
 	}

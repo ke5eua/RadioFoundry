@@ -510,7 +510,7 @@ radioCoreTestAir: $(RCAIR) $(wildcard $(CORE)/radio/*.h) $(wildcard $(CORE)/dmr/
                   $(CORE)/ui/ui_svc.h $(wildcard $(CORE)/nxdn/*.h) $(wildcard $(CORE)/p25/*.h) $(wildcard $(CORE)/ysf/*.h) \
                   $(wildcard $(CORE)/air/*.h) $(wildcard $(CORE)/dmr/ambe/*.h)
 	$(CC) $(CFLAGS) $(CORE_HAL) -I. -DDMR_RX_TRACE=0 -DCONFIG_DMR_IP_GATEWAY=0 -DCONFIG_SFR=1 -DCONFIG_APRS=0 \
-		-DCONFIG_P25=1 -DCONFIG_NXDN=1 -DCONFIG_NXDN_SCRAMBLER=1 -DCONFIG_YSF=1 -DCONFIG_AIR_RAW=1 -DCONFIG_RADIO_DETOUR=1 \
+		-DCONFIG_P25=1 -DCONFIG_NXDN=1 -DCONFIG_NXDN_SCRAMBLER=1 -DCONFIG_YSF=1 -DCONFIG_AIR_RAW=1 -DCONFIG_RADIO_DETOUR=1 -DCONFIG_REPEATER_LIST=1 \
 		-o $@ $(RCAIR) -lm
 # The same with a modem that plays the voice itself (play hooks): an NXDN and a YSF call's frames go to it, and the
 # board's speaker path opens for the call
@@ -2619,3 +2619,26 @@ run: run-hrc-pcm
 run-hrc-pcm: hrc7000PcmTest
 	./hrc7000PcmTest
 .PHONY: run-hrc-pcm
+
+TESTS += rptListTest acarsTest
+rptListTest: rptListTest.c $(CORE)/codeplug/rpt_list.c $(CORE)/aprs/aprs_fmt.c sim/sim_flash.c
+	$(CC) $(CFLAGS) -I$(ROOT)/hal -I. -Wshadow -DCONFIG_REPEATER_LIST=1 -o $@ $^ -lm
+acarsTest: acarsTest.c $(CORE)/acars/acars.c
+	$(CC) $(CFLAGS) -I$(ROOT)/hal -I. -Wshadow -o $@ $^ -lm
+
+TESTS += aprsRadioAcarsTest
+aprsRadioAcarsTest: $(APRSRT) $(CORE)/acars/acars.c $(CORE)/acars/acars_rx.c
+	$(CC) $(CFLAGS) $(CORE_HAL) -I. $(FMONLY) -DCONFIG_ACARS=1 -o $@ $^ -lm
+
+# Targeted UI integration build of the otherwise optional RF tools.
+PORT_UI := $(UIAPP) $(CORE)/codeplug/rpt_list.c $(CORE)/aprs/aprs_fmt.c $(CORE)/ui/ui_rpt.c $(CORE)/ui/ui_acars.c $(CORE)/acars/acars.c sim/sim_repeaters.c
+uiFlowTestPort: uiFlowTest.c $(PORT_UI) $(UIDEPS)
+	$(CC) $(UIFLAGS) -DCONFIG_REPEATER_LIST=1 -DCONFIG_ACARS=1 -o $@ uiFlowTest.c $(PORT_UI) -lm -lz
+run: run-radiofoundry-port
+run-radiofoundry-port: rptListTest acarsTest aprsRadioAcarsTest uiFlowTestPort db25dSpeakerRouteTest
+	./acarsTest
+	./aprsRadioAcarsTest
+	./db25dSpeakerRouteTest
+	./uiFlowTestPort --port
+	python3 rptlistToolTest.py
+.PHONY: run-radiofoundry-port

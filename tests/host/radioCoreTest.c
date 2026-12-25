@@ -15826,6 +15826,36 @@ static void test_detour(void)
 	req(RREQ_SCAN, RSCAN_STOP);
 	run(50);
 
+#if CONFIG_REPEATER_LIST
+	CHECK(settings_flush());
+	const uint32_t home_rx = sm.view.ch.rx_hz, home_tx = sm.view.ch.tx_hz;
+	const uint16_t home_ch = sm.view.channel_number;
+	radio_try_t try = {0};
+	try.ch = chans[4];
+	try.ch.mode = RADIO_MODE_FM;
+	try.ch.rx_hz = 146940000u;
+	try.ch.tx_hz = 146340000u;
+	try.ch.tx_tone = (subtone_t){TONE_CTCSS, 1000};
+	try.ch.rx_only = false;
+	strcpy(try.ch.name, "TEST-RPT");
+	CHECK(radio_sm_try(&sm, &try, now));
+	CHECK(sm.view.trying && sm.view.vfo && sm.view.ch.rx_hz == try.ch.rx_hz &&
+	      sm.view.ch.tx_hz == try.ch.tx_hz && sm.view.ch.tx_tone.value == 1000 && !sm.view.ch.rx_only);
+	CHECK(settings_held());
+	req(RREQ_VFO_STEP, 1);
+	CHECK(!sm.view.trying && !settings_held() && sm.view.channel_number == home_ch &&
+	      sm.view.ch.rx_hz == home_rx && sm.view.ch.tx_hz == home_tx);
+	try.ch.tx_hz = 0;
+	CHECK(radio_sm_try(&sm, &try, now));
+	CHECK(sm.view.ch.rx_only);
+	int tx_before = hw.tx_calls;
+	req(RREQ_PTT, 1);
+	CHECK(sm.view.state != RS_TX && hw.tx_calls == tx_before);
+	req(RREQ_PTT, 0);
+	req(RREQ_TRY_END, 0);
+	CHECK(!sm.view.trying && sm.view.ch.rx_hz == home_rx && !settings_held());
+#endif
+
 	sim_flash.map = NULL;
 	storage_init();
 	settings_init();

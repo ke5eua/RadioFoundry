@@ -224,7 +224,13 @@ def put(link, blocks, header=None):
     of iddb-compact.md 4.3: the header block first with its header erased (from here the radio has no database), the
     others, the header block last. A session cut short leaves no database, never a mix. Returns the blocks written"""
     import cps_fast
-    header = header_addr(link.info()["flash_start"]) if header is None else header
+    info = link.info()
+    # Preserve the repeater directory on full flash maps, including when using older firmware.
+    base, end = info.get("base"), info.get("end")
+    if (base, end) in ((0, 0x1120000), (0x700000, 0x800000)):
+        if any(a + len(data) > end - 0x20000 for a, data in blocks.items()):
+            raise ValueError("DMR ID database would overlap the nearby repeater directory")
+    header = header_addr(info["flash_start"]) if header is None else header
     if header not in blocks:
         raise ValueError(f"the blocks don't hold the header block {header:#x}")
     sums = link.sums(sorted(blocks))

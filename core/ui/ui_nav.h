@@ -57,6 +57,12 @@ typedef enum {
 #if CONFIG_BENCH_DIAG && CONFIG_P25 && CONFIG_UI_SETTINGS
 	SCR_P25_TEST,
 #endif
+	#if CONFIG_REPEATER_LIST
+	SCR_REPEATERS, SCR_RPT_INFO,
+#endif
+#if CONFIG_ACARS
+	SCR_ACARS, SCR_ACARS_FREQ, SCR_ACARS_MESSAGE,
+#endif
 	SCR_COUNT
 } ui_scr_t;
 
@@ -151,6 +157,14 @@ void ui_rooms_open(void);
 void ui_menus_text(char *target, uint8_t max, void (*done)(void));
 #endif
 extern const ui_scr_def_t *const ui_scr[SCR_COUNT];
+#if CONFIG_REPEATER_LIST
+extern const ui_scr_def_t ui_rpt_list_screen, ui_rpt_info_screen;
+void ui_rpt_reset(void);
+#endif
+#if CONFIG_ACARS
+extern const ui_scr_def_t ui_acars_screen, ui_acars_freq_screen, ui_acars_message_screen;
+void ui_acars_tick(uint32_t now_ms);
+#endif
 extern ui_state_t ui_st;
 extern ui_target_t ui_target;		// the target of SCR_ACTIONS / SCR_COMPOSE
 // The screens' one zone record for reading a zone and being done with it (a zone is too big for the UI task's stack,

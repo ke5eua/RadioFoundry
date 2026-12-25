@@ -88,6 +88,11 @@ typedef struct {
 	uint8_t nmsg;
 	aprs_dedup_t dedup_gate, dedup_digi, dedup_is;
 	afsk_demod_t demod;
+
+#if CONFIG_ACARS
+	bool acars_running;
+	uint32_t acars_hz, acars_lost;
+#endif
 	bool rx_running;
 	uint16_t rx_peak;
 	uint32_t rx_start_fails, rx_retry_ms;	// starts the board refused; the next try (RX_RETRY_MS later)

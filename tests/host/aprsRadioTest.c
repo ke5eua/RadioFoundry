@@ -11,6 +11,9 @@
 #include "radio/radio_sm.h"
 #include "settings/settings.h"
 #include "aprs/aprs.h"
+#if CONFIG_ACARS
+#include "acars/acars_rx.h"
+#endif
 #include "aprs/aprs_host.h"
 #include "aprs/aprs_beacon.h"
 #include "aprs/aprs_fmt.h"
@@ -2446,6 +2449,44 @@ static uint16_t b_rx_read(int16_t *buf, uint16_t max)
 	return k;
 }
 
+#if CONFIG_ACARS
+static uint32_t acars_test_lost;
+static void b_stats(uint32_t *blocks, uint32_t *lost) { *blocks = 0; *lost = acars_test_lost; }
+
+static void test_acars_capture_owner(void)
+{
+	hal_afsk_t saved = fake_afsk;
+	fake_afsk = (hal_afsk_t){ .rx_rate_hz = 8000, .rx_start = b_rx_start,
+		.rx_read = b_rx_read, .rx_stop = b_rx_stop, .rx_stats = b_stats };
+	memset(&brx, 0, sizeof brx);
+	reset();
+	int stops_before = brx.stops;
+	static const int16_t samples[] = { 0, -1200, 10000, -32768, 2000 };
+	brx.s = samples;
+	brx.n = sizeof samples / sizeof samples[0];
+	aprs_radio_t r = { .acars_rx = true, .rx_hz = 131550000u };
+	aprs_tick(&r, now);
+	acars_view_t v;
+	acars_rx_view(&v);
+	CHECK(v.active && v.hz == r.rx_hz && v.samples == brx.n && v.peak == 32768);
+	CHECK(aprs_rx_listening() && brx.starts == 1 && hw.tx_calls == 0);
+	acars_test_lost++;
+	aprs_tick(&r, now + 25);
+	acars_rx_view(&v);
+	CHECK(v.gaps == 1 && v.valid == 0);
+	r.rx_hz = 131475000u;
+	aprs_tick(&r, now + 50);
+	acars_rx_view(&v);
+	CHECK(v.active && v.hz == r.rx_hz && v.samples == 0 && v.gaps == 0);
+	CHECK(brx.starts == 3 && brx.stops == stops_before + 2);
+	r.rx_hz = 146520000u;
+	aprs_tick(&r, now + 75);
+	acars_rx_view(&v);
+	CHECK(!v.active && !aprs_rx_listening() && brx.stops == stops_before + 3 && hw.tx_calls == 0);
+	fake_afsk = saved;
+}
+#endif
+
 static void test_rx_board_only(void)
 {
 	hal_afsk_t saved = fake_afsk;
@@ -2763,6 +2804,9 @@ int main(void)
 	test_rx_release_on_retune();
 	test_mute();
 	test_aprs_squelch_hold();
+#if CONFIG_ACARS
+	test_acars_capture_owner();
+#endif
 	test_rx_board_only();
 	test_rx_board_frames();
 	test_station_lookup();

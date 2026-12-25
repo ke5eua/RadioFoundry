@@ -5,6 +5,7 @@
 // holding as many whole records as fit in 256 KB with the header, the rest from the start of area 2. With
 // CONFIG_IDDB_COMPACT also format C (docs/spec/iddb-compact.md): pages of records found through an index, names coded
 // through a dictionary.
+#include "codeplug/rpt_list.h"
 #include <string.h>
 #include "codeplug/dmr_iddb.h"
 #include "codeplug/codeplug.h"
@@ -71,6 +72,10 @@ static uint32_t room_end(void)
 	if (board.flash->map != NULL && board.flash->map->openfw_end < end) {
 		end = board.flash->map->openfw_end;
 	}
+	#if CONFIG_REPEATER_LIST
+	uint32_t rpt = rpt_list_base();
+	if (rpt && rpt < end) end = rpt;
+	#endif
 	return end;
 }
 

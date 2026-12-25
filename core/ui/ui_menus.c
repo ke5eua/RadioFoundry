@@ -6634,7 +6634,7 @@ void ui_crash_tick(uint32_t now_ms)
 
 // Every tool keeps its number on every radio and build, so a key path (OK 6 7: Diagnostics; tests/hil/test_ui.py and the
 // user guide) is the same everywhere. A build without diagnostics skips 7, and one without satellite skips 9.
-enum { T_SCAN, T_POSITION, T_HOTSPOT, T_USB_NET, T_SFR, T_ROAM, T_DIAG, T_APRS, T_SATELLITE, T_ZONE_OFFER, T_ROOMS, T_COUNT };
+enum { T_SCAN, T_POSITION, T_HOTSPOT, T_USB_NET, T_SFR, T_ROAM, T_DIAG, T_APRS, T_SATELLITE, T_ZONE_OFFER, T_ROOMS, T_REPEATERS, T_ACARS, T_COUNT };
 
 // A tool this build doesn't have is left out of the list
 static bool tool_shown(uint16_t i)
@@ -6644,7 +6644,8 @@ static bool tool_shown(uint16_t i)
 		return offer_waiting();	// 0 on the keypad: only while another radio's zone waits
 #endif
 	return (i != T_POSITION || CONFIG_GPS) && (i != T_DIAG || CONFIG_DIAG) && i != T_ZONE_OFFER &&
-	       (i != T_SATELLITE || CONFIG_SATELLITE_TLE) && (i != T_ROOMS || CONFIG_YSF);
+	       (i != T_SATELLITE || CONFIG_SATELLITE_TLE) && (i != T_ROOMS || CONFIG_YSF) &&
+	       (i != T_REPEATERS || CONFIG_REPEATER_LIST) && (i != T_ACARS || CONFIG_ACARS);
 }
 
 static uint16_t tools_last;	// the highest tool's number, found on each count (the list counts before the hint)
@@ -6691,7 +6692,7 @@ static void tools_item(uint16_t row, ui_item_t *it)
 					 TRN(TOOLS_ROW_USB_NETWORK, "USB network"), TRN(TOOLS_ROW_SFR, "Single-freq repeater"),
 					 TRN(TITLE_ROAMING, "Roaming"), TRN(TITLE_DIAGNOSTICS, "Diagnostics"), TRX(WORD_APRS, "APRS"),
 					 TRN(SATELLITE_2, "Satellite"), TRN(TOOLS_ROW_SHARES_RECEIVED, "Zones/Chs Received"),
-					 TRN(WX_TITLE, "Rooms") };
+					 TRN(WX_TITLE, "Rooms"), TRN(TITLE_REPEATERS, "Repeaters"), TRN(ACARS_TITLE, "ACARS RX") };
 	uint16_t i = tools_row(row);
 	if (i >= T_COUNT)
 		return;
@@ -6707,7 +6708,7 @@ static void tools_item(uint16_t row, ui_item_t *it)
 #endif
 	}
 #endif
-	item_num(it, num);
+	if (i != T_REPEATERS && i != T_ACARS) item_num(it, num);
 	sbuf_t b;
 	sb_init(&b, it->value, sizeof it->value);
 	switch (i) {
@@ -6799,6 +6800,12 @@ static void tools_select(uint16_t row, bool hold)
 	case T_SATELLITE: ui_push(SCR_SATELLITE_PASSES, 0); break;
 #if CONFIG_YSF
 	case T_ROOMS: ui_rooms_open(); break;
+#endif
+#if CONFIG_REPEATER_LIST
+	case T_REPEATERS: ui_push(SCR_REPEATERS, 0); break;
+#endif
+#if CONFIG_ACARS
+	case T_ACARS: ui_push(SCR_ACARS, 0); break;
 #endif
 	default: break;
 	}
@@ -7075,6 +7082,13 @@ static const tr_id_t n_sigout_local[] = { TRN(VALUE_DEFAULT, "Default"), TRN(VAL
 #define LIST(nm, syn_, sid, v, nms) { nm, syn_, ST_LIST, sid, sizeof v / sizeof v[0], { .values = v, .names = nms } }
 #define ACTION(nm, syn_, a) { nm, syn_, ST_ACTION, a, 0, { { 0, 0, 0, NULL } } }
 
+#if CONFIG_SPEAKER_SELECT
+static const int16_t v_audio_output[] = { 0, 1 };
+static const tr_id_t n_audio_output[] = {
+	TRN(SET_VALUE_AUDIO_BUILT_IN, "Built-in"), TRN(SET_VALUE_AUDIO_HAND_MIC, "Hand mic"),
+};
+#endif
+
 static const set_item_t s_sound[] = {
 	NUMBER(TRN(TITLE_VOLUME, "Volume"), "speaker loudness", UI_SET_VOLUME, 0, RADIO_VOLUME_MAX, 1, NULL),
 	TOGGLE(TRN(SET_LABEL_KEY_TONES, "Key tones"), "beep", UI_SET_KEY_TONES),
@@ -7092,8 +7106,8 @@ static const set_item_t s_sound[] = {
 	TOGGLE(TRN(SET_LABEL_VIBRATE, "Vibrate"), "vibration motor silent", UI_SET_VIBRATE),
 #endif
 #if CONFIG_SPEAKER_SELECT
-	TOGGLE(TRN(SET_LABEL_HANDSET_SPK, "Hand mic speaker"), "speaker mic handset hand microphone external",
-	       UI_SET_HANDSET_SPK),
+	LIST(TRN(SET_LABEL_HANDSET_SPK, "Audio output"), "speaker mic handset hand microphone",
+	     UI_SET_HANDSET_SPK, v_audio_output, n_audio_output),
 #endif
 };
 #if CONFIG_SIG_TONES
@@ -8591,6 +8605,12 @@ const ui_scr_def_t *const ui_scr[SCR_COUNT] = {
 	[SCR_MESSAGES] = &messages_screen, [SCR_MESSAGE] = &message_screen, [SCR_COMPOSE] = &compose_screen,
 	[SCR_MESSAGE_READ] = &message_read_screen,
 	[SCR_RECENT] = &recent_screen, [SCR_ZONES] = &channels_screen, [SCR_ZONE] = &zone_screen,
+	#if CONFIG_REPEATER_LIST
+	[SCR_REPEATERS] = &ui_rpt_list_screen, [SCR_RPT_INFO] = &ui_rpt_info_screen,
+#endif
+#if CONFIG_ACARS
+	[SCR_ACARS] = &ui_acars_screen, [SCR_ACARS_FREQ] = &ui_acars_freq_screen, [SCR_ACARS_MESSAGE] = &ui_acars_message_screen,
+#endif
 	[SCR_TOOLS] = &tools_screen, [SCR_SETTINGS] = &settings_screen, [SCR_GROUP] = &group_screen,
 	[SCR_PICKER] = &picker_screen, [SCR_INFO] = &info_screen, [SCR_CONFIRM] = &confirm_screen,
 #if CONFIG_DMR_TRUNK

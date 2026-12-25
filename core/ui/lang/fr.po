@@ -102,6 +102,96 @@ msgctxt "PART_AGO"
 msgid " ago"
 msgstr " il y a"
 
+#: core/ui/ui_acars.c
+msgctxt "ACARS_RX_CAPTURING"
+msgid "AM RX only - capturing"
+msgstr "RX AM - capture"
+
+#: core/ui/ui_acars.c
+msgctxt "ACARS_RX_WAITING"
+msgid "Select an ACARS frequency"
+msgstr "Choisir fréquence ACARS"
+
+#: core/ui/ui_acars.c
+msgctxt "ACARS_RX_FREQUENCY"
+msgid "Frequency"
+msgstr "Fréquence"
+
+#: core/ui/ui_acars.c
+msgctxt "ACARS_RX_SELECT"
+msgid "Select"
+msgstr "Choisir"
+
+#: core/ui/ui_acars.c
+msgctxt "ACARS_RX_VALID"
+msgid "CRC-valid messages"
+msgstr "Messages CRC valides"
+
+#: core/ui/ui_acars.c
+msgctxt "ACARS_RX_LEVEL"
+msgid "Audio peak"
+msgstr "Crête audio"
+
+#: core/ui/ui_acars.c
+msgctxt "ACARS_RX_SAMPLES"
+msgid "PCM samples"
+msgstr "Échantillons PCM"
+
+#: core/ui/ui_acars.c
+msgctxt "ACARS_RX_GAPS"
+msgid "Capture gaps"
+msgstr "Pertes de capture"
+
+#: core/ui/ui_acars.c core/ui/ui_menus.c
+msgctxt "ACARS_TITLE"
+msgid "ACARS RX"
+msgstr "RX ACARS"
+
+#: core/ui/ui_acars.c
+msgctxt "HINT_SELECT_BACK"
+msgid "Select  Back"
+msgstr "Choisir  Retour"
+
+#: core/ui/ui_acars.c
+msgctxt "ACARS_RX_ONLY"
+msgid "AM RX"
+msgstr "RX AM"
+
+#: core/ui/ui_acars.c
+msgctxt "ACARS_FREQ_TITLE"
+msgid "ACARS frequencies"
+msgstr "Fréquences ACARS"
+
+#: core/ui/ui_acars.c
+msgctxt "ACARS_REG"
+msgid "Aircraft"
+msgstr "Appareil"
+
+#: core/ui/ui_acars.c
+msgctxt "ACARS_FLIGHT"
+msgid "Flight"
+msgstr "Vol"
+
+#: core/ui/ui_acars.c
+msgctxt "ACARS_LABEL"
+msgid "Label"
+msgstr "Étiquette"
+
+#: core/ui/ui_acars.c
+msgctxt "ACARS_MSG_AGE"
+msgid "Received ago"
+msgstr "Reçu il y a"
+
+#: core/ui/ui_acars.c
+msgctxt "ACARS_MESSAGE_TITLE"
+msgid "ACARS message"
+msgstr "Message ACARS"
+
+#: core/ui/ui_acars.c core/ui/ui_aprs.c core/ui/ui_menus.c core/ui/ui_screens.c
+msgctxt "HINT_BACK"
+msgid "Back"
+msgstr "Retour"
+
 #: core/ui/ui_app.c core/ui/ui_screens.c
 msgctxt "HOME_HINT_MENU_QUICK"
 msgid "OK Menu  * Quick"
@@ -1056,11 +1146,6 @@ msgstr "Pas de RX APRS"
 msgctxt "APRS_TITLE_HEARD"
 msgid "Heard"
 msgstr "Entendu"
-
-#: core/ui/ui_aprs.c core/ui/ui_menus.c core/ui/ui_screens.c
-msgctxt "HINT_BACK"
-msgid "Back"
-msgstr "Retour"
 
 #: core/ui/ui_aprs.c
 msgctxt "APRS_EMPTY_NOTHING_HEARD"
@@ -2297,7 +2382,7 @@ msgctxt "TRUNK_WHY_SYSTEM_NOT_SET_UP"
 msgid "System not set up"
 msgstr "Système non configuré"
 
-#: core/ui/ui_menus.c
+#: core/ui/ui_menus.c core/ui/ui_rpt.c
 msgctxt "TOAST_CANT_SAVE_NOW"
 msgid "Couldn't save now: try again"
 msgstr "Erreur de sauvegarde"
@@ -2572,7 +2657,7 @@ msgctxt "CHAN_TOAST_NOT_IN_ANY_ZONE"
 msgid "Not in any zone: add it to one to use it"
 msgstr "Ajouter à une zone"
 
-#: core/ui/ui_menus.c core/ui/ui_svc_storage.c
+#: core/ui/ui_menus.c core/ui/ui_rpt.c core/ui/ui_svc_storage.c
 msgctxt "TOAST_NO_FREE_CHANNEL"
 msgid "No free channel"
 msgstr "Aucun canal libre"
@@ -2762,7 +2847,7 @@ msgctxt "TOAST_NAME_FIRST"
 msgid "Give it a name first"
 msgstr "Donner un nom d'abord"
 
-#: core/ui/ui_menus.c
+#: core/ui/ui_menus.c core/ui/ui_rpt.c
 msgctxt "CHAN_WHY_RX_OUTSIDE_BANDS"
 msgid "RX is outside the radio's bands"
 msgstr "RX hors bandes radio"
@@ -3978,6 +4063,11 @@ msgid "Rooms"
 msgstr "Salons"
 
 #: core/ui/ui_menus.c
+msgctxt "TITLE_REPEATERS"
+msgid "Repeaters"
+msgstr "Relais"
+
+#: core/ui/ui_menus.c
 msgctxt "WORD_DUAL_WATCH"
 msgid "Dual watch"
 msgstr "Double écoute"
@@ -4237,6 +4327,16 @@ msgctxt "SIG_VALUE_SPEAKER_AIR"
 msgid "Speaker + air"
 msgstr "HP + émission"
 
+#: core/ui/ui_menus.c
+msgctxt "SET_VALUE_AUDIO_BUILT_IN"
+msgid "Built-in"
+msgstr "Intégré"
+
+#: core/ui/ui_menus.c
+msgctxt "SET_VALUE_AUDIO_HAND_MIC"
+msgid "Hand mic"
+msgstr "Micro à main"
+
 #: core/ui/ui_menus.c core/ui/ui_screens.c
 msgctxt "TITLE_VOLUME"
 msgid "Volume"
@@ -4304,8 +4404,8 @@ msgstr "Vibration"
 
 #: core/ui/ui_menus.c
 msgctxt "SET_LABEL_HANDSET_SPK"
-msgid "Hand mic speaker"
-msgstr "Haut-parleur micro"
+msgid "Audio output"
+msgstr "Sortie audio"
 
 #: core/ui/ui_menus.c
 msgctxt "SIG_ROW_DMR_START_TONE"
@@ -5146,6 +5246,161 @@ msgstr "Salons"
 msgctxt "HINT_OK_CONNECT_BACK"
 msgid "OK connect  Back"
 msgstr "OK connecter  Retour"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_ROW_SEARCH"
+msgid "Search call or name"
+msgstr "Chercher indicatif ou nom"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_ROW_MODES"
+msgid "Modes"
+msgstr "Modes"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_VALUE_ALL"
+msgid "All"
+msgstr "Tous"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_ROW_END_TRY"
+msgid "End try"
+msgstr "Fin de l'essai"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_TOAST_TRY_ENDED"
+msgid "Back where you were"
+msgstr "Retour où vous étiez"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_BODY_NO_LIST"
+msgid "No repeater list. Load one with the CPS."
+msgstr "Aucune liste de relais. Chargez-la avec le CPS."
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_BODY_NONE_FOUND"
+msgid "No call sign or name has that text."
+msgstr "Aucun indicatif ni nom ne contient ce texte."
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_BODY_NO_FIX"
+msgid "No position yet: search by call or name."
+msgstr "Pas encore de position : cherchez par indicatif ou nom."
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_BODY_NONE_WITHIN"
+msgid "None within "
+msgstr "Aucun à moins de "
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_BODY_WITHIN"
+msgid "Nearest first, within "
+msgstr "Le plus proche d'abord, à moins de "
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_TITLE"
+msgid "Repeaters"
+msgstr "Relais"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_HINT_LIST"
+msgid "OK open  Back"
+msgstr "OK ouvrir  Retour"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_ROW_TRY"
+msgid "Try"
+msgstr "Essayer"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_ROW_ADD"
+msgid "Add to channels"
+msgstr "Ajouter aux canaux"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_ROW_MODE"
+msgid "Mode"
+msgstr "Mode"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_ROW_OUTPUT"
+msgid "Output"
+msgstr "Sortie"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_ROW_INPUT"
+msgid "Input"
+msgstr "Entrée"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_ROW_COLOR_CODE"
+msgid "Color code"
+msgstr "Code couleur"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_ROW_GATEWAY"
+msgid "Gateway"
+msgstr "Passerelle"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_ROW_TONE"
+msgid "Tone"
+msgstr "Tonalité"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_ROW_DISTANCE"
+msgid "Distance"
+msgstr "Distance"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_VALUE_OFF_AIR"
+msgid "Listed as off the air"
+msgstr "Indiqué hors service"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_VALUE_EXACT"
+msgid "Position: the site"
+msgstr "Position : le site"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_VALUE_APPROX"
+msgid "Position: the town"
+msgstr "Position : la ville"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_WHY_NO_MODE"
+msgid "This radio has none of its modes"
+msgstr "Cette radio n'a aucun de ses modes"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_WHY_BUSY"
+msgid "Not while transmitting"
+msgstr "Pas pendant l'émission"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_WHY_SCAN"
+msgid "Stop scanning first"
+msgstr "Arrêtez d'abord le balayage"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_TOAST_TRYING"
+msgid "Selecting; knob or End try returns"
+msgstr "Sélection; molette ou Fin essai pour revenir"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_TOAST_SAVED_AS"
+msgid "Saved as channel "
+msgstr "Enregistré comme canal "
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_TOAST_IN_ZONE"
+msgid " in "
+msgstr " dans "
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_HINT_INFO"
+msgid "OK pick  Back"
+msgstr "OK choisir  Retour"
 
 #: core/ui/ui_satellite.c
 msgctxt "SATELLITE_TLE_STALE"

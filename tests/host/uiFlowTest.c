@@ -2907,8 +2907,26 @@ static int check_satellite_path_endpoint_colors(void)
 }
 #endif
 
-int main(void)
+int main(int argc, char **argv)
 {
+#if CONFIG_ACARS && CONFIG_REPEATER_LIST
+	if (argc > 1 && strcmp(argv[1], "--port") == 0) {
+		static const flow_t port_flows[] = {
+			{ "Repeaters: open nearby list", "", "ok 6 up up ok", "screen=repeaters shows=Q1BOS", 5, false },
+			{ "Repeaters: details", "ok 6 up up ok", "down down ok", "screen=repeater shows=Try", 3, false },
+			{ "Repeaters: try", "ok 6 up up ok down down ok", "ok", "screen=home vfo=1", 1, false },
+			{ "ACARS: menu opens", "acars-sim", "ok 6 up ok", "screen=acars shows=ACARS_RX", 5, false },
+			{ "ACARS: presets", "acars-sim ok 6 up ok", "ok", "screen=acars-frequencies shows=131.550", 1, false },
+			{ "ACARS: tune", "acars-sim ok 6 up ok ok", "ok", "screen=acars freq=131550000", 1, false },
+			{ "ACARS: message", "acars-sim ok 6 up ok", "up ok", "screen=acars-message shows=Aircraft", 2, false },
+		};
+		for (size_t i = 0; i < sizeof(port_flows)/sizeof(port_flows[0]); i++)
+			run_flow(&port_flows[i], sim_geom_find("240x320"), SIM_MAP_K, "feature port");
+		printf("# %d feature flows run\n", flows_run);
+		return fails ? 1 : 0;
+	}
+#endif
+	(void)argc; (void)argv;
 	if (check_name_is_id() != 0)
 		return 1;
 #if CONFIG_SATELLITE_TLE

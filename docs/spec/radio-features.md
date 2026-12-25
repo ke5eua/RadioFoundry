@@ -700,7 +700,7 @@ beeps are mixed in, so beeps keep their level. 0 = as decoded. Tests: `imbeVoice
 ### 4.2a Speaker outputs (CONFIG_SPEAKER_SELECT)
 
 Some radios have a speaker besides the one in the body: a speaker microphone's, wired to the microphone connector.
-The body speaker always plays; the other is the user's to switch on beside it, in Settings > Sound > Hand mic speaker.
+Settings > Sound > Audio output selects either the built-in speaker or the hand microphone speaker.
 Which radios have one is in the [feature matrix](../feature-matrix.md).
 
 A board with one names it in `hal_radio_t.speaker_outputs`, a set of `SPK_OUT_*` bits, and switches the set in
@@ -714,10 +714,9 @@ A board with one names it in `hal_radio_t.speaker_outputs`, a set of `SPK_OUT_*`
 then left out of Settings (`UI_FEAT_SPEAKER_SELECT`). `radio_set_speaker_out(outputs)` masks the set to that one
 before handing it to the board, so a settings record written on a radio with more outputs, or by a later firmware,
 switches on nothing this board can drive. The UI applies the setting at start-up and on every change
-(`ui_svc_apply`), and the board drives its own pins from its speaker path, so a sound already playing moves without a
-gap.
+(`ui_svc_apply`), and the board drives its own pins from its speaker path, so a sound already playing moves to the selected output.
 
-The body speaker is never in the set: it is not the user's to switch off. How the board carries the audio to the
+Zero selects the body speaker; selecting the hand microphone switches the body speaker off. How the board carries the audio to the
 other speaker, and whether its amplifier is shared with the body speaker's, is the board's own business
 ([feature matrix](../feature-matrix.md) for which radios have one, and the radio's hardware page for its wiring).
 

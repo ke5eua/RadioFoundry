@@ -7,6 +7,9 @@
 #include "config.h"
 #if CONFIG_APRS_AFSK
 #include <string.h>
+#if CONFIG_ACARS
+#include "acars/acars_rx.h"
+#endif
 #include "aprs/aprs_int.h"
 #include "aprs/hdlc.h"
 #include "aprs/kiss.h"
@@ -1036,6 +1039,12 @@ void aprs_rx_release(void)
 #endif
 	}
 	aprs_s.rx_running = false;
+#if CONFIG_ACARS
+	if (aprs_s.acars_running) {
+		acars_rx_end();
+		aprs_s.acars_running = false;
+	}
+#endif
 }
 
 uint32_t aprs_rx_freq(void)
@@ -1053,14 +1062,21 @@ void aprs_ax25_rx_service(const aprs_radio_t *r, uint32_t now_ms)
 {
 	const hal_afsk_t *h = board.afsk;
 	bool own = rx_by_board();
-	bool want = aprs_s.cfg.rx_on && r->fm_rx && r->rx_hz != 0 && r->rx_hz == aprs_cfg_freq(&aprs_s.cfg) &&
-		    (own || rx_by_stream());
+#if CONFIG_ACARS
+	bool acars = r->acars_rx && own && h->rx_stop != NULL && h->rx_read != NULL && h->rx_rate_hz == ACARS_RATE && acars_frequency(r->rx_hz);
+	if (aprs_s.rx_running && (aprs_s.acars_running != acars || (acars && aprs_s.acars_hz != r->rx_hz)))
+		aprs_rx_release();
+#else
+	const bool acars = false;
+#endif
+	bool want = acars || (aprs_s.cfg.rx_on && r->fm_rx && r->rx_hz != 0 && r->rx_hz == aprs_cfg_freq(&aprs_s.cfg) &&
+		    (own || rx_by_stream()));
 	// The wait only after a refusal: an old rx_retry_ms compared 24.8 days later would read as in the future
 	if (want && !aprs_s.rx_running && (!aprs_s.rx_retry_wait || (int32_t)(now_ms - aprs_s.rx_retry_ms) >= 0)) {
 		aprs_s.rx_peak = 0;
 		// A rate over AFSK_RATE_MAX fails the init: counted and retried later, as a refused start. A board that only
 		// decodes frames has no audio rate: the demodulator is set up all the same, and idle
-		bool ok = afsk_demod_init(&aprs_s.demod, own && h->rx_rate_hz != 0 ? h->rx_rate_hz : 8000u, demod_frame,
+		bool ok = acars || afsk_demod_init(&aprs_s.demod, own && h->rx_rate_hz != 0 ? h->rx_rate_hz : 8000u, demod_frame,
 					  NULL);
 		if (ok && own) {
 			ok = h->rx_start();
@@ -1070,6 +1086,16 @@ void aprs_ax25_rx_service(const aprs_radio_t *r, uint32_t now_ms)
 #endif
 		}
 		aprs_s.rx_running = ok;
+#if CONFIG_ACARS
+		if (acars && ok) {
+			aprs_s.acars_running = true;
+			aprs_s.acars_hz = r->rx_hz;
+			acars_rx_begin(r->rx_hz);
+			uint32_t blocks;
+			aprs_s.acars_lost = 0;
+			if (h->rx_stats != NULL) h->rx_stats(&blocks, &aprs_s.acars_lost);
+		}
+#endif
 		aprs_s.rx_retry_wait = !ok;
 		if (!ok) {
 			aprs_s.rx_start_fails++;
@@ -1085,10 +1111,36 @@ void aprs_ax25_rx_service(const aprs_radio_t *r, uint32_t now_ms)
 		int16_t buf[64];	// 8 ms at 8 kHz; the mux's audio is read in place
 		const uint8_t *frame;
 		uint16_t k;
-		while (h->rx_read != NULL && (k = h->rx_read(buf, (uint16_t)(sizeof(buf) / sizeof(buf[0])))) != 0) {
+		while (h->rx_read != NULL) {
+			k = h->rx_read(buf, (uint16_t)(sizeof(buf) / sizeof(buf[0])));
+#if CONFIG_ACARS
+			if (acars && h->rx_stats != NULL) {
+				uint32_t blocks, lost;
+				h->rx_stats(&blocks, &lost);
+				if (lost != aprs_s.acars_lost) {
+					// A gap may be anywhere in the queued samples. Restart capture to discard them.
+					aprs_s.acars_lost = lost;
+					acars_rx_gap();
+					h->rx_stop();
+					if (!h->rx_start()) {
+						aprs_s.rx_running = false;
+						aprs_s.acars_running = false;
+						acars_rx_end();
+						aprs_s.rx_retry_wait = true;
+						aprs_s.rx_retry_ms = now_ms + RX_RETRY_MS;
+						aprs_s.rx_start_fails++;
+					}
+					break;
+				}
+			}
+#endif
+			if (k == 0) break;
+#if CONFIG_ACARS
+			if (acars) { acars_rx_audio(buf, k, now_ms); continue; }
+#endif
 			aprs_rx_audio(buf, k, now_ms);
 		}
-		while (h->rx_frame != NULL && (k = h->rx_frame(&frame)) != 0) {
+		while (!acars && h->rx_frame != NULL && (k = h->rx_frame(&frame)) != 0) {
 			aprs_rx_frame(frame, k, now_ms);
 		}
 	}

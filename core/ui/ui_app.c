@@ -1231,6 +1231,12 @@ bool ui_talk_step(int dir)
 
 bool ui_home_key(const input_event_t *ev)
 {
+#if CONFIG_REPEATER_LIST
+	if (view->trying && is_nav(ev)) {
+		radio_req_try_end();
+		return true;
+	}
+#endif
 #if CONFIG_DUAL_WATCH
 	if (ui_dual_home_key(ev))
 		return true;
@@ -2131,6 +2137,9 @@ static bool roams_known;
 
 void ui_app_init(const radio_view_t *v)
 {
+#if CONFIG_REPEATER_LIST
+	ui_rpt_reset();
+#endif
 #if CONFIG_DMR_ROAMING
 	roams_known = false;
 #endif
@@ -2788,6 +2797,9 @@ __attribute__((noinline)) bool ui_app_tick(const radio_view_t *v, uint32_t now_m
 	ui_app_set_view(v);
 	now = now_ms;
 	ui_st.now_ms = now_ms;
+#if CONFIG_ACARS
+	ui_acars_tick(now_ms);
+#endif
 	knob_tick(v);
 	ui_svc_poll();
 	ui_svc_keys_poll();

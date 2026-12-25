@@ -486,6 +486,9 @@ typedef struct {
 	uint8_t packet_deny;
 	uint8_t leds;		// RADIO_LED_* bits: what the radio core drives its LEDs to (board.power->led)
 	bool vfo;		// tuning a frequency by hand rather than a channel
+#if CONFIG_REPEATER_LIST
+	bool trying;
+#endif
 	uint8_t vfo_index;	// which VFO: 0, or 1 the second (dual watch gives each channel its own)
 	uint16_t zone_index;
 	uint16_t zone_pos;	// position in the zone, 0-based
@@ -696,6 +699,23 @@ void radio_req_vfo_tx(uint32_t hz);		// the VFO's TX frequency (split), 0 = simp
 // Copy to VFO: what is in effect on the channel now (temporary changes too) becomes the VFO's own settings and the VFO
 // opens; the channel is unchanged (docs/spec/dmr-voice.md 2.2). Nothing changes when radio_vfo_copy_check refuses
 void radio_req_vfo_copy(void);
+#if CONFIG_REPEATER_LIST
+// Try a repeater of the repeater list (docs/spec/repeater-list.md 4): ch, a plain channel (frequencies, mode, tones,
+// colour code and timeslot; name: what Home shows), goes into the VFO for now, with talk as its DMR talk target and,
+// for D-STAR, rpt1 and rpt2 as its route (space padded; empty: direct). The VFO's own settings are put aside and
+// nothing is saved while trying. radio_req_try_end, a channel step, a zone or channel pick, the VFO key or a codeplug
+// write ends it: the VFO's own settings come back, and the channel or VFO the radio was on. False: not sent
+typedef struct {
+	channel_t ch;
+	uint32_t talk;
+	char rpt1[8], rpt2[8];
+	uint16_t nac;
+	uint8_t rx_code, tx_code, can;
+	bool rate9600, ysf_vw;
+} radio_try_t;
+bool radio_req_try(const radio_try_t *t);
+void radio_req_try_end(void);
+#endif
 #if CONFIG_SATELLITE_TLE
 bool radio_req_satellite_tracking(bool enabled, uint8_t record_index);
 void radio_req_satellite_arm(void);

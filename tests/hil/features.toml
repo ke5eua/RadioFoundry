@@ -43,7 +43,7 @@ spec = "docs/spec/radio-features.md"
 switch = "SPEAKER_SELECT"
 hardware = "a speaker besides the one in the radio's body, switched by the board (hal_radio_t.speaker_select)"
 spec = "docs/spec/radio-features.md"
-manual = ["With a speaker microphone plugged in, Settings > Sound > Hand mic speaker On: a received call is heard from the microphone's speaker as well as the radio's, at the volume the radio is set to, and switching it Off leaves the radio's speaker playing alone. No counter can hear this"]
+manual = ["With a speaker microphone plugged in, Settings > Sound > Audio output: Built-in plays the radio speaker only, and Hand mic plays the microphone speaker only. Switch during receive, DMR audio, and a tone. No counter can hear this"]
 
 [feature.subtone]
 switch = "SUBTONE"
@@ -694,3 +694,13 @@ spec = "docs/spec/fota.md"
 [feature.audio_probe]
 switch = "AUDIO_PROBE"
 spec = "docs/spec/usb-audio.md"
+
+[feature.repeater_list]
+switch = "REPEATER_LIST"
+spec = "docs/spec/repeater-list.md"
+manual = ["With a backed-up codeplug and a supported flash map, load an authorized repeater list: verify nearby search, mode filtering and Try/End try return without transmitting."]
+
+[feature.acars]
+switch = "ACARS"
+spec = "docs/spec/acars.md"
+manual = ["With a receive-only AM source on an ACARS preset, verify PCM samples and CRC-valid messages; leave AM and verify capture stops."]

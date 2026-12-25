@@ -226,7 +226,10 @@ export class CpsSerial {
 	get end() {
 		const cp = this.radio?.codeplug;
 		if (!cp) return CODEPLUG_SPAN;
-		return Math.min(cp.end - cp.base, this.fast?.end || Infinity, this.flash ? this.flash - cp.base : Infinity);
+		const end = Math.min(cp.end - cp.base, this.fast?.end || Infinity, this.flash ? this.flash - cp.base : Infinity);
+		// The full DB25-D and DM-32UV maps reserve the last 128 KiB for repeaters.
+		return (cp.base === 0 && end === 0x1120000) || (cp.base === 0x700000 && end === 0x800000)
+			? end - 0x20000 : end;
 	}
 
 	// The codeplug's regions read into a fresh image (the rest erased); with iddb, the whole ID database too. cache: an

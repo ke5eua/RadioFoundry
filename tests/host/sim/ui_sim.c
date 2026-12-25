@@ -83,6 +83,11 @@
 //   expect:<key>=<value>   check (see check()); value "*" = anything; shows=<text> / hides=<text>: a drawn
 //                          text contains it / none does; markafter=<text> / nomarkafter=<text>: a mark is drawn just right of it / none is;
 //                          centered=<text>: a text that contains it is centered on the screen, to a character cell
+#include "codeplug/rpt_list.h"
+#if CONFIG_REPEATER_LIST
+extern const uint8_t sim_repeaters[];
+extern const uint32_t sim_repeaters_len;
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -493,6 +498,25 @@ static bool afsk_tx_busy(void) { return false; }
 static void afsk_tx_stop(void) {}
 // A transmit path (the APRS RF rows are live); the UI doesn't key, so it never sends
 static const hal_afsk_t afsk = { .tx_start = afsk_tx_start, .tx_busy = afsk_tx_busy, .tx_stop = afsk_tx_stop };
+#if CONFIG_ACARS
+#include "acars/acars_rx.h"
+static bool acars_mock;
+static bool acars_start(void) { return true; }
+static const hal_afsk_t acars_afsk = { .tx_start = afsk_tx_start, .tx_busy = afsk_tx_busy,
+	.tx_stop = afsk_tx_stop, .rx_rate_hz = 8000, .rx_start = acars_start };
+void acars_rx_view(acars_view_t *out)
+{
+	*out = (acars_view_t){ .hz = 131550000u, .samples = 12000, .valid = 1,
+		.peak = 4200, .count = acars_mock ? 1 : 0, .active = acars_mock };
+}
+bool acars_rx_message(uint8_t i, acars_message_t *out)
+{
+	if (!acars_mock || i) return false;
+	*out = (acars_message_t){ .hz = 131550000u, .registration = ".N123XX",
+		.label = "H1", .flight = "XX1234", .text = "FICTIONAL TEST MESSAGE" };
+	return true;
+}
+#endif
 // A vocoder with encode options (Settings > Talk & listen > Mic AGC and Mic noise reduction are live); only options()
 // is called
 static uint32_t v_options(void) { return VOCODER_OPT_NOISE_REDUCTION | VOCODER_OPT_TONE_FRAMES | VOCODER_OPT_AGC; }
@@ -1180,6 +1204,9 @@ bool codeplug_delete_channel(uint16_t number)
 	}
 	return false;
 }
+#if CONFIG_RADIO_DETOUR
+bool settings_held(void) { return false; }
+#endif
 void storage_lock(void) { }
 void storage_unlock(void) { }
 
@@ -1594,18 +1621,66 @@ static void set_temp(uint8_t bit)
 
 static void retune(void);
 static void to_selected(void);
+static void sim_vfo(bool on);
+#if CONFIG_REPEATER_LIST
+// A repeater of the repeater list tried (as the radio core: the VFO takes it for now, and a channel step, a zone or
+// channel pick, the VFO key or its own end puts back where the radio was)
+static bool sim_trying, sim_try_was_vfo;
+bool radio_req_try(const radio_try_t *t)
+{
+	if (view.state == RS_TX || view.scan != 0)
+		return false;
+	retune();
+	if (!sim_trying) {
+		sim_try_was_vfo = view.vfo;
+		sim_trying = true;
+	}
+	view.vfo = true;
+	view.trying = true;
+	view.ch = t->ch;
+	view.ch.kind = CODEPLUG_KIND_NONE;
+	view.channel_number = 0;
+	view.temp = 0;
+	view.temporary = false;
+	view.dmr.active = t->ch.mode == RADIO_MODE_DMR;
+	view.dmr.cc = view.dmr.rx_cc = t->ch.color_code;
+	view.dmr.ts = t->ch.timeslot;
+	changed();
+	return true;
+}
+// End a try; true when one was on
+static bool sim_try_end(void)
+{
+	if (!sim_trying)
+		return false;
+	sim_trying = false;
+	view.trying = false;
+	if (sim_try_was_vfo) {
+		sim_vfo(true);
+	} else {
+		view.vfo = false;
+		load_channel();
+	}
+	return true;
+}
+void radio_req_try_end(void) { (void)sim_try_end(); }
+#else
+static bool sim_try_end(void) { return false; }
+#endif
 void radio_req_channel_step(int8_t dir)
 {
+	if (sim_try_end()) return;
 	retune();
 	view.vfo = false;
 	view.zone_pos = (uint16_t)((view.zone_pos + view.zone_size + dir) % view.zone_size);
 	load_channel();
 }
-void radio_req_zone_pos(uint16_t pos) { retune(); view.vfo = false; view.zone_pos = pos; load_channel(); }
-void radio_req_zone(uint16_t index) { retune(); view.zone_index = index; view.zone_pos = 0; load_channel(); }
+void radio_req_zone_pos(uint16_t pos) { (void)sim_try_end(); retune(); view.vfo = false; view.zone_pos = pos; load_channel(); }
+void radio_req_zone(uint16_t index) { (void)sim_try_end(); retune(); view.zone_index = index; view.zone_pos = 0; load_channel(); }
 static void sim_vfo(bool on);
 void radio_req_vfo(bool on)
 {
+	if (sim_try_end()) return;
 	retune();
 	sim_vfo(on);
 #if CONFIG_DMR_TRUNK
@@ -3053,6 +3128,15 @@ void sim_reset(const sim_geom_t *g, sim_map_t map)
 	board.caps = maps[map].caps;
 	board.gps = NULL;
 	sim_gps = SIM_GPS_NONE;
+#if CONFIG_REPEATER_LIST
+	sim_trying = false;
+	view.trying = false;
+	rpt_list_use_mem(sim_repeaters, sim_repeaters_len);
+#endif
+#if CONFIG_ACARS
+	acars_mock = false;
+	board.afsk = &afsk;
+#endif
 #if CONFIG_BT
 	sim_bt_reset("none");
 #endif
@@ -4445,6 +4529,15 @@ static bool run_token(char *t, char *err, size_t len)
 		advance(200);
 		return true;
 	}
+	#if CONFIG_ACARS
+	if (strcmp(t, "acars-sim") == 0) {
+		board.caps |= CAP_AM_RX;
+		board.radio = &am_radio;
+		board.afsk = &acars_afsk;
+		acars_mock = true;
+		return true;
+	}
+#endif
 	if (strcmp(t, "am") == 0) {		// this radio receives air band AM (CAP_AM_RX), until the next reset
 		board.caps |= CAP_AM_RX;
 		board.radio = &am_radio;

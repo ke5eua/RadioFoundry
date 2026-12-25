@@ -7,6 +7,9 @@
 // interrupts off (the bus's crit_enter); a frame takes about 50 us.
 #include "dm32.h"
 #include "config.h"
+#if CONFIG_ACARS
+#include "acars/acars.h"
+#endif
 #include <pins.h>
 #include "power_levels.h"
 #include "af_bias.h"
@@ -679,7 +682,11 @@ static bool rx_tune(uint32_t hz, radio_bw_t bw, const subtone_t *tone, bool am, 
 	} else {
 		fd6818_set_freq(&fd, synth_hz(hz));
 #if CONFIG_AM_RX
+		#if CONFIG_ACARS
+		fd6818_set_bandwidth(&fd, am ? (acars_frequency(hz) ? fm_bw_reg(RADIO_BW_12K5) : FD6818_BW_AM) : fm_bw_reg(bw));
+#else
 		fd6818_set_bandwidth(&fd, am ? FD6818_BW_AM : fm_bw_reg(bw));
+#endif
 #else
 		(void)am;
 		fd6818_set_bandwidth(&fd, fm_bw_reg(bw));
