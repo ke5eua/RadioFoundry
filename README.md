@@ -6,6 +6,8 @@ Maintained by Michael D. Hopwood Jr. (KE5EUA). This fork builds on [RadioFoundry
 
 [Releases](https://github.com/ke5eua/RadioFoundry/releases) · [Features](#firmware-feature-matrix) · [CPS](#desktop-cps-v0325) · [Building](#build-both-radios) · [User manual](docs/user/README.md)
 
+**Release source:** [`ke5eua/repeater-acars-speaker`](https://github.com/ke5eua/RadioFoundry/tree/ke5eua/repeater-acars-speaker) · [December 25, 2026 release](https://github.com/ke5eua/RadioFoundry/releases/tag/ke5eua-2026.12.25). The firmware and CPS described below are from this feature branch, not the upstream-compatible `main` branch.
+
 ## Supported radios
 
 | Target | Model | Display | Firmware image |
@@ -179,6 +181,8 @@ The CPS and firmware should be downloaded from the same KE5EUA release. Verify t
 Requires C-SKY GCC 15.2.0, Python and GNU Make, plus initialized submodules. See [toolchain setup](docs/dev/building.md).
 
 ```sh
+git clone --branch ke5eua/repeater-acars-speaker https://github.com/ke5eua/RadioFoundry.git
+cd RadioFoundry
 git submodule update --init --recursive
 make BOARD=db25d -j4 all stack-check
 make BOARD=dm32 -j4 all stack-check
