@@ -475,6 +475,9 @@ FM and DMR voice both ways, CTCSS and DCS, APRS, GPS data, the hotspot and the b
 As a [standalone SFR](14-hotspot.md#standalone-sfr) repeater it repeats calls on air 90 ms later and sends its CW ID; its repeated voice carries more bit errors than the original, though it plays.
 Installing: [Moving from stock DM-32UV firmware](19-moving-from-stock-dm32.md).
 
+The KE5EUA default image is English-only to save application flash. Spanish remains available for custom builds
+with `CONFIG_LANG_ES=y`.
+
 ### Installing on the DM-32UV
 
 Follow [Installing](02-installing.md) with these values. To keep the stock codeplug while you move, see
@@ -591,6 +594,9 @@ try it anyway (nothing is written to the radio's flash; if it fails, switch the 
 firmware first, or to install without a backup. The same try runs from **Back Up**. A backup made that way can be sent
 to the project with a report, so the next version knows that firmware. **Back Up** works on every hardware version,
 including one RadioFoundry doesn't run on yet: it only reads the radio.
+
+The KE5EUA default image is English-only to save application flash. Spanish remains available for custom builds
+with `CONFIG_LANG_ES=y`.
 
 ### Installing the DB25-D PRO
 

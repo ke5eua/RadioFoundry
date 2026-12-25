@@ -21,6 +21,9 @@ CONFIG_FONT_BIG ?= $(CONFIG_FONT_AA)
 DM32_FB_BYTES := $(shell echo $$(( (240 - $(DISPLAY_INSET_LEFT) - $(DISPLAY_INSET_RIGHT) + 1) / 2 * \
 	(320 - $(DISPLAY_INSET_TOP) - $(DISPLAY_INSET_BOTTOM)) )))
 MCU_DEFS += -DGFX_FB_BYTES=$(DM32_FB_BYTES)u
+# KE5EUA default build: English only, keeping the optional Spanish catalog available for custom builds.
+CONFIG_LANG_ES ?= n
+CONFIG_LANG_DEFAULT_ES ?= n
 # VOX reads the microphone level through hal_power_t.mic_level, which this board doesn't have yet
 CONFIG_VOX ?= n
 # The platform's three TCP connections; a fourth costs about 1.4 KB of main RAM. ci's maximal configuration has
