@@ -531,9 +531,10 @@ static bool write_channel(uint16_t num, channel_t *ch)
 	case RPT_DSTAR: {
 		char r1[9], r2[9];
 		dstar_calls(r1, r2);
-		strcpy(air.dstar.call[DSTAR_UR], "CQCQCQ");
-		str_copy(air.dstar.call[DSTAR_RPT1], sizeof air.dstar.call[DSTAR_RPT1], r1);
-		str_copy(air.dstar.call[DSTAR_RPT2], sizeof air.dstar.call[DSTAR_RPT2], r2);
+		memcpy(air.dstar.ur, DSTAR_CP_UR_CQ, DSTAR_CALL_LEN);
+		dstar_field_set(air.dstar.rpt1, DSTAR_CALL_LEN, r1);
+		dstar_field_set(air.dstar.rpt2, DSTAR_CALL_LEN, r2);
+		air.dstar.flags = DSTAR_CP_VIA_RPT;
 		return ui_svc_write_channel_air(num, ch, 0, &air);
 	}
 #endif

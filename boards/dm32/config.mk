@@ -56,12 +56,16 @@ endif
 ifneq ($(DM32_RF_B_DMR_DAC_C),)
 MCU_DEFS += -DDM32_RF_B_DMR_DAC_C=$(DM32_RF_B_DMR_DAC_C)
 endif
-# Left out of tools/ci.sh's maximal configuration, which with YSF has room for Spanish and Italian only: French and
-# Portuguese (about 20 KB each) and Chinese (about 48 KB, 27 KB of it the glyphs). The maximal builds of the radios
-# with room still carry them
-MAXIMAL_SKIP := LANG_FR LANG_DEFAULT_FR LANG_PT LANG_DEFAULT_PT LANG_ZH LANG_DEFAULT_ZH CJK_GLYPHS
+# Left out of tools/ci.sh's maximal configuration, which with YSF and D-STAR (about 25 KB) has room for Spanish only:
+# Italian, French and Portuguese (about 20 KB each) and Chinese (about 48 KB, 27 KB of it the glyphs). The maximal
+# builds of the radios with room still carry them
+MAXIMAL_SKIP := LANG_IT LANG_DEFAULT_IT LANG_FR LANG_DEFAULT_FR LANG_PT LANG_DEFAULT_PT LANG_ZH LANG_DEFAULT_ZH \
+	CJK_GLYPHS
 # the RF driver reports a synthesizer without lock (fd6818_lock_lost): the lock watch, with RX_EXT
 BOARD_SYNTH_LOCK := y
 
 CONFIG_REPEATER_LIST ?= $(if $(and $(filter y,$(CONFIG_FM)),$(filter y,$(CONFIG_APRS)),$(filter y,$(CONFIG_VFO)),$(filter y,$(CONFIG_CPS_FAST)),$(filter y,$(CONFIG_CHANNEL_EDIT)),$(filter y,$(CONFIG_ZONE_EDIT))),y,n)
 CONFIG_ACARS ?= $(if $(and $(filter y,$(CONFIG_APRS_RX)),$(filter y,$(CONFIG_AM_RX)),$(filter y,$(CONFIG_VFO)),$(filter y,$(CONFIG_DMR))),y,n)
+
+# Enable the upstream MIT-licensed D-STAR DV mode when digital mode support is present.
+CONFIG_DSTAR ?= $(CONFIG_DMR)
