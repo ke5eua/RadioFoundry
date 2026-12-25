@@ -36,7 +36,7 @@ The manual names keys by the job they do. Each radio puts those jobs on its own 
 | **\*** | Quick settings / lock or unlock the keys | **\*** | **\*** | **\*** | **\*** | P1 | **\*** |
 | **#** | Actions / Recent | **#** | **#** | **#** | **#** | P2 | **#** |
 | **0** to **9** | Number keys | Number keys | Number keys | Number keys | Number keys | None | Number keys |
-| **Monitor** | FM: squelch open while held. DMR: digital monitor on / off. P25, NXDN, YSF: pauses a scan or dual watch while held | SK1 | SK1 | SK1 | SK1 | P3 | SK1 |
+| **Monitor** | FM: squelch open while held. DMR: digital monitor on / off. P25, NXDN, YSF, D-STAR: pauses a scan or dual watch while held | SK1 | SK1 | SK1 | SK1 | P3 | SK1 |
 | **Talk target** | Talk target picker | Hold **#** | Hold **#** | Hold **#** | Hold **#** | Hold **P2** | Hold **#** |
 | **A/B** | Dual watch: the other channel / dual watch on or off | SK2 | SK2 | SK2 | SK2 | TONE/T.SEL | A/B key, SK2 |
 | **Power level** | Next power level / emergency (held 1.5 s) | SK3 | None | None | None | None | None |
@@ -264,6 +264,17 @@ make BOARD=dm1701 CONFIG_SNMP=y CONFIG_NET_RIGCTL=y CONFIG_HOTSPOT_SPLIT=y CONFI
 
 Everything else in the default image stays, including YSF, P25, NXDN and the IP gateway's other services.
 
+### DM-1701 D-STAR
+
+D-STAR ([D-STAR channels](07-channels-zones-vfo.md#d-star)) is off in every standard image. On this radio the app
+region has no room for D-STAR beside the default features, so a build with D-STAR leaves YSF out:
+
+```
+make BOARD=dm1701 CONFIG_DSTAR=y CONFIG_YSF=n
+```
+
+D-STAR has not been tested on air on this radio.
+
 ### What the DM-1701 lacks
 
 - No GPS from the factory. LRRP location requests get "no fix". APRS positions come from a computer or a fixed
@@ -458,6 +469,17 @@ make BOARD=mduv380 CONFIG_SNMP=y CONFIG_NET_RIGCTL=y CONFIG_HOTSPOT_SPLIT=y CONF
 
 Everything else in the default image stays, including YSF, P25, NXDN and the IP gateway's other services.
 
+### MD-UV380 D-STAR
+
+D-STAR ([D-STAR channels](07-channels-zones-vfo.md#d-star)) is off in every standard image. On this radio the app
+region has no room for D-STAR beside the default features, so a build with D-STAR leaves YSF out:
+
+```
+make BOARD=mduv380 CONFIG_DSTAR=y CONFIG_YSF=n
+```
+
+D-STAR has not been tested on air on this radio.
+
 ### What the MD-UV380 lacks
 
 - No vibration motor: **Settings > Sound > Vibrate** isn't in the image.
@@ -474,6 +496,9 @@ A handheld for 136-174 and 400-480 MHz with a keypad, left and right arrow keys,
 FM and DMR voice both ways, CTCSS and DCS, APRS, GPS data, the hotspot and the battery saver work on the radio.
 As a [standalone SFR](14-hotspot.md#standalone-sfr) repeater it repeats calls on air 90 ms later and sends its CW ID; its repeated voice carries more bit errors than the original, though it plays.
 Installing: [Moving from stock DM-32UV firmware](19-moving-from-stock-dm32.md).
+
+The KE5EUA default image is English-only to save application flash. Spanish remains available for custom builds
+with `CONFIG_LANG_ES=y`.
 
 ### Installing on the DM-32UV
 
@@ -591,6 +616,9 @@ try it anyway (nothing is written to the radio's flash; if it fails, switch the 
 firmware first, or to install without a backup. The same try runs from **Back Up**. A backup made that way can be sent
 to the project with a report, so the next version knows that firmware. **Back Up** works on every hardware version,
 including one RadioFoundry doesn't run on yet: it only reads the radio.
+
+The KE5EUA default image is English-only to save application flash. Spanish remains available for custom builds
+with `CONFIG_LANG_ES=y`.
 
 ### Installing the DB25-D PRO
 

@@ -23,6 +23,7 @@ typedef struct {
 	uint32_t openfw_eeprom;
 	uint32_t openfw_flash;
 	uint32_t openfw_end;
+	uint32_t repeater_addr;	// reserved 128 KiB directory, zero if unavailable
 	// The calibration window the open-firmware CPS reads and writes (open-firmware-cps.md 2.2), 0 size if none
 	uint32_t calibration_addr;
 	uint32_t calibration_size;

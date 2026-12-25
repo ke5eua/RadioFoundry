@@ -65,6 +65,7 @@ static const hal_flash_map_t map = {
 	.journal_addr = 0x019000u,	// 2 sectors
 	.openfw_eeprom = 0x000000u,
 	.openfw_flash = 0x020000u,
+	.repeater_addr = CONFIG_REPEATER_LIST ? 0x1100000u : 0u,
 	.openfw_end = 0x1120000u,	// EXT_END
 	.calibration_addr = 0,
 	.calibration_size = 0,

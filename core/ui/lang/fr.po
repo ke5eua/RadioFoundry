@@ -102,6 +102,96 @@ msgctxt "PART_AGO"
 msgid " ago"
 msgstr " il y a"
 
+#: core/ui/ui_acars.c
+msgctxt "ACARS_RX_CAPTURING"
+msgid "AM RX only - capturing"
+msgstr "RX AM - capture"
+
+#: core/ui/ui_acars.c
+msgctxt "ACARS_RX_WAITING"
+msgid "Select an ACARS frequency"
+msgstr "Choisir fréquence ACARS"
+
+#: core/ui/ui_acars.c
+msgctxt "ACARS_RX_FREQUENCY"
+msgid "Frequency"
+msgstr "Fréquence"
+
+#: core/ui/ui_acars.c
+msgctxt "ACARS_RX_SELECT"
+msgid "Select"
+msgstr "Choisir"
+
+#: core/ui/ui_acars.c
+msgctxt "ACARS_RX_VALID"
+msgid "CRC-valid messages"
+msgstr "Messages CRC valides"
+
+#: core/ui/ui_acars.c
+msgctxt "ACARS_RX_LEVEL"
+msgid "Audio peak"
+msgstr "Crête audio"
+
+#: core/ui/ui_acars.c
+msgctxt "ACARS_RX_SAMPLES"
+msgid "PCM samples"
+msgstr "Échantillons PCM"
+
+#: core/ui/ui_acars.c
+msgctxt "ACARS_RX_GAPS"
+msgid "Capture gaps"
+msgstr "Pertes de capture"
+
+#: core/ui/ui_acars.c core/ui/ui_menus.c
+msgctxt "ACARS_TITLE"
+msgid "ACARS RX"
+msgstr "RX ACARS"
+
+#: core/ui/ui_acars.c
+msgctxt "HINT_SELECT_BACK"
+msgid "Select  Back"
+msgstr "Choisir  Retour"
+
+#: core/ui/ui_acars.c
+msgctxt "ACARS_RX_ONLY"
+msgid "AM RX"
+msgstr "RX AM"
+
+#: core/ui/ui_acars.c
+msgctxt "ACARS_FREQ_TITLE"
+msgid "ACARS frequencies"
+msgstr "Fréquences ACARS"
+
+#: core/ui/ui_acars.c
+msgctxt "ACARS_REG"
+msgid "Aircraft"
+msgstr "Appareil"
+
+#: core/ui/ui_acars.c
+msgctxt "ACARS_FLIGHT"
+msgid "Flight"
+msgstr "Vol"
+
+#: core/ui/ui_acars.c
+msgctxt "ACARS_LABEL"
+msgid "Label"
+msgstr "Étiquette"
+
+#: core/ui/ui_acars.c
+msgctxt "ACARS_MSG_AGE"
+msgid "Received ago"
+msgstr "Reçu il y a"
+
+#: core/ui/ui_acars.c
+msgctxt "ACARS_MESSAGE_TITLE"
+msgid "ACARS message"
+msgstr "Message ACARS"
+
+#: core/ui/ui_acars.c core/ui/ui_aprs.c core/ui/ui_menus.c core/ui/ui_screens.c
+msgctxt "HINT_BACK"
+msgid "Back"
+msgstr "Retour"
+
 #: core/ui/ui_app.c core/ui/ui_screens.c
 msgctxt "HOME_HINT_MENU_QUICK"
 msgid "OK Menu  * Quick"
@@ -142,7 +232,7 @@ msgctxt "TALK_TOAST_TALKING_TO"
 msgid "Talking to "
 msgstr "Parle avec "
 
-#: core/ui/ui_app.c core/ui/ui_menus.c core/ui/ui_screens.c
+#: core/ui/ui_app.c core/ui/ui_dstar.c core/ui/ui_menus.c core/ui/ui_screens.c
 msgctxt "EMPTY_NO_CALLS_HEARD"
 msgid "No calls heard yet"
 msgstr "Aucun appel reçu"
@@ -496,6 +586,11 @@ msgstr "FM seul: canal NXDN"
 msgctxt "QUICK_WHY_FM_ONLY_YSF_CHANNEL"
 msgid "FM only: this is YSF"
 msgstr "FM seul: canal YSF"
+
+#: core/ui/ui_app.c
+msgctxt "QUICK_WHY_FM_ONLY_DSTAR_CHANNEL"
+msgid "FM only: this is D-STAR"
+msgstr "FM seul: canal D-STAR"
 
 #: core/ui/ui_app.c core/ui/ui_menus.c
 msgctxt "WHY_NOT_IN_BUILD"
@@ -947,7 +1042,7 @@ msgctxt "APRS_HINT_TYPING"
 msgid "0-9 type  OK set  Back"
 msgstr "0-9 saisir  OK val.  Retour"
 
-#: core/ui/ui_aprs.c
+#: core/ui/ui_aprs.c core/ui/ui_dstar.c
 msgctxt "HINT_0_9_PICK_BACK"
 msgid "0-9 pick  Back"
 msgstr "0-9 choix  Retour"
@@ -1056,11 +1151,6 @@ msgstr "Pas de RX APRS"
 msgctxt "APRS_TITLE_HEARD"
 msgid "Heard"
 msgstr "Entendu"
-
-#: core/ui/ui_aprs.c core/ui/ui_menus.c core/ui/ui_screens.c
-msgctxt "HINT_BACK"
-msgid "Back"
-msgstr "Retour"
 
 #: core/ui/ui_aprs.c
 msgctxt "APRS_EMPTY_NOTHING_HEARD"
@@ -1462,6 +1552,106 @@ msgctxt "BT_HINT_OK_CHOOSE_BACK_NO"
 msgid "OK choose  Back no"
 msgstr "OK choix  Ret non"
 
+#: core/ui/ui_dstar.c
+msgctxt "DSTAR_ROW_SEND_TO"
+msgid "Send to"
+msgstr "Envoyer à"
+
+#: core/ui/ui_dstar.c
+msgctxt "DSTAR_ROW_CALL_CQ"
+msgid "Call CQ"
+msgstr "Appel CQ"
+
+#: core/ui/ui_dstar.c
+msgctxt "DSTAR_ROW_CALL_CALLER"
+msgid "Call last caller"
+msgstr "Rappeler"
+
+#: core/ui/ui_dstar.c core/ui/ui_screens.c
+msgctxt "DSTAR_ROW_ECHO"
+msgid "Echo test"
+msgstr "Test écho"
+
+#: core/ui/ui_dstar.c
+msgctxt "DSTAR_ROW_LINK"
+msgid "Link reflector"
+msgstr "Lier réflecteur"
+
+#: core/ui/ui_dstar.c core/ui/ui_screens.c
+msgctxt "DSTAR_ROW_UNLINK"
+msgid "Unlink"
+msgstr "Délier"
+
+#: core/ui/ui_dstar.c core/ui/ui_screens.c
+msgctxt "DSTAR_ROW_INFO"
+msgid "Gateway info"
+msgstr "Info passerelle"
+
+#: core/ui/ui_dstar.c
+msgctxt "DSTAR_TOAST_LINK_FORMAT"
+msgid "Type the reflector and module: REF030C"
+msgstr "Saisir réflecteur et module : REF030C"
+
+#: core/ui/ui_dstar.c
+msgctxt "DSTAR_TOAST_LINK"
+msgid "Link: press PTT once"
+msgstr "Lier : PTT une fois"
+
+#: core/ui/ui_dstar.c
+msgctxt "DSTAR_WHY_CHANNELS_ONLY"
+msgid "D-STAR channels only"
+msgstr "Canaux D-STAR seulement"
+
+#: core/ui/ui_dstar.c
+msgctxt "DSTAR_TOAST_CHANNEL_UR"
+msgid "Sending to the channel's UR"
+msgstr "Envoi vers l'UR du canal"
+
+#: core/ui/ui_dstar.c
+msgctxt "DSTAR_TOAST_CQ"
+msgid "Calling CQ"
+msgstr "Appel CQ"
+
+#: core/ui/ui_dstar.c
+msgctxt "DSTAR_TOAST_CALLER"
+msgid "Calling the last caller"
+msgstr "Rappel du dernier appelant"
+
+#: core/ui/ui_dstar.c
+msgctxt "DSTAR_TOAST_ECHO"
+msgid "Echo: talk, then listen"
+msgstr "Écho : parlez, écoutez"
+
+#: core/ui/ui_dstar.c
+msgctxt "DSTAR_TOAST_UNLINK"
+msgid "Unlink: press PTT once"
+msgstr "Délier : PTT une fois"
+
+#: core/ui/ui_dstar.c
+msgctxt "DSTAR_TOAST_INFO"
+msgid "Info: press PTT once"
+msgstr "Info : PTT une fois"
+
+#: core/ui/ui_dstar.c core/ui/ui_menus.c
+msgctxt "WHY_TYPING_NOT_IN_BUILD"
+msgid "Typing: not in this build"
+msgstr "Saisie non supportée"
+
+#: core/ui/ui_dstar.c
+msgctxt "DSTAR_BODY_NOT_HERE"
+msgid "Not a D-STAR channel"
+msgstr "Pas un canal D-STAR"
+
+#: core/ui/ui_dstar.c
+msgctxt "DSTAR_BODY_HEARD"
+msgid "Heard "
+msgstr "Entendu "
+
+#: core/ui/ui_dstar.c core/ui/ui_screens.c
+msgctxt "DSTAR_CHIP_VIA"
+msgid "via "
+msgstr "via "
+
 #: core/ui/ui_dual.c core/ui/ui_screens.c
 msgctxt "HOME_CHIP_AIR_BAND_AM"
 msgid "Air Band AM"
@@ -1596,6 +1786,11 @@ msgstr "Appel NXDN"
 msgctxt "DUAL_VALUE_YSF_CALL"
 msgid "YSF call"
 msgstr "Appel YSF"
+
+#: core/ui/ui_dual.c
+msgctxt "DUAL_VALUE_DSTAR_CALL"
+msgid "D-STAR call"
+msgstr "Appel D-STAR"
 
 #: core/ui/ui_dual.c
 msgctxt "DUAL_VALUE_AM_SIGNAL"
@@ -2297,7 +2492,7 @@ msgctxt "TRUNK_WHY_SYSTEM_NOT_SET_UP"
 msgid "System not set up"
 msgstr "Système non configuré"
 
-#: core/ui/ui_menus.c
+#: core/ui/ui_menus.c core/ui/ui_rpt.c
 msgctxt "TOAST_CANT_SAVE_NOW"
 msgid "Couldn't save now: try again"
 msgstr "Erreur de sauvegarde"
@@ -2572,7 +2767,7 @@ msgctxt "CHAN_TOAST_NOT_IN_ANY_ZONE"
 msgid "Not in any zone: add it to one to use it"
 msgstr "Ajouter à une zone"
 
-#: core/ui/ui_menus.c core/ui/ui_svc_storage.c
+#: core/ui/ui_menus.c core/ui/ui_rpt.c core/ui/ui_svc_storage.c
 msgctxt "TOAST_NO_FREE_CHANNEL"
 msgid "No free channel"
 msgstr "Aucun canal libre"
@@ -2626,6 +2821,11 @@ msgstr "Voix"
 msgctxt "CHAN_LABEL_RATE"
 msgid "Rate"
 msgstr "Débit"
+
+#: core/ui/ui_menus.c
+msgctxt "CHAN_LABEL_DSTAR_VIA"
+msgid "Via repeater"
+msgstr "Via relais"
 
 #: core/ui/ui_menus.c core/ui/ui_screens.c
 msgctxt "WORD_RX_ONLY"
@@ -2762,7 +2962,7 @@ msgctxt "TOAST_NAME_FIRST"
 msgid "Give it a name first"
 msgstr "Donner un nom d'abord"
 
-#: core/ui/ui_menus.c
+#: core/ui/ui_menus.c core/ui/ui_rpt.c
 msgctxt "CHAN_WHY_RX_OUTSIDE_BANDS"
 msgid "RX is outside the radio's bands"
 msgstr "RX hors bandes radio"
@@ -3453,6 +3653,21 @@ msgid "Boot 2"
 msgstr "Démarrage 2"
 
 #: core/ui/ui_menus.c
+msgctxt "MYID_LABEL_DSTAR_CALLSIGN"
+msgid "D-STAR callsign"
+msgstr "Indicatif D-STAR"
+
+#: core/ui/ui_menus.c
+msgctxt "MYID_LABEL_DSTAR_SUFFIX"
+msgid "D-STAR suffix"
+msgstr "Suffixe D-STAR"
+
+#: core/ui/ui_menus.c
+msgctxt "MYID_LABEL_DSTAR_MESSAGE"
+msgid "D-STAR message"
+msgstr "Message D-STAR"
+
+#: core/ui/ui_menus.c
 msgctxt "BODY_SAVED_IN_CODEPLUG"
 msgid "Saved in the codeplug"
 msgstr "Sauvé dans codeplug"
@@ -3481,11 +3696,6 @@ msgstr "ID DMR enregistré"
 msgctxt "VALUE_READ_ONLY"
 msgid "Read only"
 msgstr "Lecture seule"
-
-#: core/ui/ui_menus.c
-msgctxt "WHY_TYPING_NOT_IN_BUILD"
-msgid "Typing: not in this build"
-msgstr "Saisie non supportée"
 
 #: core/ui/ui_menus.c
 msgctxt "SET_TITLE_MY_RADIO"
@@ -3978,6 +4188,11 @@ msgid "Rooms"
 msgstr "Salons"
 
 #: core/ui/ui_menus.c
+msgctxt "TITLE_REPEATERS"
+msgid "Repeaters"
+msgstr "Relais"
+
+#: core/ui/ui_menus.c
 msgctxt "WORD_DUAL_WATCH"
 msgid "Dual watch"
 msgstr "Double écoute"
@@ -4237,6 +4452,16 @@ msgctxt "SIG_VALUE_SPEAKER_AIR"
 msgid "Speaker + air"
 msgstr "HP + émission"
 
+#: core/ui/ui_menus.c
+msgctxt "SET_VALUE_AUDIO_BUILT_IN"
+msgid "Built-in"
+msgstr "Intégré"
+
+#: core/ui/ui_menus.c
+msgctxt "SET_VALUE_AUDIO_HAND_MIC"
+msgid "Hand mic"
+msgstr "Micro à main"
+
 #: core/ui/ui_menus.c core/ui/ui_screens.c
 msgctxt "TITLE_VOLUME"
 msgid "Volume"
@@ -4304,8 +4529,8 @@ msgstr "Vibration"
 
 #: core/ui/ui_menus.c
 msgctxt "SET_LABEL_HANDSET_SPK"
-msgid "Hand mic speaker"
-msgstr "Haut-parleur micro"
+msgid "Audio output"
+msgstr "Sortie audio"
 
 #: core/ui/ui_menus.c
 msgctxt "SIG_ROW_DMR_START_TONE"
@@ -5147,6 +5372,161 @@ msgctxt "HINT_OK_CONNECT_BACK"
 msgid "OK connect  Back"
 msgstr "OK connecter  Retour"
 
+#: core/ui/ui_rpt.c
+msgctxt "RPT_ROW_SEARCH"
+msgid "Search call or name"
+msgstr "Chercher indicatif ou nom"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_ROW_MODES"
+msgid "Modes"
+msgstr "Modes"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_VALUE_ALL"
+msgid "All"
+msgstr "Tous"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_ROW_END_TRY"
+msgid "End try"
+msgstr "Fin de l'essai"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_TOAST_TRY_ENDED"
+msgid "Back where you were"
+msgstr "Retour où vous étiez"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_BODY_NO_LIST"
+msgid "No repeater list. Load one with the CPS."
+msgstr "Aucune liste de relais. Chargez-la avec le CPS."
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_BODY_NONE_FOUND"
+msgid "No call sign or name has that text."
+msgstr "Aucun indicatif ni nom ne contient ce texte."
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_BODY_NO_FIX"
+msgid "No position yet: search by call or name."
+msgstr "Pas encore de position : cherchez par indicatif ou nom."
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_BODY_NONE_WITHIN"
+msgid "None within "
+msgstr "Aucun à moins de "
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_BODY_WITHIN"
+msgid "Nearest first, within "
+msgstr "Le plus proche d'abord, à moins de "
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_TITLE"
+msgid "Repeaters"
+msgstr "Relais"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_HINT_LIST"
+msgid "OK open  Back"
+msgstr "OK ouvrir  Retour"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_ROW_TRY"
+msgid "Try"
+msgstr "Essayer"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_ROW_ADD"
+msgid "Add to channels"
+msgstr "Ajouter aux canaux"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_ROW_MODE"
+msgid "Mode"
+msgstr "Mode"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_ROW_OUTPUT"
+msgid "Output"
+msgstr "Sortie"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_ROW_INPUT"
+msgid "Input"
+msgstr "Entrée"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_ROW_COLOR_CODE"
+msgid "Color code"
+msgstr "Code couleur"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_ROW_GATEWAY"
+msgid "Gateway"
+msgstr "Passerelle"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_ROW_TONE"
+msgid "Tone"
+msgstr "Tonalité"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_ROW_DISTANCE"
+msgid "Distance"
+msgstr "Distance"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_VALUE_OFF_AIR"
+msgid "Listed as off the air"
+msgstr "Indiqué hors service"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_VALUE_EXACT"
+msgid "Position: the site"
+msgstr "Position : le site"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_VALUE_APPROX"
+msgid "Position: the town"
+msgstr "Position : la ville"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_WHY_NO_MODE"
+msgid "This radio has none of its modes"
+msgstr "Cette radio n'a aucun de ses modes"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_WHY_BUSY"
+msgid "Not while transmitting"
+msgstr "Pas pendant l'émission"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_WHY_SCAN"
+msgid "Stop scanning first"
+msgstr "Arrêtez d'abord le balayage"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_TOAST_TRYING"
+msgid "Selecting; knob or End try returns"
+msgstr "Sélection; molette ou Fin essai pour revenir"
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_TOAST_SAVED_AS"
+msgid "Saved as channel "
+msgstr "Enregistré comme canal "
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_TOAST_IN_ZONE"
+msgid " in "
+msgstr " dans "
+
+#: core/ui/ui_rpt.c
+msgctxt "RPT_HINT_INFO"
+msgid "OK pick  Back"
+msgstr "OK choisir  Retour"
+
 #: core/ui/ui_satellite.c
 msgctxt "SATELLITE_TLE_STALE"
 msgid "TLE is 14+ days old; refresh from site"
@@ -5348,6 +5728,26 @@ msgid "ROAM"
 msgstr "RMNG"
 
 #: core/ui/ui_screens.c
+msgctxt "DSTAR_UR_LINK"
+msgid "Link "
+msgstr "Lier "
+
+#: core/ui/ui_screens.c
+msgctxt "DSTAR_UR_ONCE"
+msgid " once"
+msgstr " une fois"
+
+#: core/ui/ui_screens.c
+msgctxt "DSTAR_UR_FOR_NOW"
+msgid " for now"
+msgstr " pour l'instant"
+
+#: core/ui/ui_screens.c
+msgctxt "DSTAR_WHY_NO_VOICE"
+msgid "No memory for voice"
+msgstr "Pas de mémoire pour la voix"
+
+#: core/ui/ui_screens.c
 msgctxt "HOME_STATE_P25T_HUNT"
 msgid "Finding system"
 msgstr "Recherche système"
@@ -5411,6 +5811,11 @@ msgstr "Pas d'indicatif"
 msgctxt "HOME_CHIP_BROADCAST_FM"
 msgid "Broadcast FM"
 msgstr "FM Commerciale"
+
+#: core/ui/ui_screens.c
+msgctxt "DSTAR_CHIP_DIRECT"
+msgid "Direct"
+msgstr "Direct"
 
 #: core/ui/ui_screens.c
 msgctxt "HW_BODY_RESTART_TO_APPLY"
@@ -5943,6 +6348,16 @@ msgid "MON: digital monitor"
 msgstr "MON: moniteur num."
 
 #: core/ui/ui_screens.c
+msgctxt "DSTAR_WHY_DATA"
+msgid "Data: not played"
+msgstr "Données : non lues"
+
+#: core/ui/ui_screens.c
+msgctxt "STATE_RECEIVING"
+msgid "Receiving"
+msgstr "Réception"
+
+#: core/ui/ui_screens.c
 msgctxt "CALL_WHY_NOT_DN"
 msgid "Not DN voice: not played"
 msgstr "Pas de voix DN : non lu"
@@ -5956,11 +6371,6 @@ msgstr "Autre DG-ID : non lu"
 msgctxt "ACTIVITY_STATE_SQUELCH_OPEN"
 msgid "Squelch open"
 msgstr "Squelch ouvert"
-
-#: core/ui/ui_screens.c
-msgctxt "STATE_RECEIVING"
-msgid "Receiving"
-msgstr "Réception"
 
 #: core/ui/ui_screens.c
 msgctxt "STATE_SENDING"

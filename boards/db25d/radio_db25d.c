@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 The RadioFoundry Authors
+// Copyright (c) 2026 Michael D. Hopwood Jr.
 // DB25-D radio: the main transceiver and the LO on one bit-banged 3-wire bus, the superhet's RX paths and analog FM
 // receive (docs/spec/hardware-db25d.md 3.2, 4). The chips are the PRO's two BK4819 or an older batch's FD6818 with its
 // LO (4.8); rfchip_db25d.c drives whichever pair the radio has, the sequences here are the same for all.
@@ -31,6 +32,7 @@
 #include "radio/pa_keyup.h"
 #include "radio/pa_sweep.h"
 #include "pins.h"
+#include "speaker_route.h"
 #include "platform.h"
 #include "hal_time.h"
 #include "rfchip_db25d.h"
@@ -281,7 +283,7 @@ static bool fm_af_on(void);
 
 static volatile bool pcm_on;	// the modem plays CPU samples (a beep, DMR voice): db25d_speaker_pcm()
 static volatile bool warm_on;	// the core's amplifier hang (hal_audio_t.speaker_warm): the amplifier on, the source muted
-static volatile uint8_t spk_outputs;	// Settings > Sound > Hand mic speaker (hal_radio_t.speaker_select): SPK_OUT_*
+static volatile uint8_t spk_outputs;	// Settings > Sound > Audio output (hal_radio_t.speaker_select): SPK_OUT_*
 
 // APRS listening in FM (aprs_listen_route): the speaker hears the modem's line out, which plays the FM audio
 static bool fm_listen(void)
@@ -305,17 +307,19 @@ static void speaker_source(void)
 // Volume step 0 keeps the amplifier off: the line out's least gain (-31 dB) isn't silent.
 // Off: the amplifier first, so the source switch isn't heard; on: the source first. Warm (the amplifier hang) keeps
 // the amplifier on with the source muted: its enable pops (3.3), so within the hang a beep or call adds no pop.
-// The hand mic speaker's enable goes with the body one: on the radio it is silent unless PTA24 is low as well, so it
-// is switched in the same two places and pops no more often than the body speaker does (3.3)
+// On the owner's DB25-D, either amplifier can be selected alone. Disable the other amplifier first,
+// and do not hold the mic speaker enable active between sounds (hardware-db25d.md 3.3a).
 static void speaker_pins(void)
 {
+	uint32_t s = hrc_irq_save();	// serialize the audio task and a change of speaker
 	bool allowed = !(transmitting && mode != RADIO_MODE_DMR) && !vol_muted;
-	bool on = (audio_open || pcm_on) && allowed;
-	bool amp = (on || warm_on) && allowed;
-	bool handset = (spk_outputs & SPK_OUT_HANDSET) != 0;
-	uint32_t s = hrc_irq_save();	// also called from the audio task (db25d_speaker_pcm): the pin writes are read-modify-write
-	if (!amp) {
+	bool playing = audio_open || pcm_on;
+	bool on = playing && allowed;
+	uint8_t amp = db25d_speaker_route((spk_outputs & SPK_OUT_HANDSET) != 0, allowed, playing, warm_on);
+	if (!(amp & DB25D_AMP_BODY)) {
 		hrc_pin_write(PIN_SPK_BODY, true);
+	}
+	if (!(amp & DB25D_AMP_MIC)) {
 		hrc_pin_write(PIN_SPK_MIC, true);
 	}
 	speaker_source();
@@ -327,9 +331,11 @@ static void speaker_pins(void)
 #endif
 	hrc_pin_write(PIN_SPK_SOURCE, !on);
 	hrc_pin_write(PIN_MIC_PATH, on);
-	if (amp) {
+	if (amp & DB25D_AMP_BODY) {
 		hrc_pin_write(PIN_SPK_BODY, false);
-		hrc_pin_write(PIN_SPK_MIC, !handset);
+	}
+	if (amp & DB25D_AMP_MIC) {
+		hrc_pin_write(PIN_SPK_MIC, false);
 	}
 	hrc_irq_restore(s);
 }
@@ -343,14 +349,14 @@ void db25d_speaker_pcm(bool on)
 }
 
 #if CONFIG_SPEAKER_SELECT
-// Settings > Sound > Hand mic speaker (radio/speaker_out.h): the speaker in the hand microphone, on RJ-45 pin 8,
-// plays beside the body speaker. Checked on the owner's radio 2026-12-10: with PTA24 low, PTA15 low adds the hand mic
-// speaker and PTA15 high leaves the body speaker alone; PTA15 low with PTA24 high is silent, so the body speaker's
-// enable gates both (3.3)
+// Change the output atomically with PCM and squelch updates. The unused enable
+// goes high before the new one goes low, so the two speakers never overlap.
 static void speaker_select(uint8_t outputs)
 {
-	spk_outputs = outputs;
-	speaker_pins();		// a sound already playing moves without a gap
+	uint32_t s = hrc_irq_save();
+	spk_outputs = outputs & SPK_OUT_HANDSET;
+	speaker_pins();
+	hrc_irq_restore(s);
 }
 #endif
 
@@ -922,8 +928,7 @@ static bool fm_af_on(void)
 	return audio_open && !vol_muted;
 }
 
-// The stock audio-on and audio-off steps (hardware-db25d.md 3.3). The body speaker always plays; the hand mic
-// speaker follows Settings > Sound > Hand mic speaker (speaker_select)
+// The audio-on and audio-off steps (hardware-db25d.md 3.3) for the selected speaker.
 static void audio(bool on)
 {
 	audio_open = on;

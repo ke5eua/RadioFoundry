@@ -1899,3 +1899,8 @@ Measured on set-up A, cabled, FM 12 dB SINAD: -109 to -114 dBm at 550-580 MHz, -
 760-790, falling to -48 at 880. The front end's filters cost that sensitivity, so past 590 MHz only strong nearby
 signals are heard. From 761 MHz set-up A receives at full gain (8.4), 2.6 to 5.9 dB more sensitive than at the normal
 gain (median 3.8 dB). Set-up B's sensitivity is not measured on this radio.
+
+## Nearby repeaters and experimental ACARS
+
+The full data-flash map reserves 0xEE0000–0xF00000 for the [repeater list](repeater-list.md).
+The experimental [ACARS receiver](acars.md) uses the existing 8 kHz PCM capture path with a wider AM filter on the preset frequencies; physical RF testing remains outstanding.

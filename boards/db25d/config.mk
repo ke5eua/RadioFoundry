@@ -41,8 +41,9 @@ MCU_DEFS += -DDB25D_DMR_TX=$(DB25D_DMR_TX) -DDB25D_DMR_TX_INVERT=$(DB25D_DMR_TX_
 endif
 # ci's maximal configuration (CONFIG_DMR on) builds the DMR transmitter too
 MAXIMAL_VARS := DB25D_DMR_TX=1
-# Left out of it: Portuguese (about 20 KB), which doesn't fit beside every other feature
-MAXIMAL_SKIP := LANG_PT LANG_DEFAULT_PT
+# Left out of it: Portuguese and French (about 20 KB each), which don't fit beside every other feature, D-STAR (about
+# 25 KB) among them
+MAXIMAL_SKIP := LANG_PT LANG_DEFAULT_PT LANG_FR LANG_DEFAULT_FR
 # Bench sweep of the reference trim: make BOARD=db25d DB25D_TX_CENTER=116 replaces the page's TX center byte (the bias the C7000
 # modem drives into the TCXO, hardware-db25d.md 4.6). Unset: the page's value
 DB25D_TX_CENTER ?=
@@ -63,6 +64,9 @@ endif
 # radio has no air band receive
 CONFIG_BCAST_FM ?= n
 CONFIG_AM_RX ?= n
+# KE5EUA default build: English only, keeping the optional Spanish catalog available for custom builds.
+CONFIG_LANG_ES ?= n
+CONFIG_LANG_DEFAULT_ES ?= n
 # VOX reads the microphone level through hal_power_t.mic_level, which this board doesn't have yet
 CONFIG_VOX ?= n
 # 160x128 like the other 160x128 radios, which build without the large font
@@ -88,3 +92,8 @@ BOARD_UNSUPPORTED += LANG_ZH	# a Chinese line needs 16 px; this layout draws its
 BOARD_UNSUPPORTED += LANG_DEFAULT_ZH	# needs LANG_ZH
 BOARD_NOT_WRITTEN += BT_HOSTLINK	# no Bluetooth serial link is given as the host link's second port
 BOARD_NOT_WRITTEN += BT_AUDIO	# no hands-free audio path is switched to a Bluetooth module
+
+CONFIG_REPEATER_LIST ?= $(if $(and $(filter y,$(CONFIG_FM)),$(filter y,$(CONFIG_APRS)),$(filter y,$(CONFIG_VFO)),$(filter y,$(CONFIG_CPS_FAST)),$(filter y,$(CONFIG_CHANNEL_EDIT)),$(filter y,$(CONFIG_ZONE_EDIT))),y,n)
+
+# Enable the upstream MIT-licensed D-STAR DV mode when digital mode support is present.
+CONFIG_DSTAR ?= $(CONFIG_DMR)

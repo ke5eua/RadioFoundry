@@ -198,3 +198,11 @@ In USB network mode the radio does both without the helper. APRS programs connec
 port 8001 directly ([Services on the radio](15-usb-network.md#services-on-the-radio)). The radio logs in to an
 APRS-IS server itself ([APRS-IS from the radio](15-usb-network.md#aprs-is-from-the-radio)). KISS on USB must be on
 for both.
+
+## Nearby repeaters
+
+**Tools > Repeaters** searches a loaded directory using the GPS or fixed position. Search by call sign or name, filter by mode, and select **Try** for temporary VFO operation or **Add to channels** to save a channel. **End try** restores the previous channel or VFO. Only available on builds with the [repeater list](../spec/repeater-list.md).
+
+## ACARS receive (experimental)
+
+On supported builds, **Tools > ACARS RX** offers airband presets and displays CRC-valid conventional ACARS messages, audio peak, sample count and capture gaps. Select a preset to monitor it in AM; transmission is locked out. Messages are held in RAM, not stored. Over-the-air reception has not yet been verified.
