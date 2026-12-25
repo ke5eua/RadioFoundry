@@ -69,3 +69,7 @@ CONFIG_ACARS ?= $(if $(and $(filter y,$(CONFIG_APRS_RX)),$(filter y,$(CONFIG_AM_
 
 # Enable the upstream MIT-licensed D-STAR DV mode when digital mode support is present.
 CONFIG_DSTAR ?= $(CONFIG_DMR)
+
+# KE5EUA display and startup artwork.
+CONFIG_KE5EUA_GREEN ?= y
+CONFIG_KE5EUA_SPLASH ?= y

@@ -247,6 +247,12 @@
 #ifndef CONFIG_LANG_DEFAULT_ZH
 #define CONFIG_LANG_DEFAULT_ZH		0
 #endif
+#ifndef CONFIG_KE5EUA_GREEN
+#define CONFIG_KE5EUA_GREEN 0
+#endif
+#ifndef CONFIG_KE5EUA_SPLASH
+#define CONFIG_KE5EUA_SPLASH 0
+#endif
 #ifndef CONFIG_UI_COLOR
 #define CONFIG_UI_COLOR			1
 #endif

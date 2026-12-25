@@ -97,3 +97,7 @@ CONFIG_REPEATER_LIST ?= $(if $(and $(filter y,$(CONFIG_FM)),$(filter y,$(CONFIG_
 
 # Enable the upstream MIT-licensed D-STAR DV mode when digital mode support is present.
 CONFIG_DSTAR ?= $(CONFIG_DMR)
+
+# KE5EUA display and startup artwork.
+CONFIG_KE5EUA_GREEN ?= y
+CONFIG_KE5EUA_SPLASH ?= y

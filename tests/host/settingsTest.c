@@ -848,6 +848,13 @@ static void test_crash_bits(void)
 	CHECK(settings_crash_mode(&s) == 2 && settings_crash_contact(&s) == 1024);
 	CHECK((s.accent & (SETTINGS_ACCENT_COLOR | SETTINGS_ACCENT_PLAIN)) == (5 | SETTINGS_ACCENT_PLAIN));
 	CHECK(settings_theme(&s) == 2 && settings_updown_home(&s) == 1);
+#if CONFIG_KE5EUA_GREEN
+	settings_set_theme(&s, SETTINGS_THEME_NIGHT_GREEN);
+	CHECK(settings_theme(&s) == SETTINGS_THEME_NIGHT_GREEN && settings_theme_of(s.theme) == 0);
+	CHECK(settings_crash_contact(&s) == 1024 && settings_updown_home(&s) == 1);
+	settings_set_theme(&s, 2);
+	CHECK(settings_theme(&s) == 2 && s.theme_extra == 0 && settings_crash_contact(&s) == 1024);
+#endif
 	for (uint16_t n = 0; n <= 2047; n++) {
 		settings_set_crash_contact(&s, n);
 		if (settings_crash_contact(&s) != n || settings_theme(&s) != 2 || settings_updown_home(&s) != 1) {
@@ -1060,8 +1067,9 @@ static void test_settings_layout(void)
 		{ offsetof(settings_t, bt_off), 406 },
 		{ offsetof(settings_t, bt_flags), 407 },
 		{ offsetof(settings_t, aes_mi_res), 408 },
+		{ offsetof(settings_t, theme_extra), 412 },
 	};
-	CHECK(sizeof(settings_t) == 412);
+	CHECK(sizeof(settings_t) == 416);
 	for (unsigned i = 0; i < sizeof(offs) / sizeof(offs[0]); i++) {
 		if (offs[i].got != offs[i].want) {
 			printf("FAIL settings_t field %u at %zu, layout 1 has it at %zu\n", i, offs[i].got, offs[i].want);

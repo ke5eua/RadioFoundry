@@ -1,44 +1,197 @@
-# RadioFoundry
+# KE5EUA RadioFoundry
 
-**English** · [简体中文](README.zh.md)
+**Custom firmware and desktop CPS for Radioddity DB25-D / PRO and Baofeng DM-32UV.**
 
-**Free, MIT-licensed multi-mode firmware for affordable digital radios: DMR, P25, NXDN, YSF and FM.** One shared core runs the digital voice stacks, the UI, the codeplug and
-the host tools; each radio adds a thin board layer. It brings the features low-cost stock firmware leaves
-out, with a UI designed from first principles. Anyone can use it for anything, commercial products included.
+Maintained by Michael D. Hopwood Jr. (KE5EUA). This fork builds on [RadioFoundry](https://github.com/RadioFoundry/RadioFoundry), retains its original authorship and MIT firmware license, and adds the KE5EUA feature set. The CPS has its own GPL-3.0-or-later license and third-party notices.
 
-### 🌐 [radiofoundry.org](https://radiofoundry.org)
+[Releases](https://github.com/ke5eua/RadioFoundry/releases) · [Features](#firmware-feature-matrix) · [CPS](#desktop-cps-v0325) · [Building](#build-both-radios) · [User manual](docs/user/README.md)
 
-**The website is the recommended way to install RadioFoundry and to edit your radio's codeplug.** In a Chromium browser
-(Chrome, Edge), plug in the radio and use the [web installer](https://radiofoundry.org/flash/index.html) to back up,
-install, update and restore, and the [Codeplug Editor](https://radiofoundry.org/codeplug/index.html) for channels, zones,
-contacts and the DMR ID database. Firefox 151 or later on a computer also installs radios without a USB bootloader.
-Nothing to install, and your files never leave your computer. The command line tools and the
-[manual steps](docs/user/02-installing.md) are for scripting and for browsers that can't talk to a radio.
+## Supported radios
 
-**[Install](docs/user/02-installing.md)** · **[User manual](docs/user/README.md)** · **[Radios](#radios-and-status)** ·
-**[Features](#features)** · **[Developer docs](docs/dev/README.md)**
+| Target | Model | Display | Firmware image |
+|---|---|---|---|
+| `db25d` | Radioddity DB25-D / PRO | 160 × 128 color | Install BIN (includes BL2) |
+| `dm32` | Baofeng DM-32UV | 240 × 320 color | Application BIN |
 
-<p>
-<img src="docs/ux/screens/240x320i10x5/boot.png" width="200" alt="Boot screen">
-<img src="docs/ux/screens/240x320i10x5/home_dual_two_rx.png" width="200" alt="Dual watch with both channels receiving">
-<img src="docs/ux/screens/240x320i10x5/tools.png" width="200" alt="Tools: scan, position, hotspot, USB network, repeater, roaming, APRS">
-<img src="docs/ux/screens/240x320i10x5/zone_offer.png" width="200" alt="A zone shared by another radio, offered for import">
-</p>
-<p>
-<img src="docs/ux/screens/160x120i5/rx_group.png" width="200" alt="A group call with the caller's name and location">
-<img src="docs/ux/screens/160x120i5/message_view.png" width="200" alt="A text message with quick replies">
-<img src="docs/ux/screens/160x120i5/zone_offer_preview.png" width="200" alt="Previewing a shared zone's channels">
-<img src="docs/ux/screens/160x120i5/emergency.png" width="200" alt="An emergency call">
-</p>
-<p>
-<img src="docs/ux/screens/128x64/home_fm.png" width="200" alt="Home screen on an FM channel">
-<img src="docs/ux/screens/128x64/tx.png" width="200" alt="Transmitting">
-<img src="docs/ux/screens/128x64/contacts.png" width="200" alt="Contacts">
-<img src="docs/ux/screens/128x64/zones.png" width="200" alt="Zones">
-</p>
+The DM-1701 is not an active KE5EUA release target. Other upstream board definitions are retained for upstream compatibility, not as supported products of this fork.
 
-<sub>Top to bottom: DM-32UV (240x320 color), DM-1701 (160x120 color) and DM-1801 Pro (128x64 mono) screens, rendered
-by the UI simulator (`make -C tests/host ui-gallery`).</sub>
+## Screenshots
+
+These are actual firmware UI simulator renders from the KE5EUA green/logo build, not photographs of hardware.
+
+| DB25-D / PRO | DM-32UV |
+|---|---|
+| <img src="docs/ux/ke5eua/db25d-logo.png" width="240" alt="DB25-D KE5EUA startup logo"> | <img src="docs/ux/ke5eua/dm32-logo.png" width="240" alt="DM-32UV KE5EUA startup logo"> |
+| <img src="docs/ux/ke5eua/db25d-green.png" width="240" alt="DB25-D Night Shift Green theme"> | <img src="docs/ux/ke5eua/dm32-green.png" width="240" alt="DM-32UV Night Shift Green theme"> |
+
+Both radios offer Dark (default), Light, High Contrast, Night (red) and Night Shift Green. Select **Settings > Display > Theme > Night Shift Green**. The original KE5EUA / WRJV225 artwork is embedded; factory bootloader status screens remain unchanged.
+
+## Highlights
+
+| Feature | DB25-D | DM-32UV |
+|---|---|---|
+| FM, DMR, P25 (including Phase 2), NXDN, YSF, D-STAR | Enabled | Enabled |
+| APRS AFSK and DMR backend, RX and iGate | Enabled | Enabled |
+| GPS, satellite tracking, nearby repeater database | Enabled | Enabled |
+| Exclusive speaker selection | Enabled | Not enabled |
+| AM airband receive, experimental ACARS receive, broadcast FM | Not enabled | Enabled |
+| Split duplex hotspot | Disabled | Enabled |
+| English user interface | Enabled | Enabled |
+| Spanish and other translations | Disabled | Disabled |
+| M17 | Not present in this source baseline | Not present in this source baseline |
+
+D-STAR and experimental ACARS are compiled and host-tested; physical RF performance on these exact custom builds is not established. A compiled mode is not a guarantee of on-air interoperability. Non-amateur-band receive support does not authorize transmission outside permitted bands.
+
+## Firmware feature matrix
+
+The table lists every setting reported by `make BOARD=<target> print-config` for the default release builds. **On** = compiled in; **Off** = disabled or unsupported. Derived internal flags and any additional build-specific metadata are recorded in the release manifests.
+
+| Build switch | DB25-D | DM-32UV |
+|---|---|---|
+| `USB_SERIAL_REQUEST` | Off | Off |
+| `FM` | On | On |
+| `SUBTONE` | On | On |
+| `DMR` | On | On |
+| `DMR_PRIVACY` | On | On |
+| `DMR_AES` | On | On |
+| `DMR_GPS` | On | On |
+| `DMR_SMS` | On | On |
+| `DMR_TMS` | On | On |
+| `DMR_ARS` | On | On |
+| `DMR_LRRP` | On | On |
+| `DMR_EMERGENCY` | On | On |
+| `DMR_ROAMING` | On | On |
+| `DMR_TRUNK` | On | On |
+| `DMR_TRUNK_TX` | On | On |
+| `DMR_TRUNK_SUPL` | On | On |
+| `DMR_TRUNK_GW` | On | On |
+| `VOICE_CAPTURE` | Off | Off |
+| `DMR_IP_GATEWAY` | On | On |
+| `ZONE_SHARE` | On | On |
+| `DMR_UDP_COMPRESS` | On | On |
+| `NET_TCP` | On | On |
+| `NET_KISS` | On | On |
+| `NET_HTTP` | On | On |
+| `NET_WEBCTL` | On | On |
+| `NET_RIGCTL` | On | On |
+| `NET_APRSIS` | On | On |
+| `NET_USRP` | Off | Off |
+| `MDNS` | On | On |
+| `TFTP` | On | On |
+| `TFTP_IDDB` | On | On |
+| `IDDB_COMPACT` | On | On |
+| `DMR_CONTROL_STATION` | On | On |
+| `SNMP` | On | On |
+| `SFR` | On | On |
+| `TASK_STACKS` | On | On |
+| `USB` | Off | Off |
+| `HOSTLINK` | On | On |
+| `USB_NETWORK` | Off | Off |
+| `NET_PPP` | On | On |
+| `HOTSPOT` | On | On |
+| `HOTSPOT_SPLIT` | Off | On |
+| `DEBUGLINK` | On | On |
+| `DEBUGLINK_DMRIP` | Off | Off |
+| `DEBUG_MEM` | On | On |
+| `CPS_OPENFW` | On | On |
+| `CPS_FAST` | On | On |
+| `VFO` | On | On |
+| `DIAG` | On | On |
+| `BENCH_DIAG` | Off | Off |
+| `FONT_XL` | Off | On |
+| `FONT_AA` | Off | On |
+| `FONT_BIG` | Off | On |
+| `LANG_ES` | Off | Off |
+| `LANG_IT` | Off | Off |
+| `LANG_FR` | Off | Off |
+| `LANG_PT` | Off | Off |
+| `LANG_ZH` | Off | Off |
+| `CJK_GLYPHS` | Off | Off |
+| `LANG_DEFAULT_ES` | Off | Off |
+| `LANG_DEFAULT_IT` | Off | Off |
+| `LANG_DEFAULT_FR` | Off | Off |
+| `LANG_DEFAULT_PT` | Off | Off |
+| `LANG_DEFAULT_ZH` | Off | Off |
+| `UI_COLOR` | On | On |
+| `UI_SETTINGS` | On | On |
+| `KE5EUA_GREEN` | On | On |
+| `KE5EUA_SPLASH` | On | On |
+| `SCAN` | On | On |
+| `DUAL_WATCH` | On | On |
+| `BEEP` | On | On |
+| `SIG_TONES` | On | On |
+| `FM_TX_TONES` | On | On |
+| `DTMF` | On | On |
+| `RX_EXT` | On | On |
+| `VOX` | Off | Off |
+| `REF_TRIM` | On | On |
+| `SPEAKER_SELECT` | On | Off |
+| `VIBRATE` | Off | Off |
+| `BT` | Off | Off |
+| `BT_AUDIO` | Off | Off |
+| `BT_HOSTLINK` | Off | Off |
+| `FOTA` | Off | Off |
+| `FOTA_UNSIGNED` | Off | Off |
+| `BT01` | Off | Off |
+| `GPS` | On | On |
+| `STUB_ENTRY` | On | On |
+| `NAND_STORAGE` | On | Off |
+| `CRASH_LOG` | On | On |
+| `CRASH_SCREEN` | On | On |
+| `SUPPORT_INFO` | On | On |
+| `FAULT_TRACE` | On | On |
+| `AM_RX` | Off | On |
+| `BCAST_FM` | Off | On |
+| `APRS` | On | On |
+| `APRS_AFSK` | On | On |
+| `APRS_RX` | On | On |
+| `APRS_IGATE` | On | On |
+| `GPS_SKY` | On | On |
+| `SATELLITE_TLE` | On | On |
+| `REPEATER_LIST` | On | On |
+| `ACARS` | Off | On |
+| `KEY_ASSIGN` | On | On |
+| `CHANNEL_LIST` | On | On |
+| `CHANNEL_EDIT` | On | On |
+| `ZONE_EDIT` | On | On |
+| `CONTACT_EDIT` | On | On |
+| `P25` | On | On |
+| `P25_TRUNK` | On | On |
+| `P25_PHASE2` | On | On |
+| `NXDN` | On | On |
+| `NXDN_SCRAMBLER` | On | On |
+| `YSF` | On | On |
+| `DSTAR` | On | On |
+| `AIR_RX_ADAPT` | On | On |
+
+## Desktop CPS v0.3.25
+
+The KE5EUA RadioFoundry CPS supports both models through their programming cable and detects firmware/model capabilities before writing. It provides channel, zone and contact editing, codeplug backup/restore, presets, CSV import, nearby repeater and satellite profile management, feature-aware modes, and compatible firmware update/recovery. Live Settings uses the radio's native menu over its debug link to adjust supported settings; it is not an offline editor of every internal variable.
+
+- Ubuntu/Debian: `sudo apt install ./ke5eua-radiofoundry-cps_0.3.25_all.deb`
+- RPM-based Linux: install the RPM with the distribution's dependency-resolving package manager (see release notes).
+- Windows x64: extract the portable ZIP and start the included launcher.
+
+The CPS and firmware should be downloaded from the same KE5EUA release. Verify the published SHA-256 sums. Back up the radio and keep the appropriate stock codec. Never flash a binary for the other model. The proprietary codec is **not included**.
+
+## Build both radios
+
+Requires C-SKY GCC 15.2.0, Python and GNU Make, plus initialized submodules. See [toolchain setup](docs/dev/building.md).
+
+```sh
+git submodule update --init --recursive
+make BOARD=db25d -j4 all stack-check
+make BOARD=dm32 -j4 all stack-check
+make -C tests/host run-dstar run-radiofoundry-port
+```
+
+The release contains matched BIN and JSON manifests for each radio, application sizes and checksums, plus CPS packages and source. Hardware testing has not been performed on the specific KE5EUA release images. Firmware is provided under [MIT](LICENSE); see [AUTHORS](AUTHORS), [CONTRIBUTORS](CONTRIBUTORS) and [LICENSES](LICENSES).
+
+---
+
+## Upstream reference (not KE5EUA release scope)
+
+The following RadioFoundry registry and documentation describe the wider upstream project, including boards this fork does not release. Retained to preserve upstream documentation and generated registry checks.
 
 ## Radios and status
 

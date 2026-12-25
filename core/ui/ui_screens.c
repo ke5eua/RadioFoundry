@@ -41,7 +41,7 @@ static void accent_apply(void)
 	ui_col.chnum = ui_col.dim;
 	if (!CONFIG_UI_COLOR)
 		return;
-	if (ui_theme == UI_THEME_NIGHT) {
+	if (ui_theme == UI_THEME_NIGHT || (CONFIG_KE5EUA_GREEN && ui_theme == UI_THEME_NIGHT_GREEN)) {
 		ui_col.strip_bg = ui_col.focus = ui_col.chnum = ui_col.fg;
 		ui_col.strip_warn = ui_col.focus_fg = ui_col.bg;
 		return;
@@ -112,6 +112,20 @@ void ui_theme_set(uint8_t theme)
 		accent_apply();
 		return;
 	}
+#if CONFIG_KE5EUA_GREEN
+	if (theme == UI_THEME_NIGHT_GREEN) {
+		// The original Night Shift Green palette keeps the brightest green below full intensity.
+		ui_col.bg = RGB565(0, 0, 0);
+		ui_col.fg = ui_col.tx = ui_col.warn = RGB565(0, 168, 0);
+		ui_col.dim = ui_col.rx = ui_col.priv = RGB565(0, 136, 0);
+		ui_col.line = RGB565(0, 80, 0);
+		ui_col.idle = ui_col.hint_bg = RGB565(0, 36, 0);
+		ui_col.pill_fg = ui_col.bg;
+		ui_col.idle_fg = ui_col.fg;
+		accent_apply();
+		return;
+	}
+#endif
 	if (theme == UI_THEME_LIGHT) {
 		// Light: dark text on white; the meaning colors darker so they read on white
 		ui_col.bg = RGB565(255, 255, 255);
@@ -931,6 +945,19 @@ static int draw_wordmark(const font_t *f, int y)
 	gfx_text(f, x, y, "Radio", gfx_bpp() == 1 ? ui_col.fg : AMBER);
 	gfx_text(f, x + w1, y, "Foundry", ui_col.fg);
 	return f->h;
+}
+
+#if CONFIG_KE5EUA_SPLASH
+#include "ke5eua_splash.inc"
+#endif
+
+void ui_draw_startup_splash(const char *board_name, const char *version, const char *line1, const char *line2)
+{
+#if CONFIG_KE5EUA_SPLASH
+	if (draw_ke5eua_logo())
+		return;
+#endif
+	ui_draw_splash(board_name, version, line1, line2);
 }
 
 void ui_draw_splash(const char *board_name, const char *version, const char *line1, const char *line2)

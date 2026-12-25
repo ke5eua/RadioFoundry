@@ -4602,7 +4602,7 @@ static bool run_token(char *t, char *err, size_t len)
 		}
 		char l1[17], l2[17];
 		ui_svc_boot_text(l1, l2);
-		ui_draw_splash(board.name, "a1b2c3d4", l1, l2);
+		ui_draw_startup_splash(board.name, "a1b2c3d4", l1, l2);
 		return true;
 	}
 	if (strcmp(t, "offfailed") == 0) {	// the housekeeping task couldn't switch off (the knob holds the supply)
@@ -4924,7 +4924,11 @@ static bool run_token(char *t, char *err, size_t len)
 	return press(t, false, err, len);
 }
 
-const char *const sim_themes[SIM_THEME_COUNT] = { "dark", "light", "high_contrast", "night" };	// ui_theme_set's order
+const char *const sim_themes[SIM_THEME_COUNT] = { "dark", "light", "high_contrast", "night"
+#if CONFIG_KE5EUA_GREEN
+	, "green"
+#endif
+};	// ui_theme_set's order
 
 int sim_theme_find(const char *name)
 {

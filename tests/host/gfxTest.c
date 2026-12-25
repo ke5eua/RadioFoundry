@@ -648,6 +648,26 @@ static void test_night_palette(void)
 		for (int x = 2; x < 4 * ui_layout.small->w; x++)
 			bright += gfx_get_pixel(x, y) == ui_col.idle_fg;
 	CHECK(gfx_get_pixel(1, 1) == ui_col.idle && bright > 10);
+#if CONFIG_KE5EUA_GREEN
+	for (uint8_t a = 0; a < UI_ACCENT_COUNT; a++) {
+		ui_accent_set(a);
+		ui_theme_set(UI_THEME_NIGHT_GREEN);
+		const color_t *c = (const color_t *)&ui_col;
+		bool green = true;
+		for (size_t i = 0; i < sizeof ui_col / sizeof(color_t); i++)
+			green = green && (c[i] & 0xF81Fu) == 0;
+		CHECK(green && ui_col.fg == RGB565(0, 168, 0) && ui_col.focus == ui_col.fg);
+	}
+#endif
+#if CONFIG_KE5EUA_SPLASH
+	gfx_clear(0);
+	ui_draw_startup_splash("Model", "test", "", "");
+	unsigned lit = 0;
+	for (int y = 0; y < gfx_height(); y++)
+		for (int x = 0; x < gfx_width(); x++)
+			lit += gfx_get_pixel(x, y) != 0;
+	CHECK(lit > 100);
+#endif
 	// Out of range: dark
 	ui_theme_set(UI_THEME_COUNT);
 	CHECK(ui_theme_get() == UI_THEME_DARK && ui_col.idle_fg == RGB565(255, 255, 255));
