@@ -4,9 +4,25 @@
 
 Maintained by Michael D. Hopwood Jr. (KE5EUA). This fork builds on [RadioFoundry](https://github.com/RadioFoundry/RadioFoundry), retains its original authorship and MIT firmware license, and adds the KE5EUA feature set. The CPS has its own GPL-3.0-or-later license and third-party notices.
 
-[Releases](https://github.com/ke5eua/RadioFoundry/releases) · [Features](#firmware-feature-matrix) · [CPS](#desktop-cps-v0325) · [Building](#build-both-radios) · [User manual](docs/user/README.md)
+[Releases](https://github.com/ke5eua/RadioFoundry/releases) · [Features](#firmware-feature-matrix) · [CPS](#desktop-cps-v043) · [Building](#build-both-radios) · [User manual](docs/user/README.md)
 
-**Release source:** [`ke5eua/repeater-acars-speaker`](https://github.com/ke5eua/RadioFoundry/tree/ke5eua/repeater-acars-speaker) · [December 25, 2026 release](https://github.com/ke5eua/RadioFoundry/releases/tag/ke5eua-2026.12.25). The firmware and CPS described below are from this feature branch, not the upstream-compatible `main` branch.
+**Release source:** [`ke5eua/repeater-acars-speaker`](https://github.com/ke5eua/RadioFoundry/tree/ke5eua/repeater-acars-speaker) · [December 26, 2026 release](https://github.com/ke5eua/RadioFoundry/releases/tag/ke5eua-2026.12.26-cps-0.4.3). The firmware and CPS described below are from this feature branch, not the upstream-compatible `main` branch.
+
+## Latest release — December 26, 2026
+
+- **Firmware revision:** [`39097b80`](https://github.com/ke5eua/RadioFoundry/commit/39097b80ea52a7c2b8b16b50ad5c210f5c317ec7) for both targets; upstream through `625f6f1a` (NXDN scrambled receive error recovery).
+- **Desktop CPS:** v0.4.3 for both models; matched native offline settings and codeplug mode layouts.
+- **Release tag:** `ke5eua-2026.12.26-cps-0.4.3`. This tag pins the actual firmware source, independent of later documentation-only changes.
+
+| Download | Format |
+|---|---|
+| [DB25-D + DM-32UV firmware](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.26-cps-0.4.3/KE5EUA-RadioFoundry-Firmware-39097b80.zip) | ZIP: both BINs, matching JSON manifests, configuration, tests and checksums |
+| [Linux x86_64 CPS](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.26-cps-0.4.3/KE5EUA-RadioFoundry-CPS-v0.4.3-x86_64.AppImage) | AppImage |
+| [Ubuntu / Zorin / Debian CPS](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.26-cps-0.4.3/ke5eua-radiofoundry-cps_0.4.3_all.deb) | DEB |
+| [Fedora / RPM Linux CPS](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.26-cps-0.4.3/ke5eua-radiofoundry-cps-0.4.3-1.noarch.rpm) | RPM |
+| [Windows x64 CPS](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.26-cps-0.4.3/KE5EUA-RadioFoundry-CPS-v0.4.3-Windows-x64.zip) | Portable ZIP |
+| [CPS source](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.26-cps-0.4.3/KE5EUA-RadioFoundry-CPS-v0.4.3-Source.zip) | ZIP |
+| [SHA-256 checksums](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.26-cps-0.4.3/KE5EUA-RadioFoundry-39097b80-CPS-0.4.3-SHA256SUMS.txt) | TXT |
 
 ## Supported radios
 
@@ -23,8 +39,8 @@ These are actual firmware UI simulator renders from the KE5EUA green/logo build,
 
 | DB25-D / PRO | DM-32UV |
 |---|---|
-| <img src="https://github.com/ke5eua/RadioFoundry/raw/refs/tags/ke5eua-2026.12.25/docs/ux/ke5eua/db25d-logo.png" width="240" alt="DB25-D KE5EUA startup logo"> | <img src="https://github.com/ke5eua/RadioFoundry/raw/refs/tags/ke5eua-2026.12.25/docs/ux/ke5eua/dm32-logo.png" width="240" alt="DM-32UV KE5EUA startup logo"> |
-| <img src="https://github.com/ke5eua/RadioFoundry/raw/refs/tags/ke5eua-2026.12.25/docs/ux/ke5eua/db25d-green.png" width="240" alt="DB25-D Night Shift Green theme"> | <img src="https://github.com/ke5eua/RadioFoundry/raw/refs/tags/ke5eua-2026.12.25/docs/ux/ke5eua/dm32-green.png" width="240" alt="DM-32UV Night Shift Green theme"> |
+| <img src="https://github.com/ke5eua/RadioFoundry/raw/refs/tags/ke5eua-2026.12.26-cps-0.4.3/docs/ux/ke5eua/db25d-logo.png" width="240" alt="DB25-D KE5EUA startup logo"> | <img src="https://github.com/ke5eua/RadioFoundry/raw/refs/tags/ke5eua-2026.12.26-cps-0.4.3/docs/ux/ke5eua/dm32-logo.png" width="240" alt="DM-32UV KE5EUA startup logo"> |
+| <img src="https://github.com/ke5eua/RadioFoundry/raw/refs/tags/ke5eua-2026.12.26-cps-0.4.3/docs/ux/ke5eua/db25d-green.png" width="240" alt="DB25-D Night Shift Green theme"> | <img src="https://github.com/ke5eua/RadioFoundry/raw/refs/tags/ke5eua-2026.12.26-cps-0.4.3/docs/ux/ke5eua/dm32-green.png" width="240" alt="DM-32UV Night Shift Green theme"> |
 
 Both radios offer Dark (default), Light, High Contrast, Night (red) and Night Shift Green. Select **Settings > Display > Theme > Night Shift Green**. The original KE5EUA / WRJV225 artwork is embedded; factory bootloader status screens remain unchanged.
 
@@ -32,164 +48,212 @@ Both radios offer Dark (default), Light, High Contrast, Night (red) and Night Sh
 
 | Feature | DB25-D | DM-32UV |
 |---|---|---|
-| FM, DMR, P25 (including Phase 2), NXDN, YSF, D-STAR | Enabled | Enabled |
+| FM, DMR, P25 Phase 1 and Phase 2 receive, NXDN, YSF, D-STAR | Enabled | Enabled |
 | APRS AFSK and DMR backend, RX and iGate | Enabled | Enabled |
 | GPS, satellite tracking, nearby repeater database | Enabled | Enabled |
 | Exclusive speaker selection | Enabled | Not enabled |
 | AM airband receive, experimental ACARS receive, broadcast FM | Not enabled | Enabled |
 | Split duplex hotspot | Disabled | Enabled |
+| Offline native CPS settings | Enabled | Enabled |
 | English user interface | Enabled | Enabled |
 | Spanish and other translations | Disabled | Disabled |
-| M17 | Not present in this source baseline | Not present in this source baseline |
+| M17 | Not enabled in this release | Not enabled in this release |
 
 D-STAR and experimental ACARS are compiled and host-tested; physical RF performance on these exact custom builds is not established. A compiled mode is not a guarantee of on-air interoperability. Non-amateur-band receive support does not authorize transmission outside permitted bands.
 
 ## Firmware feature matrix
 
-The table lists every setting reported by `make BOARD=<target> print-config` for the default release builds. **On** = compiled in; **Off** = disabled or unsupported. Derived internal flags and any additional build-specific metadata are recorded in the release manifests.
+Every resolved build switch in the released `39097b80` BIN/JSON pairs is listed below; the configuration files in the firmware ZIP and their manifest `features` / `off` fields agree exactly. **On** means compiled in, **Off** means disabled or unsupported for that image. These are compile-time flags, not necessarily individually exposed user settings, and not proof of physical RF validation.
+
+| Target | Enabled | Disabled |
+|---|---:|---:|
+| DB25-D / PRO | 83 | 32 |
+| DM-32UV | 88 | 27 |
+
+The obsolete `CJK_GLYPHS` switch was removed upstream; all language switches, including Chinese and Spanish, remain off. M17 has no enabled feature flag in either released manifest. All other resolved switches match the previous settings-enabled images.
 
 | Build switch | DB25-D | DM-32UV |
 |---|---|---|
-| `USB_SERIAL_REQUEST` | Off | Off |
-| `FM` | On | On |
-| `SUBTONE` | On | On |
-| `DMR` | On | On |
-| `DMR_PRIVACY` | On | On |
-| `DMR_AES` | On | On |
-| `DMR_GPS` | On | On |
-| `DMR_SMS` | On | On |
-| `DMR_TMS` | On | On |
-| `DMR_ARS` | On | On |
-| `DMR_LRRP` | On | On |
-| `DMR_EMERGENCY` | On | On |
-| `DMR_ROAMING` | On | On |
-| `DMR_TRUNK` | On | On |
-| `DMR_TRUNK_TX` | On | On |
-| `DMR_TRUNK_SUPL` | On | On |
-| `DMR_TRUNK_GW` | On | On |
-| `VOICE_CAPTURE` | Off | Off |
-| `DMR_IP_GATEWAY` | On | On |
-| `ZONE_SHARE` | On | On |
-| `DMR_UDP_COMPRESS` | On | On |
-| `NET_TCP` | On | On |
-| `NET_KISS` | On | On |
-| `NET_HTTP` | On | On |
-| `NET_WEBCTL` | On | On |
-| `NET_RIGCTL` | On | On |
-| `NET_APRSIS` | On | On |
-| `NET_USRP` | Off | Off |
-| `MDNS` | On | On |
-| `TFTP` | On | On |
-| `TFTP_IDDB` | On | On |
-| `IDDB_COMPACT` | On | On |
-| `DMR_CONTROL_STATION` | On | On |
-| `SNMP` | On | On |
-| `SFR` | On | On |
-| `TASK_STACKS` | On | On |
-| `USB` | Off | Off |
-| `HOSTLINK` | On | On |
-| `USB_NETWORK` | Off | Off |
-| `NET_PPP` | On | On |
-| `HOTSPOT` | On | On |
-| `HOTSPOT_SPLIT` | Off | On |
+| `ACARS` | Off | On |
+| `AIR_RX_ADAPT` | On | On |
+| `AM_RX` | Off | On |
+| `APRS` | On | On |
+| `APRS_AFSK` | On | On |
+| `APRS_IGATE` | On | On |
+| `APRS_RX` | On | On |
+| `BCAST_FM` | Off | On |
+| `BEEP` | On | On |
+| `BENCH_DIAG` | Off | Off |
+| `BT` | Off | Off |
+| `BT01` | Off | Off |
+| `BT_AUDIO` | Off | Off |
+| `BT_HOSTLINK` | Off | Off |
+| `CHANNEL_EDIT` | On | On |
+| `CHANNEL_LIST` | On | On |
+| `CONTACT_EDIT` | On | On |
+| `CPS_FAST` | On | On |
+| `CPS_OPENFW` | On | On |
+| `CPS_SETTINGS` | On | On |
+| `CRASH_LOG` | On | On |
+| `CRASH_SCREEN` | On | On |
 | `DEBUGLINK` | On | On |
 | `DEBUGLINK_DMRIP` | Off | Off |
 | `DEBUG_MEM` | On | On |
-| `CPS_OPENFW` | On | On |
-| `CPS_FAST` | On | On |
-| `VFO` | On | On |
 | `DIAG` | On | On |
-| `BENCH_DIAG` | Off | Off |
-| `FONT_XL` | Off | On |
+| `DMR` | On | On |
+| `DMR_AES` | On | On |
+| `DMR_ARS` | On | On |
+| `DMR_CONTROL_STATION` | On | On |
+| `DMR_EMERGENCY` | On | On |
+| `DMR_GPS` | On | On |
+| `DMR_IP_GATEWAY` | On | On |
+| `DMR_LRRP` | On | On |
+| `DMR_PRIVACY` | On | On |
+| `DMR_ROAMING` | On | On |
+| `DMR_SMS` | On | On |
+| `DMR_TMS` | On | On |
+| `DMR_TRUNK` | On | On |
+| `DMR_TRUNK_GW` | On | On |
+| `DMR_TRUNK_SUPL` | On | On |
+| `DMR_TRUNK_TX` | On | On |
+| `DMR_UDP_COMPRESS` | On | On |
+| `DSTAR` | On | On |
+| `DTMF` | On | On |
+| `DUAL_WATCH` | On | On |
+| `FAULT_TRACE` | On | On |
+| `FM` | On | On |
+| `FM_TX_TONES` | On | On |
 | `FONT_AA` | Off | On |
 | `FONT_BIG` | Off | On |
-| `LANG_ES` | Off | Off |
-| `LANG_IT` | Off | Off |
-| `LANG_FR` | Off | Off |
-| `LANG_PT` | Off | Off |
-| `LANG_ZH` | Off | Off |
-| `CJK_GLYPHS` | Off | Off |
-| `LANG_DEFAULT_ES` | Off | Off |
-| `LANG_DEFAULT_IT` | Off | Off |
-| `LANG_DEFAULT_FR` | Off | Off |
-| `LANG_DEFAULT_PT` | Off | Off |
-| `LANG_DEFAULT_ZH` | Off | Off |
-| `UI_COLOR` | On | On |
-| `UI_SETTINGS` | On | On |
-| `KE5EUA_GREEN` | On | On |
-| `KE5EUA_SPLASH` | On | On |
-| `SCAN` | On | On |
-| `DUAL_WATCH` | On | On |
-| `BEEP` | On | On |
-| `SIG_TONES` | On | On |
-| `FM_TX_TONES` | On | On |
-| `DTMF` | On | On |
-| `RX_EXT` | On | On |
-| `VOX` | Off | Off |
-| `REF_TRIM` | On | On |
-| `SPEAKER_SELECT` | On | Off |
-| `VIBRATE` | Off | Off |
-| `BT` | Off | Off |
-| `BT_AUDIO` | Off | Off |
-| `BT_HOSTLINK` | Off | Off |
+| `FONT_XL` | Off | On |
 | `FOTA` | Off | Off |
 | `FOTA_UNSIGNED` | Off | Off |
-| `BT01` | Off | Off |
 | `GPS` | On | On |
-| `STUB_ENTRY` | On | On |
-| `NAND_STORAGE` | On | Off |
-| `CRASH_LOG` | On | On |
-| `CRASH_SCREEN` | On | On |
-| `SUPPORT_INFO` | On | On |
-| `FAULT_TRACE` | On | On |
-| `AM_RX` | Off | On |
-| `BCAST_FM` | Off | On |
-| `APRS` | On | On |
-| `APRS_AFSK` | On | On |
-| `APRS_RX` | On | On |
-| `APRS_IGATE` | On | On |
 | `GPS_SKY` | On | On |
-| `SATELLITE_TLE` | On | On |
-| `REPEATER_LIST` | On | On |
-| `ACARS` | Off | On |
+| `HOSTLINK` | On | On |
+| `HOTSPOT` | On | On |
+| `HOTSPOT_SPLIT` | Off | On |
+| `IDDB_COMPACT` | On | On |
+| `KE5EUA_GREEN` | On | On |
+| `KE5EUA_SPLASH` | On | On |
 | `KEY_ASSIGN` | On | On |
-| `CHANNEL_LIST` | On | On |
-| `CHANNEL_EDIT` | On | On |
-| `ZONE_EDIT` | On | On |
-| `CONTACT_EDIT` | On | On |
-| `P25` | On | On |
-| `P25_TRUNK` | On | On |
-| `P25_PHASE2` | On | On |
+| `LANG_DEFAULT_ES` | Off | Off |
+| `LANG_DEFAULT_FR` | Off | Off |
+| `LANG_DEFAULT_IT` | Off | Off |
+| `LANG_DEFAULT_PT` | Off | Off |
+| `LANG_DEFAULT_ZH` | Off | Off |
+| `LANG_ES` | Off | Off |
+| `LANG_FR` | Off | Off |
+| `LANG_IT` | Off | Off |
+| `LANG_PT` | Off | Off |
+| `LANG_ZH` | Off | Off |
+| `MDNS` | On | On |
+| `NAND_STORAGE` | On | Off |
+| `NET_APRSIS` | On | On |
+| `NET_HTTP` | On | On |
+| `NET_KISS` | On | On |
+| `NET_PPP` | On | On |
+| `NET_RIGCTL` | On | On |
+| `NET_TCP` | On | On |
+| `NET_USRP` | Off | Off |
+| `NET_WEBCTL` | On | On |
 | `NXDN` | On | On |
 | `NXDN_SCRAMBLER` | On | On |
+| `P25` | On | On |
+| `P25_PHASE2` | On | On |
+| `P25_TRUNK` | On | On |
+| `REF_TRIM` | On | On |
+| `REPEATER_LIST` | On | On |
+| `RX_EXT` | On | On |
+| `SATELLITE_TLE` | On | On |
+| `SCAN` | On | On |
+| `SFR` | On | On |
+| `SIG_TONES` | On | On |
+| `SNMP` | On | On |
+| `SPEAKER_SELECT` | On | Off |
+| `STUB_ENTRY` | On | On |
+| `SUBTONE` | On | On |
+| `SUPPORT_INFO` | On | On |
+| `TASK_STACKS` | On | On |
+| `TFTP` | On | On |
+| `TFTP_IDDB` | On | On |
+| `UI_COLOR` | On | On |
+| `UI_SETTINGS` | On | On |
+| `USB` | Off | Off |
+| `USB_NETWORK` | Off | Off |
+| `USB_SERIAL_REQUEST` | Off | Off |
+| `VFO` | On | On |
+| `VIBRATE` | Off | Off |
+| `VOICE_CAPTURE` | Off | Off |
+| `VOX` | Off | Off |
 | `YSF` | On | On |
-| `DSTAR` | On | On |
-| `AIR_RX_ADAPT` | On | On |
+| `ZONE_EDIT` | On | On |
+| `ZONE_SHARE` | On | On |
 
-## Desktop CPS v0.3.25
 
-The KE5EUA RadioFoundry CPS supports both models through their programming cable and detects firmware/model capabilities before writing. It provides channel, zone and contact editing, codeplug backup/restore, presets, CSV import, nearby repeater and satellite profile management, feature-aware modes, and compatible firmware update/recovery. Live Settings uses the radio's native menu over its debug link to adjust supported settings; it is not an offline editor of every internal variable.
+## Desktop CPS v0.4.3
 
-- Ubuntu/Debian: `sudo apt install ./ke5eua-radiofoundry-cps_0.3.25_all.deb`
-- RPM-based Linux: install the RPM with the distribution's dependency-resolving package manager (see release notes).
+The native Qt desktop editor supports both radios through a USB serial programming cable. Its web-editor-inspired workspace has remembered light/dark appearance, searchable editable tables, mode filters, channel/zone/contact/RX group/DTMF/APRS/DMR ID editing, CSV and qdmr imports and exports, presets, undo/redo, repeater import, nearby lists and satellite TLE profiles. The integrated flasher supports model-specific installation, update and recovery with manifest and identity checks.
+
+### CPS screenshots
+
+Fresh captures of **v0.4.3**, running locally without connected hardware. Channels and the two-row native settings profile are illustrative test data, not a real radio read; empty repeater and satellite views show their import controls.
+
+| Dark codeplug editor | Light codeplug editor |
+|---|---|
+| ![Dark codeplug editor](docs/ux/ke5eua/cps-v0.4.3/codeplug-dark.png) | ![Light codeplug editor](docs/ux/ke5eua/cps-v0.4.3/codeplug-light.png) |
+
+| Offline native settings | Firmware flasher |
+|---|---|
+| ![Offline settings with illustrative profile](docs/ux/ke5eua/cps-v0.4.3/native-settings.png) | ![Firmware flasher](docs/ux/ke5eua/cps-v0.4.3/firmware-flasher.png) |
+
+| Repeater import | Satellite management |
+|---|---|
+| ![Repeater import](docs/ux/ke5eua/cps-v0.4.3/repeaters.png) | ![Satellite management](docs/ux/ke5eua/cps-v0.4.3/satellites.png) |
+
+### Offline radio settings
+
+Both release images advertise `CPS_SETTINGS`. Read the settings profile once from an unlocked radio, save it, edit the typed values offline, and reconnect the same radio and firmware to explicitly write changes. The CPS checks the model, UID, revision and original values; it verifies writes and persistence status. Writes are sequential, not atomic: reread before retrying a failed write. Read a new profile after upgrading firmware and reread the codeplug after changing native settings.
+
+The editor covers ordinary editable native Settings menu rows (71 descriptors in the host fixture, including unavailable rows; per-model lists differ). It does **not** yet cover every specialized screen: privacy credentials/type, fixed coordinates, signal-tone steps, roaming tools, VFO and advanced APRS fields beyond the codeplug editor require dedicated workflows. Hidden calibration, resets, diagnostics and compile-time switches are not ordinary settings. No live screen mirroring or remote-key editor is exposed.
+
+### Installation
+
+- Linux x86_64: `chmod +x KE5EUA-RadioFoundry-CPS-v0.4.3-x86_64.AppImage` then run it; use `--appimage-extract-and-run` if FUSE is unavailable.
+- Ubuntu/Zorin/Debian: `sudo apt install ./ke5eua-radiofoundry-cps_0.4.3_all.deb`.
+- Fedora/RPM: `sudo dnf install ./ke5eua-radiofoundry-cps-0.4.3-1.noarch.rpm`.
 - Windows x64: extract the portable ZIP and start the included launcher.
 
-The CPS and firmware should be downloaded from the same KE5EUA release. Verify the published SHA-256 sums. Back up the radio and keep the appropriate stock codec. Never flash a binary for the other model. The proprietary codec is **not included**.
+Use the matched BIN and JSON for the exact radio model. Verify the published SHA-256 sums, back up the codeplug, preserve the appropriate stock codec, use stable power and have a known-good recovery path. The proprietary codec is **not included**.
+
+## Validation and build results
+
+| Target | Image size | Flash saved vs 2b549447 | Minimum remaining stack |
+|---|---:|---:|---:|
+| DB25-D / PRO (install image) | 836,124 bytes | 2,104 bytes | 272 bytes |
+| DM-32UV (application image) | 858,544 bytes | 1,084 bytes | 288 bytes |
+
+Both firmware builds and stack checks passed with C-SKY GCC 15.2.0. Nine targeted firmware host-test groups passed, including NXDN error recovery; the CPS passed **172 regression tests** using the current host simulator. Manifest validation and wrong-model rejection passed. AppImage extract-and-run and DEB startup passed; Windows portable archive and RPM payload were verified. Published package digests match the built assets.
+
+Physical RF/radio operation, Windows GUI execution, Fedora installation and native FUSE execution have not been verified on this release. The pre-existing repeater protocol-ID checker naming collision (`tools/repeaters/rptlist.py`, `VERSION`) remains; full upstream CI is not claimed.
 
 ## Build both radios
 
-Requires C-SKY GCC 15.2.0, Python and GNU Make, plus initialized submodules. See [toolchain setup](docs/dev/building.md).
+Requires C-SKY GCC 15.2.0, Python and GNU Make, plus initialized submodules. See [toolchain setup](docs/dev/building.md). To reproduce the release configuration, check out the published tag and use the resolved per-model configuration text from the release ZIP; prefix each switch with `CONFIG_`. The released build used `LTO=0`.
 
 ```sh
-git clone --branch ke5eua/repeater-acars-speaker https://github.com/ke5eua/RadioFoundry.git
+git clone --branch ke5eua-2026.12.26-cps-0.4.3 https://github.com/ke5eua/RadioFoundry.git
 cd RadioFoundry
 git submodule update --init --recursive
-make BOARD=db25d -j4 all stack-check
-make BOARD=dm32 -j4 all stack-check
+# Set RELEASE_DIR to the extracted firmware ZIP directory (absolute path).
+for board in db25d dm32; do
+    mapfile -t flags < <(sed 's/^/CONFIG_/' "$RELEASE_DIR/$board-config.txt")
+    make BOARD="$board" LTO=0 -j4 "${flags[@]}" all stack-check
+done
 make -C tests/host run-dstar run-radiofoundry-port
 ```
 
-The release contains matched BIN and JSON manifests for each radio, application sizes and checksums, plus CPS packages and source. Hardware testing has not been performed on the specific KE5EUA release images. Firmware is provided under [MIT](LICENSE); see [AUTHORS](AUTHORS), [CONTRIBUTORS](CONTRIBUTORS) and [LICENSES](LICENSES).
+The configuration reproduces the enabled/disabled choices, not necessarily byte-identical binaries (build timestamps and toolchain environment also matter). Firmware is provided under [MIT](LICENSE); see [AUTHORS](AUTHORS), [CONTRIBUTORS](CONTRIBUTORS) and [LICENSES](LICENSES).
 
 ---
 
