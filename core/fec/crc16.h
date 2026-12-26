@@ -9,6 +9,8 @@
 #define FEC_CRC16_H
 
 #include <stddef.h>
+
+#include <stdbool.h>
 #include <stdint.h>
 
 uint16_t fec_crc_ccitt(const uint8_t *p, uint16_t len);
@@ -19,5 +21,10 @@ uint16_t fec_crc_ccitt_run(uint16_t r, const uint8_t *p, uint16_t len);
 // (0x8408), the register from 0xFFFF, the bytes least significant bit first, the remainder inverted, sent low byte
 // first. Its check value over the ASCII "123456789" is 0x906E.
 uint16_t fec_crc_x25(const uint8_t *p, size_t len);
+
+// p[len], p[len + 1] = the CRC of p[0..len - 1] ^ mask, most significant byte first
+void fec_crc_append(uint8_t *p, uint16_t len, uint16_t mask);
+// Its check
+bool fec_crc_ok(const uint8_t *p, uint16_t len, uint16_t mask);
 
 #endif

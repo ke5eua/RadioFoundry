@@ -25,6 +25,10 @@
 #include "config.h"
 #include "radio/host_tx.h"
 #include "app/watchdog.h"
+#if CONFIG_CPS_SETTINGS && CONFIG_DEBUGLINK && CONFIG_UI_SETTINGS
+#include <string.h>
+#include "debuglink/dl_frame.h"
+#endif
 
 #ifndef RFOUNDRY_RELEASE
 #define RFOUNDRY_RELEASE ""
@@ -159,6 +163,63 @@ void ui_get_status(ui_app_status_t *st)
 		st->query = "";
 }
 
+#if CONFIG_CPS_SETTINGS && CONFIG_DEBUGLINK && CONFIG_UI_SETTINGS
+// One cable request is handed to the UI task. The host retries BUSY using
+// the identical payload; only the UI task calls the existing menu setters.
+static uint8_t cps_req[11], cps_reply[DL_REPLY_MAX];
+static uint16_t cps_len, cps_n;
+static uint8_t cps_state; // 0 idle, 1 pending, 2 executing, 3 ready
+static uint32_t cps_at;
+size_t ui_cps_settings_request(const uint8_t *req, uint16_t len, uint8_t *out, size_t cap)
+{
+	if (len == 0 || len > sizeof cps_req || cap == 0) {
+		out[0] = DL_ST_BAD_ARG;
+		return 1;
+	}
+	taskENTER_CRITICAL();
+	if (cps_state == 3 && hal_millis() - cps_at > 3000u)
+		cps_state = 0;
+	if (cps_state == 3 && len == cps_len && memcmp(req, cps_req, len) == 0) {
+		size_t n = cps_n;
+		if (n > cap) {
+			out[0] = DL_ST_TOO_LONG;
+			n = 1;
+		} else {
+			memcpy(out, cps_reply, n);
+		}
+		cps_state = 0;
+		taskEXIT_CRITICAL();
+		return n;
+	}
+	if (cps_state == 0 || cps_state == 3) {
+		memcpy(cps_req, req, len);
+		cps_len = len;
+		cps_at = hal_millis();
+		cps_state = 1;
+	}
+	taskEXIT_CRITICAL();
+	out[0] = DL_ST_BUSY;
+	return 1;
+}
+
+static bool cps_settings_poll(void)
+{
+	taskENTER_CRITICAL();
+	if (cps_state != 1) {
+		taskEXIT_CRITICAL();
+		return false;
+	}
+	cps_state = 2;
+	taskEXIT_CRITICAL();
+	cps_n = (uint16_t)ui_cps_settings_execute(cps_req, cps_len, cps_reply, sizeof cps_reply);
+	taskENTER_CRITICAL();
+	cps_at = hal_millis();
+	cps_state = 3;
+	taskEXIT_CRITICAL();
+	return cps_req[0] == 2;
+}
+#endif
+
 static void ui_task(void *arg)
 {
 	(void)arg;
@@ -234,6 +295,10 @@ static void ui_task(void *arg)
 		// costs the codec 30 ms
 		if (ui_app_tick(&view, now) && (!radio_host_tx() || now - last_draw >= HOST_TX_FRAME_MS))
 			dirty = true;
+		#if CONFIG_CPS_SETTINGS && CONFIG_DEBUGLINK && CONFIG_UI_SETTINGS
+		if (cps_settings_poll())
+			dirty = true;
+#endif
 		if (ui_app_take_wake())
 			radio_active_ms = now;
 		set_backlight(backlight_target(now));

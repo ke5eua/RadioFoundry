@@ -9,6 +9,13 @@
 #include "app/image_stamp.h"
 #include "ui_nav.h"
 #include "ui_svc.h"
+#if CONFIG_CPS_SETTINGS && CONFIG_DEBUGLINK && CONFIG_UI_SETTINGS
+#include "debuglink/dl_frame.h"
+#include "ui_app.h"
+#include "storage/storage.h"
+#include "settings/settings.h"
+#include "radio/host_tx.h"
+#endif
 #include "ui_svc_aprs.h"
 #include "ui_screens.h"
 #include "aprs/aprs_fmt.h"
@@ -8106,6 +8113,187 @@ static void set_range(const set_item_t *s, int32_t *lo, int32_t *hi)
 		*hi = board.power_count > 0 ? board.power_count - 1 : 0;
 	}
 }
+
+#if CONFIG_CPS_SETTINGS && CONFIG_DEBUGLINK
+// The same descriptors and setters as Settings, without opening a screen.
+// Secret keys and their destructive type selector need a separate workflow.
+static bool cps_exported(const set_item_t *s)
+{
+	return s->type != ST_ACTION && s->id != UI_SET_PRIVACY_KEY &&
+	       s->id != UI_SET_PRIVACY_TYPE && !set_hidden(s);
+}
+
+static const set_item_t *cps_find(uint8_t id, uint8_t *g)
+{
+	for (uint8_t k = 0; k < GROUPS; k++)
+		for (uint8_t j = 0; j < groups[k].count; j++) {
+			const set_item_t *s = &groups[k].items[j];
+			if (s->id == id && cps_exported(s)) {
+				*g = k;
+				return s;
+			}
+		}
+	return NULL;
+}
+
+static bool cps_choice(const set_item_t *s, int32_t v)
+{
+#if CONFIG_KEY_ASSIGN
+	if (s->id >= UI_SET_KEY_FIRST && s->id <= UI_SET_KEY_LAST && !ui_svc_key_offered(s->id, v))
+		return false;
+#endif
+#if CONFIG_POSITION && !CONFIG_GPS
+	if (s->id == UI_SET_POS_SOURCE && v == POSITION_GPS)
+		return false;
+#endif
+	if (s->type == ST_TOGGLE)
+		return v == 0 || v == 1;
+	if (s->type == ST_LIST) {
+		for (uint8_t k = 0; k < s->n; k++)
+			if (s->values[k] == v)
+				return true;
+		return false;
+	}
+	int32_t lo, hi;
+	set_range(s, &lo, &hi);
+	return v >= lo && v <= hi;
+}
+
+static void cps_put32(uint8_t *p, int32_t v)
+{
+	uint32_t u = (uint32_t)v;
+	for (unsigned k = 0; k < 4; k++)
+		p[k] = (uint8_t)(u >> (8u * k));
+}
+
+static int32_t cps_get32(const uint8_t *p)
+{
+	return (int32_t)((uint32_t)p[0] | ((uint32_t)p[1] << 8) |
+			 ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24));
+}
+
+static bool cps_text(uint8_t *out, size_t cap, size_t *at, const char *s)
+{
+	size_t n = s != NULL ? strlen(s) : 0;
+	if (n > 255 || *at + 1 + n > cap)
+		return false;
+	out[(*at)++] = (uint8_t)n;
+	if (n)
+		memcpy(out + *at, s, n);
+	*at += n;
+	return true;
+}
+
+size_t __attribute__((noinline)) ui_cps_settings_execute(const uint8_t *req, uint16_t len, uint8_t *out, size_t cap)
+{
+	out[0] = DL_ST_BAD_ARG;
+	if (len == 0 || cap < 20)
+		return 1;
+	if (req[0] == 0 && len == 1) {
+		out[0] = DL_ST_OK;
+		out[1] = 1; // schema protocol version
+		size_t at = 2;
+		for (uint8_t id = 0; id < UI_SET_COUNT; id++) {
+			uint8_t g;
+			if (cps_find(id, &g) != NULL) {
+				if (at == cap) {
+					out[0] = DL_ST_TOO_LONG;
+					return 1;
+				}
+				out[at++] = id;
+			}
+		}
+		return at;
+	}
+	if (req[0] == 3 && len == 1) {
+		settings_stats_t st;
+		settings_get_stats(&st);
+		out[0] = DL_ST_OK;
+		out[1] = st.dirty || storage_job_busy() || settings_held();
+		cps_put32(out + 2, (int32_t)st.failures);
+		return 6;
+	}
+	if (len < 2)
+		return 1;
+	uint8_t g;
+	const set_item_t *s = cps_find(req[1], &g);
+	if (s == NULL) {
+		out[0] = DL_ST_UNAVAILABLE;
+		return 1;
+	}
+	const char *why = set_why_not(s);
+	int32_t current = ui_svc_setting_get(s->id);
+	if (req[0] == 2 && len == 10) {
+		ui_app_status_t st;
+		ui_app_status(&st);
+		int32_t want = cps_get32(req + 6);
+		if (radio_transmitting() || radio_host_tx() || st.locked || st.depth != 0 || strcmp(st.screen, "home") != 0 ||
+		    storage_region() != STORAGE_REGION_OURS || settings_held()) {
+			out[0] = DL_ST_REFUSED;
+			return 1;
+		}
+		if (storage_job_busy()) {
+			out[0] = DL_ST_BUSY;
+			return 1;
+		}
+		if (current != cps_get32(req + 2) || why != NULL || !cps_choice(s, want)) {
+			out[0] = DL_ST_REFUSED;
+			return 1;
+		}
+		if (want != current) {
+			if (!ui_svc_setting_set(s->id, want)) {
+				out[0] = DL_ST_REFUSED;
+				return 1;
+			}
+			ui_apply_setting(s->id, want);
+			ui_svc_apply(s->id, want);
+		}
+		out[0] = DL_ST_OK;
+		return 1;
+	}
+	if (req[0] != 1 || len != 2)
+		return 1;
+	out[0] = DL_ST_OK;
+	out[1] = s->id;
+	out[2] = s->type;
+	out[3] = why == NULL;
+	cps_put32(out + 4, current);
+	int32_t lo = 0, hi = 1, step = 1;
+	if (s->type == ST_NUMBER) {
+		set_range(s, &lo, &hi);
+		step = s->step;
+	}
+	cps_put32(out + 8, lo);
+	cps_put32(out + 12, hi);
+	cps_put32(out + 16, step);
+	size_t at = 20;
+	if (!cps_text(out, cap, &at, tr_en(groups[g].name)) ||
+	    !cps_text(out, cap, &at, set_name(s, true)) ||
+	    !cps_text(out, cap, &at, why) ||
+	    !cps_text(out, cap, &at, s->type == ST_NUMBER ? s->unit : NULL) ||
+	    at == cap)
+		goto too_long;
+	size_t count_at = at++;
+	out[count_at] = 0;
+	if (s->type == ST_LIST) {
+		for (uint8_t k = 0; k < s->n; k++) {
+			if (!cps_choice(s, s->values[k]))
+				continue;
+			if (at + 4 > cap)
+				goto too_long;
+			cps_put32(out + at, s->values[k]);
+			at += 4;
+			if (!cps_text(out, cap, &at, tr_en(s->names[k])))
+				goto too_long;
+			out[count_at]++;
+		}
+	}
+	return at;
+too_long:
+	out[0] = DL_ST_TOO_LONG;
+	return 1;
+}
+#endif
 
 static void group_item(uint16_t i, ui_item_t *it)
 {

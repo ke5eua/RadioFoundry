@@ -139,6 +139,7 @@ SUPPORT_OP_INFO, SUPPORT_OP_HASH = range(2)
 BT = 0x2A                           # the Bluetooth module's bring-up (CONFIG_BT_HOSTLINK; docs/spec/debuglink.md 3.32)
 BT_OP_AT, BT_OP_LINES = range(2)
 FOTA = 0x2B                         # FOTA updates: transfer, verify, install (CONFIG_FOTA; docs/spec/debuglink.md 3.33)
+CPS_SETTINGS = 0x2D                # persistent Settings menu access, cable only
 DSTAR = 0x2C                        # D-STAR: UR for now or one transmission (CONFIG_DSTAR; docs/spec/debuglink.md 3.34)
 DSTAR_OP_UR = 0
 DSTAR_UR = {"channel": 0, "cq": 1, "reply": 2, "link": 3, "unlink": 4, "echo": 5, "info": 6, "rpt1": 7, "rpt2": 8}   # radio_dstar_ur_t

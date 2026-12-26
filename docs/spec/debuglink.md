@@ -1504,3 +1504,26 @@ A module that bridges a Low Energy serial service has no serial port on the host
 serves the link as a local TCP port, and every tool reaches it as `--port socket://127.0.0.1:7390`. The bridge keeps
 the Low Energy limits of [bluetooth.md](bluetooth.md) 6: acknowledged writes of 96 bytes or less, 40 ms apart.
 
+
+### Persistent Settings menu transfer (CPS_SETTINGS, 0x2D)
+
+Optional build flag CONFIG_CPS_SETTINGS, alongside DEBUGLINK and UI_SETTINGS.
+The command is accepted only by the cable listener, not over RF. Payload op
+0 enumerates the visible ordinary Settings rows (protocol version byte 1 and
+one byte per setting ID). Op 1 takes an ID and returns its descriptor: ID,
+type (0 toggle, 1 choices, 2 numeric), available, value/min/max/step as signed
+little-endian 32-bit integers; four length-prefixed UTF-8 strings (group,
+label, unavailable reason, unit); number of choices; each choice is a signed
+32-bit value and length-prefixed label. All replies start with the standard
+status byte. IDs are scoped to the exact firmware revision. Action rows and
+the privacy key/type are not exported.
+
+Op 2 takes ID, expected original value, and desired value (both signed 32-bit
+little-endian). The UI task validates the descriptor, current value, idle Home
+screen, lock, transmit state and settings storage ownership, and uses the
+same existing setters and application path as the Settings menu. No key
+injection, raw memory/flash or new persistent format. Op 3 reports a pending
+settings save/flash job byte and a 32-bit settings save failure counter.
+The mailbox initially returns BUSY; retry the identical request. A client
+must verify values and wait for storage to settle. Writes are per field,
+not a transaction; back up first and stop and reread after any error.

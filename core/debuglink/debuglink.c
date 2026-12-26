@@ -32,6 +32,7 @@
 #include "storage/storage.h"
 #include "settings/settings.h"
 #include "ui/gfx.h"
+#include "ui/ui.h"
 
 #ifndef RFOUNDRY_GIT
 #define RFOUNDRY_GIT "unknown"
@@ -1044,6 +1045,11 @@ static size_t handle(uint8_t cmd, const uint8_t *req, uint16_t len, uint8_t *out
 	uint32_t frame_ms = hal_millis();
 
 	hostlink_side_frame(frame_ms);
+#if CONFIG_CPS_SETTINGS && CONFIG_UI_SETTINGS
+	// Deliberately not in serve(): over-the-air dispatch cannot reach this command.
+	if (cmd == DL_CMD_CPS_SETTINGS)
+		return ui_cps_settings_request(req, len, out, cap);
+#endif
 #if LINK_WATCH
 	watchdog_link_busy(true, frame_ms);
 	size_t n = serve(cmd, req, len, out, cap);
