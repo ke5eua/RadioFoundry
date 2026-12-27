@@ -197,7 +197,7 @@ The native Qt desktop editor supports both radios through a USB serial programmi
 
 ### HAM and GMRS repeater imports
 
-CPS v0.4.7 imports Google Earth KML (including RepeaterBook HAM and myGMRS exports), normalizes frequency, offset, tone, callsign and coordinates, skips unlisted tones, and filters invalid records. HAM and GMRS are separate views, with a combined mode for writing the shared nearby-repeater directory. Choose supported entries, preview the conversion, and upload with backup and readback. Codeplug import creates separate HAM/GMRS zones; imported GMRS entries are receive-only. Unknown inputs are never guessed for transmission.
+CPS v0.4.7 imports Google Earth KML (including RepeaterBook HAM and myGMRS exports), normalizes frequency, offset, tone, callsign and coordinates, skips unlisted tones, and filters invalid records. HAM and GMRS are separate views, with a combined mode for writing the shared nearby-repeater directory. Choose supported entries, preview the conversion, and upload with backup and readback. Codeplug import creates separate HAM/GMRS zones; eligible GMRS repeater pairs can be transmitted on with the updated firmware and CPS. Unknown inputs and off-air entries remain receive-only. Independent uploads preserve the other service.
 
 Actual v0.4.7 screenshots below use synthetic KML test data:
 

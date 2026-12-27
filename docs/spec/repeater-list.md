@@ -73,7 +73,7 @@ A file whose magic, version, header size, offsets or CRC is wrong is no list.
 
 The two screens share the same directory and file format. GMRS contains FM records on the eight 462 MHz repeater
 output channels with the corresponding input frequency or no listed input. Other records remain in the legacy HAM
-view. The GMRS screen only offers FM; Try and Add always produce receive-only channels. The service filter is applied
+view. The GMRS screen only offers FM. Try and Add allow transmission on listed inputs within the board’s transmit bands. Unknown inputs and off-air listings remain receive-only. The service filter is applied
 before the nearest-result limit and to both callsign and name searches.
 
 The list opens on the repeaters near the position `ui_svc_position` gives (the GPS fix, or the fixed position), nearest

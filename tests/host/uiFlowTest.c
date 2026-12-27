@@ -3080,6 +3080,8 @@ int main(int argc, char **argv)
 		static const flow_t port_flows[] = {
 			{ "Repeaters: open nearby list", "", "ok 6 up up up ok", "screen=repeaters shows=Q1BOS", 6, false },
 			{ "GMRS: open nearby list", "", "ok 6 up up ok", "screen=repeaters shows=QGMRS1", 5, false },
+			{ "GMRS: try valid input", "ok 6 up up ok down down ok", "ok", "screen=home vfo=1 freq=462550000 txfreq=467550000 rx_only=0", 1, false },
+			{ "GMRS: try on receive-only board", "rxonly ok 6 up up ok down down ok", "ok", "screen=home vfo=1 freq=462550000 txfreq=467550000 rx_only=1", 1, false },
 			{ "Repeaters: details", "ok 6 up up up ok", "down down ok", "screen=repeater shows=Try", 3, false },
 			{ "Repeaters: try", "ok 6 up up up ok down down ok", "ok", "screen=home vfo=1", 1, false },
 			{ "ACARS: menu opens", "acars-sim", "ok 6 up ok", "screen=acars shows=ACARS_RX", 5, false },

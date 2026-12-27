@@ -201,7 +201,7 @@ for both.
 
 ## Nearby repeaters
 
-**Tools > Repeaters** searches a loaded directory using the GPS or fixed position. Search by call sign or name, filter by mode, and select **Try** for temporary VFO operation or **Add to channels** to save a channel. **End try** restores the previous channel or VFO. Only available on builds with the [repeater list](../spec/repeater-list.md).
+**Tools > HAM repeaters** or **GMRS repeaters** searches a loaded directory using the GPS or fixed position. Search by call sign or name, filter by mode, and select **Try** for temporary VFO operation or **Add to channels** to save a channel. **End try** restores the previous channel or VFO. GMRS repeater inputs can be used for transmission when listed and within the radio’s transmit bands; unknown inputs and off-air entries remain receive-only. Use equipment and frequencies authorized for your service. Only available on builds with the [repeater list](../spec/repeater-list.md).
 
 ## ACARS receive (experimental)
 

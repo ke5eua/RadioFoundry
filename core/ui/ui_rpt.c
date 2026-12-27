@@ -439,8 +439,7 @@ static void as_channel(channel_t *ch)
 	ch->color_code = r->cc >= 0 ? (uint8_t)r->cc : 1u;
 	ch->timeslot = r->timeslot;
 	// Unlisted input or off-air repeaters may be monitored but never keyed.
-	ch->rx_only = rpt_list_is_gmrs(r->rx_hz, r->tx_hz, r->modes) ||
-		      r->tx_hz == 0 || r->off_air || !board_in_band(r->tx_hz, true);
+	ch->rx_only = r->tx_hz == 0 || r->off_air || !board_in_band(r->tx_hz, true);
 	if (rp.mode == RPT_DSTAR && (strlen(r->call) != 8 || r->call[7] == ' '))
 		ch->rx_only = true;
 }
