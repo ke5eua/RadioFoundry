@@ -7,6 +7,7 @@ import io
 import os
 import random
 import sys
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -162,6 +163,24 @@ class EndToEnd(unittest.TestCase):
             calls = [lf.rec(i)["call"] for i in range(lf.count)]
             self.assertTrue(calls)
             self.assertTrue(all(c.startswith("Q") for c in calls))
+
+    def test_service_filter_c_reader(self):
+        rows = rows_of(SIM_CSV.read_text())
+        lf, _ = build(rows)
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "list.bin"
+            f.write_bytes(lf.data)
+            reader = Path(__file__).resolve().with_name("rptListTest")
+            def calls(*args):
+                lines = subprocess.check_output([str(reader), str(f), *args], text=True).splitlines()
+                return {lf.rec(int(line.split()[0]))["call"] for line in lines[1:]}
+            for args in [("near", "42.35", "-71.08", "150", "0"), ("find", "Q", "0")]:
+                ham = calls(*args, "1")
+                gmrs = calls(*args, "2")
+                self.assertEqual(gmrs, {"QGMRS1"})
+                self.assertTrue(ham)
+                self.assertFalse(ham & gmrs)
+                self.assertEqual(calls(*args, "0"), ham | gmrs)
 
     def test_simulator_list_is_current(self):
         """tests/host/sim/sim_repeaters.c is rptlist.py's carray of sim_repeaters.csv (the Build line in it)"""

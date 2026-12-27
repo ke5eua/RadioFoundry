@@ -3078,8 +3078,8 @@ int main(int argc, char **argv)
 #if CONFIG_ACARS && CONFIG_REPEATER_LIST
 	if (argc > 1 && strcmp(argv[1], "--port") == 0) {
 		static const flow_t port_flows[] = {
-			{ "Repeaters: open nearby list", "", "ok 6 up up up ok", "screen=repeaters shows=Q1BOS", 5, false },
-			{ "GMRS: open nearby list", "", "ok 6 up up ok", "screen=repeaters shows=QGMRS1", 3, false },
+			{ "Repeaters: open nearby list", "", "ok 6 up up up ok", "screen=repeaters shows=Q1BOS", 6, false },
+			{ "GMRS: open nearby list", "", "ok 6 up up ok", "screen=repeaters shows=QGMRS1", 5, false },
 			{ "Repeaters: details", "ok 6 up up up ok", "down down ok", "screen=repeater shows=Try", 3, false },
 			{ "Repeaters: try", "ok 6 up up up ok down down ok", "ok", "screen=home vfo=1", 1, false },
 			{ "ACARS: menu opens", "acars-sim", "ok 6 up ok", "screen=acars shows=ACARS_RX", 5, false },
