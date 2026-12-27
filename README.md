@@ -44,6 +44,53 @@ These are actual firmware UI simulator renders from the KE5EUA green/logo build,
 
 Both radios offer Dark (default), Light, High Contrast, Night (red) and Night Shift Green. Select **Settings > Display > Theme > Night Shift Green**. The original KE5EUA / WRJV225 artwork is embedded; factory bootloader status screens remain unchanged.
 
+### Firmware feature gallery
+
+The following captures are rendered by the native firmware UI simulator using the released source revision `d93cde0d` and synthetic radio data. They demonstrate the menus and display behavior, not physical RF reception, satellite availability, or on-air interoperability. The geometry for DB25-D is 160 × 128 and for DM-32UV is 240 × 320. Only the features listed for the respective radio in the feature matrix are supported by its release build.
+
+**Nearby repeaters and measurement units**
+
+| DB25-D — HAM repeaters (metric) | DB25-D — HAM repeaters (US customary) |
+|---|---|
+| <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-repeater-list.png" width="320" alt="DB25-D HAM repeaters with range in kilometers"> | <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-repeater-list-us.png" width="320" alt="DB25-D HAM repeaters with range in miles"> |
+
+| DB25-D — GMRS repeater details | DM-32UV — GMRS repeater details |
+|---|---|
+| <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-gmrs-detail.png" width="320" alt="DB25-D GMRS repeater details and Try action"> | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-gmrs-detail-us.png" width="240" alt="DM-32UV GMRS repeater with plus 5 MHz offset and distance in miles"> |
+
+| DB25-D — Units preference | DM-32UV — Units preference |
+|---|---|
+| <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-units-us.png" width="320" alt="DB25-D Display settings, US customary units"> | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-units-us.png" width="240" alt="DM-32UV Display settings, US customary units"> |
+
+| DM-32UV — GPS (metric) | DM-32UV — GPS (US customary) |
+|---|---|
+| <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-gps-metric.png" width="240" alt="GPS altitude in meters and speed in kilometers per hour"> | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-gps-us.png" width="240" alt="GPS altitude in feet and speed in miles per hour"> |
+
+**DB25-D speaker selection (exclusive output)**
+
+| Built-in speaker | Hand microphone speaker (Night Shift Green) |
+|---|---|
+| <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-speaker.png" width="320" alt="DB25-D built-in speaker selected"> | <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-speaker-handmic.png" width="320" alt="DB25-D hand microphone speaker selected"> |
+
+**DM-32UV experimental ACARS receive** — the message below is a fictional simulator fixture, not a live aircraft reception.
+
+| Receiver screen | Frequency presets | Decoded message |
+|---|---|---|
+| <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-acars.png" width="200" alt="ACARS receive status and message counter"> | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-acars-presets.png" width="200" alt="ACARS AM receive frequency presets"> | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-acars-message.png" width="200" alt="Fictional decoded aircraft message"> |
+
+**D-STAR and satellite tracking**
+
+| DB25-D — D-STAR (green theme) | DM-32UV — D-STAR (green theme) |
+|---|---|
+| <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-dstar.png" width="320" alt="DB25-D D-STAR tools in the green theme"> | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-dstar.png" width="240" alt="DM-32UV D-STAR tools in the green theme"> |
+
+| DB25-D — satellite pass tracking | DM-32UV — satellite pass tracking |
+|---|---|
+| <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-satellite.png" width="320" alt="DB25-D satellite track and Doppler-corrected frequencies"> | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-satellite.png" width="240" alt="DM-32UV satellite track and Doppler-corrected frequencies"> |
+
+[Browse the complete firmware simulator gallery](docs/ux/ke5eua/firmware-d93cde0d/), including the D-STAR heard-caller screen, GMRS list and additional repeater detail views.
+
+
 ## Highlights
 
 | Feature | DB25-D | DM-32UV |
@@ -216,21 +263,43 @@ Actual v0.4.10 screenshots below use synthetic KML test data:
 
 ![Combined repeater upload](docs/ux/ke5eua/cps-v0.4.10/repeaters-combined.png)
 
-### CPS screenshots
+### CPS screenshots — v0.4.10
 
-The screenshots below show the existing v0.4.3 workspace (historical captures), running locally without connected hardware. Channels and the two-row native settings profile are illustrative test data, not a real radio read; empty repeater and satellite views show their import controls.
+Current desktop captures show the actual CPS running locally. Codeplug records, offline settings profiles and satellite orbital elements are illustrative fixtures; no connected radio was read, changed or flashed. The firmware verification screens use the actual released BIN and JSON files and show local validation only.
+
+**Codeplug editing and digital modes**
 
 | Dark codeplug editor | Light codeplug editor |
 |---|---|
-| ![Dark codeplug editor](docs/ux/ke5eua/cps-v0.4.3/codeplug-dark.png) | ![Light codeplug editor](docs/ux/ke5eua/cps-v0.4.3/codeplug-light.png) |
+| ![Dark mode channel editor with multiple RF modes](docs/ux/ke5eua/cps-v0.4.10/codeplug-dark.png) | ![Light mode channel editor with multiple RF modes](docs/ux/ke5eua/cps-v0.4.10/codeplug-light.png) |
 
-| Offline native settings | Firmware flasher |
+| Separate imported HAM/GMRS zones | Radio identity and D-STAR station settings |
 |---|---|
-| ![Offline settings with illustrative profile](docs/ux/ke5eua/cps-v0.4.3/native-settings.png) | ![Firmware flasher](docs/ux/ke5eua/cps-v0.4.3/firmware-flasher.png) |
+| ![Separate HAM and GMRS codeplug zones](docs/ux/ke5eua/cps-v0.4.10/ham-gmrs-zones.png) | ![Radio and digital station settings](docs/ux/ke5eua/cps-v0.4.10/radio-digital-settings.png) |
 
-| Repeater import | Satellite management |
+| D-STAR channel editor | P25 channel editor |
 |---|---|
-| ![Repeater import](docs/ux/ke5eua/cps-v0.4.3/repeaters.png) | ![Satellite management](docs/ux/ke5eua/cps-v0.4.3/satellites.png) |
+| <img src="docs/ux/ke5eua/cps-v0.4.10/channel-dstar.png" width="360" alt="D-STAR channel editor and repeater routing fields"> | <img src="docs/ux/ke5eua/cps-v0.4.10/channel-p25.png" width="360" alt="P25 receive-only channel editor"> |
+
+**Offline native settings and satellites**
+
+| Example offline settings profile (DB25-D) | Display settings filtered to Units and Theme |
+|---|---|
+| ![Native settings, edited brightness, theme, units and audio output](docs/ux/ke5eua/cps-v0.4.10/native-settings.png) | ![Display settings offline, US customary units and green theme](docs/ux/ke5eua/cps-v0.4.10/native-display.png) |
+
+![Satellite profiles loaded from synthetic TLE fixtures; no installed radio inventory read](docs/ux/ke5eua/cps-v0.4.10/satellite-profiles.png)
+
+**Firmware flasher**
+
+| DB25-D — matched release image | DM-32UV — matched release image |
+|---|---|
+| ![DB25-D firmware manifest and image verified](docs/ux/ke5eua/cps-v0.4.10/flasher-db25d.png) | ![DM-32UV firmware manifest and image verified](docs/ux/ke5eua/cps-v0.4.10/flasher-dm32.png) |
+
+The DM-1701 is supported by the CPS flasher only. No DM-1701 firmware is included or verified:
+
+![DM-1701 flash-only DFU mode, no image selected](docs/ux/ke5eua/cps-v0.4.10/flasher-dm1701.png)
+
+[Browse the complete CPS v0.4.10 screenshot gallery](docs/ux/ke5eua/cps-v0.4.10/). Historical screenshots are retained in the older version folders.
 
 ### Offline radio settings
 
