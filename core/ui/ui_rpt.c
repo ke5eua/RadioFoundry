@@ -31,6 +31,7 @@ static struct {
 	rpt_hit_t hits[RPT_HITS];
 	uint8_t hit_n;
 	char needle[NEEDLE_MAX + 1];	// a search's text; "" = the nearby list
+	rpt_service_t service;
 	uint8_t filter;			// RPT_* bit of the mode shown, 0 = every mode
 	uint16_t km;			// the nearby list's radius
 	bool have_pos;
@@ -137,14 +138,14 @@ static void refresh(void)
 	}
 	uint8_t mask = rp.filter != 0 ? rp.filter : radio_modes();
 	if (rp.needle[0] != '\0') {
-		rp.hit_n = (uint8_t)rpt_list_find(rp.needle, mask, rp.have_pos, rp.lat_e7, rp.lon_e7, rp.hits, RPT_HITS);
+		rp.hit_n = (uint8_t)rpt_list_find(rp.needle, mask, rp.service, rp.have_pos, rp.lat_e7, rp.lon_e7, rp.hits, RPT_HITS);
 		return;
 	}
 	if (!rp.have_pos)
 		return;
 	for (unsigned i = 0; i < sizeof radius_km / sizeof radius_km[0]; i++) {
 		rp.km = radius_km[i];
-		rp.hit_n = (uint8_t)rpt_list_near(rp.lat_e7, rp.lon_e7, rp.km, mask, rp.hits, RPT_HITS);
+		rp.hit_n = (uint8_t)rpt_list_near(rp.lat_e7, rp.lon_e7, rp.km, mask, rp.service, rp.hits, RPT_HITS);
 		if (rp.hit_n >= RPT_ENOUGH)
 			break;
 	}
@@ -224,6 +225,10 @@ static void list_item(uint16_t i, ui_item_t *it)
 // The next mode the filter shows: every mode, then each mode of this build
 static void filter_step(void)
 {
+	if (rp.service == RPT_SERVICE_GMRS) {
+		rp.filter = rp.filter == 0 ? RPT_FM : 0;
+		return;
+	}
 	unsigned at = 0;
 	if (rp.filter != 0) {
 		while (at < MODE_N && modes[at].bit != rp.filter)
@@ -271,7 +276,8 @@ static bool list_key(const input_event_t *ev)
 
 static const char *list_title(void)
 {
-	return rp.needle[0] != '\0' ? rp.needle : NULL;
+	return rp.service == RPT_SERVICE_GMRS ?
+		TR(RPT_TITLE_GMRS, "GMRS repeaters") : TR(RPT_TITLE_HAM, "HAM repeaters");
 }
 
 static const char *list_body(void)
@@ -293,12 +299,18 @@ static const char *list_body(void)
 
 static void list_enter(void)
 {
+	rpt_service_t service = ui_frame()->arg == RPT_SERVICE_GMRS ? RPT_SERVICE_GMRS : RPT_SERVICE_HAM;
+	if (service != rp.service) {
+		rp.needle[0] = '\0';
+		rp.filter = 0;
+		rp.service = service;
+	}
 	(void)rpt_list_init();		// the list may have been written since
 	refresh();
 }
 
 const ui_scr_def_t ui_rpt_list_screen = {
-	.name = "repeaters", .flags = SF_LIST | SF_FIELD, .prefix = TRN(RPT_TITLE, "Repeaters"),
+	.name = "repeaters", .flags = SF_LIST | SF_FIELD, .prefix = TR_NONE,
 	.hint = TRN(RPT_HINT_LIST, "OK open  Back"),
 	.count = list_count, .item = list_item, .select = list_select, .key = list_key, .title = list_title,
 	.body = list_body, .enter = list_enter,
@@ -427,7 +439,8 @@ static void as_channel(channel_t *ch)
 	ch->color_code = r->cc >= 0 ? (uint8_t)r->cc : 1u;
 	ch->timeslot = r->timeslot;
 	// Unlisted input or off-air repeaters may be monitored but never keyed.
-	ch->rx_only = r->tx_hz == 0 || r->off_air || !board_in_band(r->tx_hz, true);
+	ch->rx_only = rpt_list_is_gmrs(r->rx_hz, r->tx_hz, r->modes) ||
+		      r->tx_hz == 0 || r->off_air || !board_in_band(r->tx_hz, true);
 	if (rp.mode == RPT_DSTAR && (strlen(r->call) != 8 || r->call[7] == ' '))
 		ch->rx_only = true;
 }

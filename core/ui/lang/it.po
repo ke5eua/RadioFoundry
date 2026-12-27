@@ -4187,10 +4187,15 @@ msgctxt "WX_TITLE"
 msgid "Rooms"
 msgstr "Stanze"
 
-#: core/ui/ui_menus.c
-msgctxt "TITLE_REPEATERS"
-msgid "Repeaters"
-msgstr "Ripetitori"
+#: core/ui/ui_menus.c core/ui/ui_rpt.c
+msgctxt "RPT_TITLE_HAM"
+msgid "HAM repeaters"
+msgstr "Ripetitori radioamatoriali"
+
+#: core/ui/ui_menus.c core/ui/ui_rpt.c
+msgctxt "RPT_TITLE_GMRS"
+msgid "GMRS repeaters"
+msgstr "Ripetitori GMRS"
 
 #: core/ui/ui_menus.c
 msgctxt "WORD_DUAL_WATCH"
@@ -5431,11 +5436,6 @@ msgstr "Nessuno entro "
 msgctxt "RPT_BODY_WITHIN"
 msgid "Nearest first, within "
 msgstr "Prima il più vicino, entro "
-
-#: core/ui/ui_rpt.c
-msgctxt "RPT_TITLE"
-msgid "Repeaters"
-msgstr "Ripetitori"
 
 #: core/ui/ui_rpt.c
 msgctxt "RPT_HINT_LIST"

@@ -48,6 +48,10 @@ typedef struct {
 	bool off_air;			// listed as off the air
 } rpt_t;
 
+// Both views share the existing directory format. Other records retain the legacy HAM view.
+typedef enum { RPT_SERVICE_ALL, RPT_SERVICE_HAM, RPT_SERVICE_GMRS } rpt_service_t;
+bool rpt_list_is_gmrs(uint32_t rx_hz, uint32_t tx_hz, uint8_t modes);
+
 // A search's hit: the record and how far (meters) and which way (degrees) it is; distance UINT32_MAX = not measured
 typedef struct {
 	uint16_t index;
@@ -67,10 +71,10 @@ const char *rpt_list_source(void);
 bool rpt_list_get(uint16_t i, rpt_t *out);
 // The repeaters within km of (lat, lon) that have one of the modes in mask (0 = any), nearest first, at most max of
 // them. Returns how many were put in hits
-uint16_t rpt_list_near(int32_t lat_e7, int32_t lon_e7, uint16_t km, uint8_t mask, rpt_hit_t *hits, uint16_t max);
+uint16_t rpt_list_near(int32_t lat_e7, int32_t lon_e7, uint16_t km, uint8_t mask, rpt_service_t service, rpt_hit_t *hits, uint16_t max);
 // The repeaters whose call sign starts with text, then those whose name holds it (case ignored), at most max. With
 // a position (have_pos), each hit's distance is filled in. Returns how many were put in hits
-uint16_t rpt_list_find(const char *text, uint8_t mask, bool have_pos, int32_t lat_e7, int32_t lon_e7, rpt_hit_t *hits,
+uint16_t rpt_list_find(const char *text, uint8_t mask, rpt_service_t service, bool have_pos, int32_t lat_e7, int32_t lon_e7, rpt_hit_t *hits,
 		       uint16_t max);
 #endif
 

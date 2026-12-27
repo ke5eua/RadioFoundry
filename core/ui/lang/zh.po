@@ -4189,10 +4189,15 @@ msgctxt "WX_TITLE"
 msgid "Rooms"
 msgstr "房间"
 
-#: core/ui/ui_menus.c
-msgctxt "TITLE_REPEATERS"
-msgid "Repeaters"
-msgstr "中继台"
+#: core/ui/ui_menus.c core/ui/ui_rpt.c
+msgctxt "RPT_TITLE_HAM"
+msgid "HAM repeaters"
+msgstr "业余中继台"
+
+#: core/ui/ui_menus.c core/ui/ui_rpt.c
+msgctxt "RPT_TITLE_GMRS"
+msgid "GMRS repeaters"
+msgstr "GMRS中继台"
 
 #: core/ui/ui_menus.c
 msgctxt "WORD_DUAL_WATCH"
@@ -5433,11 +5438,6 @@ msgstr "范围内无中继 "
 msgctxt "RPT_BODY_WITHIN"
 msgid "Nearest first, within "
 msgstr "由近到远，范围 "
-
-#: core/ui/ui_rpt.c
-msgctxt "RPT_TITLE"
-msgid "Repeaters"
-msgstr "中继台"
 
 #: core/ui/ui_rpt.c
 msgctxt "RPT_HINT_LIST"

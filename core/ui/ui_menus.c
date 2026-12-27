@@ -23,6 +23,7 @@
 #include "font.h"
 #include "fmt.h"
 #include "text_edit.h"
+#include "codeplug/rpt_list.h"
 #include "codeplug/codeplug.h"
 #include "codeplug/codeplug_modes.h"
 #include "codeplug/codeplug_tag.h"
@@ -6790,7 +6791,7 @@ void ui_crash_tick(uint32_t now_ms)
 
 // Every tool keeps its number on every radio and build, so a key path (OK 6 7: Diagnostics; tests/hil/test_ui.py and the
 // user guide) is the same everywhere. A build without diagnostics skips 7, and one without satellite skips 9.
-enum { T_SCAN, T_POSITION, T_HOTSPOT, T_USB_NET, T_SFR, T_ROAM, T_DIAG, T_APRS, T_SATELLITE, T_ZONE_OFFER, T_ROOMS, T_REPEATERS, T_ACARS, T_COUNT };
+enum { T_SCAN, T_POSITION, T_HOTSPOT, T_USB_NET, T_SFR, T_ROAM, T_DIAG, T_APRS, T_SATELLITE, T_ZONE_OFFER, T_ROOMS, T_REPEATERS, T_GMRS, T_ACARS, T_COUNT };
 
 // A tool this build doesn't have is left out of the list
 static bool tool_shown(uint16_t i)
@@ -6801,7 +6802,7 @@ static bool tool_shown(uint16_t i)
 #endif
 	return (i != T_POSITION || CONFIG_GPS) && (i != T_DIAG || CONFIG_DIAG) && i != T_ZONE_OFFER &&
 	       (i != T_SATELLITE || CONFIG_SATELLITE_TLE) && (i != T_ROOMS || CONFIG_YSF) &&
-	       (i != T_REPEATERS || CONFIG_REPEATER_LIST) && (i != T_ACARS || CONFIG_ACARS);
+	       ((i != T_REPEATERS && i != T_GMRS) || CONFIG_REPEATER_LIST) && (i != T_ACARS || CONFIG_ACARS);
 }
 
 static uint16_t tools_last;	// the highest tool's number, found on each count (the list counts before the hint)
@@ -6848,7 +6849,7 @@ static void tools_item(uint16_t row, ui_item_t *it)
 					 TRN(TOOLS_ROW_USB_NETWORK, "USB network"), TRN(TOOLS_ROW_SFR, "Single-freq repeater"),
 					 TRN(TITLE_ROAMING, "Roaming"), TRN(TITLE_DIAGNOSTICS, "Diagnostics"), TRX(WORD_APRS, "APRS"),
 					 TRN(SATELLITE_2, "Satellite"), TRN(TOOLS_ROW_SHARES_RECEIVED, "Zones/Chs Received"),
-					 TRN(WX_TITLE, "Rooms"), TRN(TITLE_REPEATERS, "Repeaters"), TRN(ACARS_TITLE, "ACARS RX") };
+					 TRN(WX_TITLE, "Rooms"), TRN(RPT_TITLE_HAM, "HAM repeaters"), TRN(RPT_TITLE_GMRS, "GMRS repeaters"), TRN(ACARS_TITLE, "ACARS RX") };
 	uint16_t i = tools_row(row);
 	if (i >= T_COUNT)
 		return;
@@ -6864,7 +6865,7 @@ static void tools_item(uint16_t row, ui_item_t *it)
 #endif
 	}
 #endif
-	if (i != T_REPEATERS && i != T_ACARS) item_num(it, num);
+	if (i != T_REPEATERS && i != T_GMRS && i != T_ACARS) item_num(it, num);
 	sbuf_t b;
 	sb_init(&b, it->value, sizeof it->value);
 	switch (i) {
@@ -6958,7 +6959,8 @@ static void tools_select(uint16_t row, bool hold)
 	case T_ROOMS: ui_rooms_open(); break;
 #endif
 #if CONFIG_REPEATER_LIST
-	case T_REPEATERS: ui_push(SCR_REPEATERS, 0); break;
+	case T_REPEATERS: ui_push(SCR_REPEATERS, RPT_SERVICE_HAM); break;
+	case T_GMRS: ui_push(SCR_REPEATERS, RPT_SERVICE_GMRS); break;
 #endif
 #if CONFIG_ACARS
 	case T_ACARS: ui_push(SCR_ACARS, 0); break;

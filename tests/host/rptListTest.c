@@ -83,9 +83,9 @@ int main(int argc, char **argv)
 	uint16_t n = 0;
 	if (strcmp(argv[2], "near") == 0 && argc >= 6) {
 		int32_t lat = (int32_t)(atof(argv[3]) * 1e7), lon = (int32_t)(atof(argv[4]) * 1e7);
-		n = rpt_list_near(lat, lon, (uint16_t)atoi(argv[5]), argc > 6 ? (uint8_t)atoi(argv[6]) : 0, hits, 400);
+		n = rpt_list_near(lat, lon, (uint16_t)atoi(argv[5]), argc > 6 ? (uint8_t)atoi(argv[6]) : 0, argc > 7 ? (rpt_service_t)atoi(argv[7]) : RPT_SERVICE_ALL, hits, 400);
 	} else if (strcmp(argv[2], "find") == 0 && argc >= 4) {
-		n = rpt_list_find(argv[3], argc > 4 ? (uint8_t)atoi(argv[4]) : 0, false, 0, 0, hits, 400);
+		n = rpt_list_find(argv[3], argc > 4 ? (uint8_t)atoi(argv[4]) : 0, argc > 5 ? (rpt_service_t)atoi(argv[5]) : RPT_SERVICE_ALL, false, 0, 0, hits, 400);
 	} else {
 		fprintf(stderr, "rptListTest: unknown command\n");
 		return 2;

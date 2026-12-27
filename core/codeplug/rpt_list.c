@@ -225,6 +225,24 @@ static bool name_of(uint16_t n, char *out, size_t len)
 	return true;
 }
 
+// Use exact integer frequencies; an unlisted input remains a receive-only GMRS entry.
+bool rpt_list_is_gmrs(uint32_t rx_hz, uint32_t tx_hz, uint8_t modes)
+{
+	return modes == RPT_FM && rx_hz >= 462550000u && rx_hz <= 462725000u &&
+	       (rx_hz - 462550000u) % 25000u == 0 && (tx_hz == 0 || tx_hz == rx_hz + 5000000u);
+}
+
+static bool service_matches(const uint8_t *r, rpt_service_t service)
+{
+	if (service == RPT_SERVICE_ALL)
+		return true;
+	uint32_t rx = le(r + 6, 3) * FREQ_UNIT;
+	int16_t split = (int16_t)le(r + 9, 2);
+	uint32_t tx = split == SPLIT_NONE ? 0 : (uint32_t)((int32_t)rx + split * SPLIT_UNIT);
+	bool gmrs = rpt_list_is_gmrs(rx, tx, r[17]);
+	return service == RPT_SERVICE_GMRS ? gmrs : !gmrs;
+}
+
 static void decode(uint16_t i, const uint8_t *r, rpt_t *out)
 {
 	memset(out, 0, sizeof *out);
@@ -327,7 +345,7 @@ static float cos_small(float x)
 	return 1.0f - x2 / 2.0f + x2 * x2 / 24.0f - x2 * x2 * x2 / 720.0f;
 }
 
-uint16_t rpt_list_near(int32_t lat_e7, int32_t lon_e7, uint16_t km, uint8_t mask, rpt_hit_t *hits, uint16_t max)
+uint16_t rpt_list_near(int32_t lat_e7, int32_t lon_e7, uint16_t km, uint8_t mask, rpt_service_t service, rpt_hit_t *hits, uint16_t max)
 {
 	if (!ready() || max == 0 || ls.count == 0)
 		return 0;
@@ -382,7 +400,7 @@ uint16_t rpt_list_near(int32_t lat_e7, int32_t lon_e7, uint16_t km, uint8_t mask
 				uint8_t r[REC];
 				if (!rd(ls.off_recs + REC * i, r, REC) || s24(r + 3) > wb[w])
 					break;
-				if (mask != 0 && (r[17] & mask) == 0)
+				if ((mask != 0 && (r[17] & mask) == 0) || !service_matches(r, service))
 					continue;
 				int32_t la = lat_e7_of(s24(r)), lo2 = lon_e7_of(s24(r + 3));
 				rpt_hit_t h = { i, aprs_distance_m(lat_e7, lon_e7, la, lo2), 0 };
@@ -453,7 +471,7 @@ static void call_pack(const char *text, size_t tl, char pad, uint8_t out[6])
 	}
 }
 
-uint16_t rpt_list_find(const char *text, uint8_t mask, bool have_pos, int32_t lat_e7, int32_t lon_e7, rpt_hit_t *hits,
+uint16_t rpt_list_find(const char *text, uint8_t mask, rpt_service_t service, bool have_pos, int32_t lat_e7, int32_t lon_e7, rpt_hit_t *hits,
 		       uint16_t max)
 {
 	char t[RPT_LIST_NAME_MAX + 1];
@@ -484,8 +502,9 @@ uint16_t rpt_list_find(const char *text, uint8_t mask, bool have_pos, int32_t la
 		for (uint16_t k = lo; k < ls.count && n < max; k++) {
 			if (!index_at(k, &i) || !call_at(i, c) || memcmp(c, hi_key, 6) > 0)
 				break;
-			uint8_t m;
-			if (mask != 0 && (!rd(ls.off_recs + REC * i + 17u, &m, 1) || (m & mask) == 0))
+			uint8_t rec[REC];
+			if (!rd(ls.off_recs + REC * i, rec, REC) || (mask != 0 && (rec[17] & mask) == 0) ||
+			    !service_matches(rec, service))
 				continue;
 			hits[n++] = (rpt_hit_t){ i, UINT32_MAX, 0 };
 		}
@@ -506,7 +525,7 @@ uint16_t rpt_list_find(const char *text, uint8_t mask, bool have_pos, int32_t la
 				last_name = nm;
 				last_match = name_of(nm, name, sizeof name) && holds(name, t, tl);
 			}
-			if (last_match && (mask == 0 || (p[17] & mask) != 0) && !listed(hits, n, (uint16_t)(at + j)))
+			if (last_match && (mask == 0 || (p[17] & mask) != 0) && service_matches(p, service) && !listed(hits, n, (uint16_t)(at + j)))
 				hits[n++] = (rpt_hit_t){ (uint16_t)(at + j), UINT32_MAX, 0 };
 		}
 	}

@@ -69,7 +69,12 @@ A file whose magic, version, header size, offsets or CRC is wrong is no list.
   Z), then names that hold it (case ignored), from a pass over the records that reads a name once for a run of
   records sharing it.
 
-## 4. The screen (Tools > Repeaters)
+## 4. The screens (Tools > HAM repeaters and GMRS repeaters)
+
+The two screens share the same directory and file format. GMRS contains FM records on the eight 462 MHz repeater
+output channels with the corresponding input frequency or no listed input. Other records remain in the legacy HAM
+view. The GMRS screen only offers FM; Try and Add always produce receive-only channels. The service filter is applied
+before the nearest-result limit and to both callsign and name searches.
 
 The list opens on the repeaters near the position `ui_svc_position` gives (the GPS fix, or the fixed position), nearest
 first: the radius grows from 25 km (50, 100, 300, 1000) until the list has 8. Each row is the call sign (with a
