@@ -4,25 +4,25 @@
 
 Maintained by Michael D. Hopwood Jr. (KE5EUA). This fork builds on [RadioFoundry](https://github.com/RadioFoundry/RadioFoundry), retains its original authorship and MIT firmware license, and adds the KE5EUA feature set. The CPS has its own GPL-3.0-or-later license and third-party notices.
 
-[Releases](https://github.com/ke5eua/RadioFoundry/releases) · [Features](#firmware-feature-matrix) · [CPS](#desktop-cps-v049) · [Building](#build-both-radios) · [User manual](docs/user/README.md)
+[Releases](https://github.com/ke5eua/RadioFoundry/releases) · [Features](#firmware-feature-matrix) · [CPS](#desktop-cps-v0410) · [Building](#build-both-radios) · [User manual](docs/user/README.md)
 
-**Release source:** [`ke5eua/repeater-acars-speaker`](https://github.com/ke5eua/RadioFoundry/tree/ke5eua/repeater-acars-speaker) · [December 27, 2026 release](https://github.com/ke5eua/RadioFoundry/releases/tag/ke5eua-2026.12.27-cps-0.4.9). The firmware and CPS described below are from this feature branch, not the upstream-compatible `main` branch.
+**Release source:** [`ke5eua/repeater-acars-speaker`](https://github.com/ke5eua/RadioFoundry/tree/ke5eua/repeater-acars-speaker) · [December 27, 2026 release](https://github.com/ke5eua/RadioFoundry/releases/tag/ke5eua-2026.12.27-cps-0.4.10). The firmware and CPS described below are from this feature branch, not the upstream-compatible `main` branch.
 
 ## Latest release — December 27, 2026
 
-- **Firmware revision:** [`bf70ee04`](https://github.com/ke5eua/RadioFoundry/commit/bf70ee040a75dc5ec182fa38e32648fb7adfe755) for both targets; upstream through `9fe59ad1` (hotspot continuity and build-specific task-stack sizing).
-- **Desktop CPS:** v0.4.9 for both models; matched native offline settings and codeplug mode layouts.
-- **Release tag:** `ke5eua-2026.12.27-cps-0.4.9`. This tag pins the actual firmware source, independent of later source and documentation updates. Both branches are synced through upstream commit `0fe37879`; the custom feature merge was separately built and host-tested, but this release deliberately retains the firmware revision confirmed by the maintainer on the DM-32UV.
+- **Firmware revision:** [`d93cde0d`](https://github.com/ke5eua/RadioFoundry/commit/d93cde0d63c093854af8047fc7c0d6ec8b13e913) for both targets; upstream through `0fe37879` (including codeplug preservation and build-specific task-stack sizing).
+- **Desktop CPS:** v0.4.10 for both models; matched native offline settings and codeplug mode layouts.
+- **Release tag:** `ke5eua-2026.12.27-cps-0.4.10`. This tag pins the actual firmware source, independent of later source and documentation updates. Both branches include upstream commit `0fe37879`; the release adds the persistent units preference on the custom feature branch. The upstream-compatible main branch does not receive the custom firmware changes.
 
 | Download | Format |
 |---|---|
-| [DB25-D + DM-32UV firmware](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.27-cps-0.4.9/KE5EUA-RadioFoundry-GMRS-TX-Firmware-bf70ee04.zip) | ZIP: both BINs, matching JSON manifests, configuration, tests and checksums |
-| [Linux x86_64 CPS](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.27-cps-0.4.9/KE5EUA-RadioFoundry-CPS-v0.4.9-x86_64.AppImage) | AppImage |
-| [Ubuntu / Zorin / Debian CPS](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.27-cps-0.4.9/ke5eua-radiofoundry-cps_0.4.9_all.deb) | DEB |
-| [Fedora / RPM Linux CPS](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.27-cps-0.4.9/ke5eua-radiofoundry-cps-0.4.9-1.noarch.rpm) | RPM |
-| [Windows x64 CPS](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.27-cps-0.4.9/KE5EUA-RadioFoundry-CPS-v0.4.9-Windows-x64.zip) | Portable ZIP |
-| [CPS source](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.27-cps-0.4.9/KE5EUA-RadioFoundry-CPS-v0.4.9-Source.zip) | ZIP |
-| [SHA-256 checksums](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.27-cps-0.4.9/KE5EUA-RadioFoundry-bf70ee04-CPS-0.4.9-SHA256SUMS.txt) | TXT |
+| [DB25-D + DM-32UV firmware](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.27-cps-0.4.10/KE5EUA-RadioFoundry-Units-Firmware-d93cde0d.zip) | ZIP: both BINs, matching JSON manifests, configuration, source patch and checksums |
+| [Linux x86_64 CPS](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.27-cps-0.4.10/KE5EUA-RadioFoundry-CPS-v0.4.10-x86_64.AppImage) | AppImage |
+| [Ubuntu / Zorin / Debian CPS](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.27-cps-0.4.10/ke5eua-radiofoundry-cps_0.4.10_all.deb) | DEB |
+| [Fedora / RPM Linux CPS](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.27-cps-0.4.10/ke5eua-radiofoundry-cps-0.4.10-1.noarch.rpm) | RPM |
+| [Windows x64 CPS](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.27-cps-0.4.10/KE5EUA-RadioFoundry-CPS-v0.4.10-Windows-x64.zip) | Portable ZIP |
+| [CPS source](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.27-cps-0.4.10/KE5EUA-RadioFoundry-CPS-v0.4.10-Source.zip) | ZIP |
+| [SHA-256 checksums](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.27-cps-0.4.10/KE5EUA-RadioFoundry-d93cde0d-CPS-0.4.10-SHA256SUMS.txt) | TXT |
 
 ## Supported radios
 
@@ -55,6 +55,7 @@ Both radios offer Dark (default), Light, High Contrast, Night (red) and Night Sh
 | AM airband receive, experimental ACARS receive, broadcast FM | Not enabled | Enabled |
 | Split duplex hotspot | Disabled | Enabled |
 | Offline native CPS settings | Enabled | Enabled |
+| Metric / US customary measurements | Enabled | Enabled |
 | English user interface | Enabled | Enabled |
 | Spanish and other translations | Disabled | Disabled |
 | M17 | Not enabled in this release | Not enabled in this release |
@@ -63,14 +64,14 @@ D-STAR and experimental ACARS are compiled and host-tested; physical RF performa
 
 ## Firmware feature matrix
 
-Every resolved build switch in the released `bf70ee04` BIN/JSON pairs is listed below; the firmware ZIP includes the complete resolved configurations. Manifest `features` lists enabled switches; `off` excludes board-unsupported and not-yet-written features, following upstream convention. **On** means compiled in, **Off** means disabled or unsupported for that image. These are compile-time flags, not necessarily individually exposed user settings, and not proof of physical RF validation.
+Every resolved build switch in the released `d93cde0d` BIN/JSON pairs is listed below; the firmware ZIP includes the complete resolved configurations. Manifest `features` lists enabled switches; `off` excludes board-unsupported and not-yet-written features, following upstream convention. **On** means compiled in, **Off** means disabled or unsupported for that image. These are compile-time flags, not necessarily individually exposed user settings, and not proof of physical RF validation.
 
 | Target | Enabled | Disabled |
 |---|---:|---:|
 | DB25-D / PRO | 83 | 32 |
 | DM-32UV | 88 | 27 |
 
-The obsolete `CJK_GLYPHS` switch was removed upstream; all language switches, including Chinese and Spanish, remain off. M17 has no enabled feature flag in either released manifest. All other resolved switches match the previous settings-enabled images.
+The obsolete `CJK_GLYPHS` switch was removed upstream; all language switches, including Chinese and Spanish, remain off. M17 has no enabled feature flag in either released manifest. All resolved enabled feature flags match the previous v0.4.9 release.
 
 | Build switch | DB25-D | DM-32UV |
 |---|---|---|
@@ -191,21 +192,29 @@ The obsolete `CJK_GLYPHS` switch was removed upstream; all language switches, in
 | `ZONE_SHARE` | On | On |
 
 
-## Desktop CPS v0.4.9
+## Desktop CPS v0.4.10
 
 The native Qt desktop editor supports both radios through a USB serial programming cable. Its web-editor-inspired workspace has remembered light/dark appearance, searchable editable tables, mode filters, channel/zone/contact/RX group/DTMF/APRS/DMR ID editing, CSV and qdmr imports and exports, presets, undo/redo, repeater import, nearby lists and satellite TLE profiles. The integrated flasher supports model-specific installation, update and recovery with manifest and identity checks.
 
+### Measurement units
+
+Choose **Metric** (default) or **US customary** from the CPS header. Repeater distances and radius labels are shown in km or miles, with filters retaining the same actual distance. On either radio, choose **Settings > Display > Units**; this preference also appears in CPS Native settings after reading a fresh profile from the updated firmware. Both preferences persist independently. GPS and APRS speed use km/h or mph; GPS and fixed-position altitude use meters or feet; nearby, APRS, DMR and YSF distances use metric or US customary units. Frequencies, coordinates and stored values are unchanged.
+
+| Metric | US customary |
+|---|---|
+| ![Metric distances](docs/ux/ke5eua/cps-v0.4.10/repeaters-metric.png) | ![US customary distances](docs/ux/ke5eua/cps-v0.4.10/repeaters-combined.png) |
+
 ### HAM and GMRS repeater imports
 
-CPS v0.4.9 imports Google Earth KML (including RepeaterBook HAM and myGMRS exports), normalizes frequency, offset, tone, callsign and coordinates, skips unlisted tones, and filters invalid records. HAM and GMRS are separate views, with a combined mode for writing the shared nearby-repeater directory. Choose supported entries, preview the conversion, and upload with backup and readback. Codeplug import creates separate HAM/GMRS zones; eligible GMRS repeater pairs can be transmitted on with the updated firmware and CPS. Known standard GMRS repeater pairs (+5 MHz) are eligible for transmit where the radio permits it; unknown inputs and off-air entries remain receive-only. HAM and GMRS uploads preserve the other service, enforce combined capacity, and skip unlisted tones. Reimport earlier GMRS codeplug entries if they were saved as receive-only. Use only authorized equipment and operation; GMRS equipment certification is not established.
+CPS v0.4.10 imports Google Earth KML (including RepeaterBook HAM and myGMRS exports), normalizes frequency, offset, tone, callsign and coordinates, skips unlisted tones, and filters invalid records. HAM and GMRS are separate views, with a combined mode for writing the shared nearby-repeater directory. Choose supported entries, preview the conversion, and upload with backup and readback. Codeplug import creates separate HAM/GMRS zones; eligible GMRS repeater pairs can be transmitted on with the updated firmware and CPS. Known standard GMRS repeater pairs (+5 MHz) are eligible for transmit where the radio permits it; unknown inputs and off-air entries remain receive-only. HAM and GMRS uploads preserve the other service, enforce combined capacity, and skip unlisted tones. Reimport earlier GMRS codeplug entries if they were saved as receive-only. Use only authorized equipment and operation; GMRS equipment certification is not established.
 
-Actual v0.4.9 screenshots below use synthetic KML test data:
+Actual v0.4.10 screenshots below use synthetic KML test data:
 
 | HAM repeaters | GMRS repeaters |
 |---|---|
-| ![HAM import](docs/ux/ke5eua/cps-v0.4.9/repeaters-ham.png) | ![GMRS import](docs/ux/ke5eua/cps-v0.4.9/repeaters-gmrs.png) |
+| ![HAM import](docs/ux/ke5eua/cps-v0.4.10/repeaters-ham.png) | ![GMRS import](docs/ux/ke5eua/cps-v0.4.10/repeaters-gmrs.png) |
 
-![Combined repeater upload](docs/ux/ke5eua/cps-v0.4.9/repeaters-combined.png)
+![Combined repeater upload](docs/ux/ke5eua/cps-v0.4.10/repeaters-combined.png)
 
 ### CPS screenshots
 
@@ -231,30 +240,31 @@ The editor covers ordinary editable native Settings menu rows (71 descriptors in
 
 ### Installation
 
-- Linux x86_64: `chmod +x KE5EUA-RadioFoundry-CPS-v0.4.9-x86_64.AppImage` then run it; use `--appimage-extract-and-run` if FUSE is unavailable.
-- Ubuntu/Zorin/Debian: `sudo apt install ./ke5eua-radiofoundry-cps_0.4.9_all.deb`.
-- Fedora/RPM: `sudo dnf install ./ke5eua-radiofoundry-cps-0.4.9-1.noarch.rpm`.
+- Linux x86_64: `chmod +x KE5EUA-RadioFoundry-CPS-v0.4.10-x86_64.AppImage` then run it; use `--appimage-extract-and-run` if FUSE is unavailable.
+- Ubuntu/Zorin/Debian: `sudo apt install ./ke5eua-radiofoundry-cps_0.4.10_all.deb`.
+- Fedora/RPM: `sudo dnf install ./ke5eua-radiofoundry-cps-0.4.10-1.noarch.rpm`.
 - Windows x64: extract the portable ZIP and start the included launcher.
 
 Use the matched BIN and JSON for the exact radio model. Verify the published SHA-256 sums, back up the codeplug, preserve the appropriate stock codec, use stable power and have a known-good recovery path. The proprietary codec is **not included**.
 
 ## Validation and build results
 
-| Target | Image size | Flash change vs a3046452 | Required stack reserve |
+| Target | Image size | Flash change vs v0.4.9 | Required stack reserve |
 |---|---:|---:|---:|
-| DB25-D / PRO (install image) | 837,184 bytes | -16 bytes | 128 bytes met |
-| DM-32UV (application image) | 859,604 bytes | -16 bytes | 128 bytes met |
+| DB25-D / PRO (install image) | 840,344 bytes | +3,160 bytes | 128 bytes met |
+| DM-32UV (application image) | 862,772 bytes | +3,168 bytes | 128 bytes met |
 
-Both firmware builds and stack checks passed with C-SKY GCC 15.2.0. The new upstream stack-sizing checker reserves 128 bytes per task; the minimum excess above that reserve is 0 bytes on both targets. Targeted host tests passed: D-STAR (125 checks), MMDVM, ACARS (184 checks), APRS/ACARS (842 checks), speaker routing (16 states), 10 UI flows and 16 repeater tests. Both BIN/JSON pairs passed the CPS manifest/model validation and wrong-model rejection. AppImage extract-and-run self-test passed; Windows portable archive, RPM and DEB payloads were verified. All 189 CPS regression tests passed with the native C protocol simulator. 48 focused CPS tests also passed. See the [release test report](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.27-cps-0.4.9/KE5EUA-RadioFoundry-bf70ee04-CPS-0.4.9-TEST-RESULTS.txt) for details.
+Both firmware builds and stack checks passed with C-SKY GCC 15.2.0. The minimum excess above the required 128-byte stack reserve is 0 bytes on both targets. The flash increase includes the upstream changes since v0.4.9 and the new display conversions. Graphics tests, 7,556 radio-core checks, ACARS (184 checks), APRS/ACARS (842 checks), speaker routing (16 states), 10 custom UI flows and 16 repeater tests passed. Both BIN/JSON pairs passed CPS manifest/model validation and wrong-model rejection; their enabled feature flags match v0.4.9. All 190 CPS regression tests passed with the native C protocol simulator. The AppImage extract-and-run self-test passed, and Windows ZIP, RPM and DEB payloads were verified. See the [release test report](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.27-cps-0.4.10/KE5EUA-RadioFoundry-d93cde0d-CPS-0.4.10-TEST-RESULTS.txt).
 
-The maintainer confirmed the GMRS repeater fix on the DM-32UV. Comprehensive RF performance, DB25-D physical operation, Windows GUI execution, Fedora installation and native FUSE execution have not been verified on this release. The pre-existing repeater protocol-ID checker naming collision (`tools/repeaters/rptlist.py`, `VERSION`) remains; full upstream CI is not claimed.
+The previous GMRS fix was confirmed on a physical DM-32UV by the maintainer. The new units firmware has not been verified on physical hardware. Windows GUI execution, Fedora installation and native FUSE execution have not been verified. Full upstream CI is not claimed.
+
 
 ## Build both radios
 
 Requires C-SKY GCC 15.2.0, Python and GNU Make, plus initialized submodules. See [toolchain setup](docs/dev/building.md). To reproduce the release configuration, check out the published tag and use the resolved per-model configuration text from the release ZIP; prefix each switch with `CONFIG_`. The released build used `LTO=0`.
 
 ```sh
-git clone --branch ke5eua-2026.12.27-cps-0.4.9 https://github.com/ke5eua/RadioFoundry.git
+git clone --branch ke5eua-2026.12.27-cps-0.4.10 https://github.com/ke5eua/RadioFoundry.git
 cd RadioFoundry
 git submodule update --init --recursive
 # Set RELEASE_DIR to the extracted firmware ZIP directory (absolute path).
