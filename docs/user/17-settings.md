@@ -352,3 +352,7 @@ Roaming** ([DMR](09-dmr.md#roaming)).
 
 A build without the Settings menu (`CONFIG_UI_SETTINGS=n`) shows "Set them with qdmr" instead, and keeps the stored
 values.
+
+### Measurement units
+
+In **Settings > Display > Units**, choose Metric (default) or US customary. The latter displays distances in feet and miles, elevation in feet, and speed in miles per hour. Fixed-position altitude entry follows the selected units; the stored altitude remains whole meters. The preference is saved across power cycles and is exposed in the native CPS Settings menu. Radio frequencies and coordinates are unchanged.

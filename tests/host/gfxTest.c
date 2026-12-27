@@ -1086,6 +1086,23 @@ int main(void)
 		CHECK(strcmp(age, ranges[i].want) == 0);
 	}
 
+	sb_init(&b, age, sizeof age);
+	sb_range_units(&b, 1609344u, 90, true);
+	CHECK(strcmp(age, "1000 mi E") == 0);
+	sb_init(&b, age, sizeof age);
+	sb_range_units(&b, 1609u, 180, true);
+	CHECK(strcmp(age, "1.0 mi S") == 0);
+	sb_init(&b, age, sizeof age);
+	sb_range_units(&b, 100u, 0, true);
+	CHECK(strcmp(age, "328 ft N") == 0);
+	sb_init(&b, age, sizeof age);
+	sb_altitude(&b, -100, true);
+	CHECK(strcmp(age, "-328 ft") == 0);
+	CHECK(units_meters(328) == 100 && units_feet(100) == 328);
+	sb_init(&b, age, sizeof age);
+	sb_speed(&b, 100, true);
+	CHECK(strcmp(age, "62 mph") == 0);
+
 	// 160x120 color
 	ui_layout_init();
 	render_set("160x120");

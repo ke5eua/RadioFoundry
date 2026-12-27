@@ -346,6 +346,8 @@ static __attribute__((noinline)) int32_t setting_get_flash(uint8_t id)
 		return (SETTINGS_FIELD(ui_flags) & ui_flag(id)) != 0;
 	case UI_SET_VIBRATE:
 		return (SETTINGS_FIELD(ui_flags) & SETTINGS_UI_NO_VIBRATE) == 0;
+	case UI_SET_US_UNITS:
+		return (SETTINGS_FIELD(theme_extra) & SETTINGS_DISPLAY_US_UNITS) != 0;
 	case UI_SET_THEME:
 		return settings_theme_extended(SETTINGS_FIELD(theme), SETTINGS_FIELD(theme_extra));
 	case UI_SET_ACCENT:
@@ -552,6 +554,12 @@ bool ui_svc_setting_set(uint8_t id, int32_t value)
 		bt_set_host_link(value != 0);
 		return true;
 #endif
+	case UI_SET_US_UNITS:
+		if (value != 0 && value != 1) return false;
+		st = settings_begin();
+		st->theme_extra = (st->theme_extra & ~SETTINGS_DISPLAY_US_UNITS) | (value ? SETTINGS_DISPLAY_US_UNITS : 0u);
+		settings_end(hal_millis());
+		return true;
 	case UI_SET_THEME:
 	case UI_SET_ACCENT:
 	case UI_SET_STRIP:

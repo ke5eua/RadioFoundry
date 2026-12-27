@@ -5793,6 +5793,11 @@ static void test_position(void)
 	CHECK(ui_svc_setting_set(UI_SET_POS_FIXED_LAT, 337490000) && ui_svc_setting_set(UI_SET_POS_FIXED_LON, -843880000));
 	CHECK(!ui_svc_setting_set(UI_SET_POS_FIXED_LAT, 900000001) && !ui_svc_setting_set(UI_SET_POS_SOURCE, 9));
 	// Its altitude: not set until typed, 0 m and below sea level are altitudes, out of range is refused
+	CHECK(ui_svc_setting_get(UI_SET_US_UNITS) == 0);
+	CHECK(ui_svc_setting_set(UI_SET_US_UNITS, 1) && ui_svc_setting_get(UI_SET_US_UNITS) == 1);
+	CHECK(!ui_svc_setting_set(UI_SET_US_UNITS, 2));
+	CHECK(ui_svc_setting_set(UI_SET_THEME, 0) && ui_svc_setting_get(UI_SET_US_UNITS) == 1);
+	CHECK(ui_svc_setting_set(UI_SET_US_UNITS, 0) && ui_svc_setting_get(UI_SET_US_UNITS) == 0);
 	CHECK(ui_svc_setting_get(UI_SET_POS_FIXED_ALT) == POSITION_ALT_NONE);
 	CHECK(ui_svc_setting_set(UI_SET_POS_FIXED_ALT, 0) && ui_svc_setting_get(UI_SET_POS_FIXED_ALT) == 0);
 	CHECK(ui_svc_setting_set(UI_SET_POS_FIXED_ALT, 9999) && ui_svc_setting_set(UI_SET_POS_FIXED_ALT, -500));

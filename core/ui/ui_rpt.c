@@ -11,6 +11,7 @@
 #include "ui_nav.h"
 #include "ui_app.h"
 #include "fmt.h"
+#include "ui_svc.h"
 #include "board.h"
 #include "codeplug/codeplug.h"
 #include "codeplug/codeplug_modes.h"
@@ -191,7 +192,7 @@ static void hit_item(const rpt_hit_t *h, ui_item_t *it)
 	mode_tag(&b, r.modes & radio_modes());
 	sb_init(&b, it->value, sizeof it->value);
 	if (h->m != UINT32_MAX)
-		sb_range(&b, h->m, h->bearing);
+		sb_range_units(&b, h->m, h->bearing, ui_svc_setting_get(UI_SET_US_UNITS) != 0);
 	else
 		sb_freq(&b, r.rx_hz);
 	if (r.off_air)
@@ -293,7 +294,7 @@ static const char *list_body(void)
 	sb_init(&b, text, sizeof text);
 	sb_str(&b, rp.hit_n == 0 ? TR(RPT_BODY_NONE_WITHIN, "None within ") :
 		TR(RPT_BODY_WITHIN, "Nearest first, within "));
-	sb_u32(&b, rp.km, 1); sb_str(&b, " km");
+	sb_distance_short(&b, (uint32_t)rp.km * 1000u, ui_svc_setting_get(UI_SET_US_UNITS) != 0);
 	return text;
 }
 
@@ -405,8 +406,8 @@ static void info_item(uint16_t i, ui_item_t *it)
 		str_copy(it->label, sizeof it->label, TR(RPT_ROW_DISTANCE, "Distance"));
 		ui_position_t p;
 		if (ui_svc_position(&p) && p.fix)
-			sb_range(&b, aprs_distance_m(p.lat_e7, p.lon_e7, r->lat_e7, r->lon_e7),
-				 aprs_bearing_deg(p.lat_e7, p.lon_e7, r->lat_e7, r->lon_e7));
+			sb_range_units(&b, aprs_distance_m(p.lat_e7, p.lon_e7, r->lat_e7, r->lon_e7),
+				 aprs_bearing_deg(p.lat_e7, p.lon_e7, r->lat_e7, r->lon_e7), ui_svc_setting_get(UI_SET_US_UNITS) != 0);
 		break;
 	}
 	case I_NAME:

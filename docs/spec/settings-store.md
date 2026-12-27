@@ -379,3 +379,5 @@ storage lock: the driver keeps the range to itself until the claim ends.
 | `cpsTest.c` `test_foreign` | a foreign region: reads answered, `X 1` and codeplug edits refused, flash unchanged; after a claim, CPS writes work |
 | `tests/hil/test_cps.py` `test_storage_region` | on the radio: the region state matches the view, reads inside the window work and outside it are refused (skips with instructions when foreign) |
 | `tests/hil/test_cps.py` `test_settings_survive_restart` | opt-in `--allow-reboot`: the channel position survives a restart |
+
+The extended display preference word retains the green-theme selection in bit 0 and US customary measurement units in bit 1 (zero means metric). Theme edits preserve the units bit and units edits preserve the theme bit. No settings record size change is needed.

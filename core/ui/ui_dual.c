@@ -1108,8 +1108,8 @@ static void caller_ysf(char *out, size_t len, const ui_dual_rx_t *x)
 	if (x->gps_range && strlen(x->src_name) <= 9) {
 		sb_ysf_caller(&b, x->ysf_sub, x->src_name);
 		sb_chr(&b, ' ');
-		sb_u32(&b, (x->gps_dist_m + 500u) / 1000u, 1);
-		sb_str(&b, "km" TEXT_ALT_NEXT);
+		sb_distance_short(&b, x->gps_dist_m, ui_svc_setting_get(UI_SET_US_UNITS) != 0);
+		sb_str(&b, "" TEXT_ALT_NEXT);
 	}
 	sb_ysf_caller(&b, x->ysf_sub, x->src_name);
 	sb_str(&b, TEXT_ALT_NEXT);

@@ -291,6 +291,56 @@ void sb_range(sbuf_t *b, uint32_t meters, uint16_t bearing)
 	sb_compass(b, bearing);
 }
 
+// Display-only conversions; coordinates, protocol values and persisted altitudes remain metric.
+int32_t units_feet(int32_t meters)
+{
+	int64_t n = (int64_t)meters * 1250;
+	return (int32_t)((n + (n < 0 ? -190 : 190)) / 381);
+}
+int32_t units_meters(int32_t feet)
+{
+	int64_t n = (int64_t)feet * 381;
+	return (int32_t)((n + (n < 0 ? -625 : 625)) / 1250);
+}
+void sb_altitude(sbuf_t *b, int32_t meters, bool us)
+{
+	sb_i32(b, us ? units_feet(meters) : meters);
+	sb_str(b, us ? " ft" : " m");
+}
+void sb_speed(sbuf_t *b, uint32_t kmh, bool us)
+{
+	sb_u32(b, us ? (uint32_t)(((uint64_t)kmh * 1000000u + 804672u) / 1609344u) : kmh, 1);
+	sb_str(b, us ? " mph" : " km/h");
+}
+void sb_distance_short(sbuf_t *b, uint32_t meters, bool us)
+{
+	sb_u32(b, us ? (uint32_t)(((uint64_t)meters * 1000u + 804672u) / 1609344u) :
+		(uint32_t)(((uint64_t)meters + 500u) / 1000u), 1);
+	sb_str(b, us ? "mi" : "km");
+}
+void sb_range_units(sbuf_t *b, uint32_t meters, uint16_t bearing, bool us)
+{
+	if (!us) {
+		sb_range(b, meters, bearing);
+		return;
+	}
+	if (meters < 1609u) {
+		sb_u32(b, (uint32_t)(((uint64_t)meters * 1250u + 190u) / 381u), 1);
+		sb_str(b, " ft");
+	} else if (meters < 160934u) {
+		uint32_t tenth = (uint32_t)(((uint64_t)meters * 10000u + 804672u) / 1609344u);
+		sb_u32(b, tenth / 10u, 1);
+		sb_chr(b, '.');
+		sb_u32(b, tenth % 10u, 1);
+		sb_str(b, " mi");
+	} else {
+		sb_u32(b, (uint32_t)(((uint64_t)meters * 1000u + 804672u) / 1609344u), 1);
+		sb_str(b, " mi");
+	}
+	sb_chr(b, ' ');
+	sb_compass(b, bearing);
+}
+
 // A string's display width in cells, for truncation that never splits a character: a CJK glyph (code point > 0xFF) is
 // two cells, matching the room math ((w - x) / f->w) the talk line uses; ASCII, Latin-1 and font glyph bytes are one
 size_t ui_text_cells(const char *s)

@@ -11,6 +11,7 @@
 #include "ui_nav.h"
 #include "ui_svc_aprs.h"
 #include "fmt.h"
+#include "ui_svc.h"
 #include "i18n.h"
 #include "config.h"
 #include "board.h"
@@ -437,7 +438,7 @@ static void heard_item(uint16_t i, ui_item_t *it)
 	if (ui_svc_aprs_range(&s, &m, &deg)) {
 		// How far and which way ("12.3 km NE"): an alternate, so a narrow row drops it before the call (font.h)
 		sb_str(&b, TEXT_ALT_OPEN " ");
-		sb_range(&b, m, deg);
+		sb_range_units(&b, m, deg, ui_svc_setting_get(UI_SET_US_UNITS) != 0);
 		sb_str(&b, TEXT_ALT_NEXT TEXT_ALT_CLOSE);
 		at = s.pos_ms;	// the age of the position the range is from, not of the station's last packet
 	}
@@ -512,7 +513,7 @@ static void station_item(uint16_t i, ui_item_t *it)
 	case ST_RANGE:
 		label = TR(APRS_LABEL_DISTANCE, TEXT_ALT_OPEN "Distance" TEXT_ALT_NEXT "Dist"
 			TEXT_ALT_NEXT "" TEXT_ALT_CLOSE);
-		sb_range(&b, m, deg);
+		sb_range_units(&b, m, deg, ui_svc_setting_get(UI_SET_US_UNITS) != 0);
 		break;
 	case ST_HEARD:
 		label = TR(APRS_TITLE_HEARD, "Heard");
@@ -527,8 +528,7 @@ static void station_item(uint16_t i, ui_item_t *it)
 		break;
 	case ST_SPEED:
 		label = TR(LABEL_SPEED, "Speed");
-		sb_u32(&b, ((uint32_t)s.speed_kn * 1852u + 500u) / 1000u, 1);
-		sb_str(&b, " km/h");
+		sb_speed(&b, ((uint32_t)s.speed_kn * 1852u + 500u) / 1000u, ui_svc_setting_get(UI_SET_US_UNITS) != 0);
 		break;
 	case ST_COURSE:
 		label = TR(APRS_LABEL_COURSE, "Course");

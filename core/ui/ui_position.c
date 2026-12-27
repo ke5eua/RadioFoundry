@@ -19,12 +19,14 @@
 #include "position/position.h"
 
 enum { PP_LAT, PP_LON, PP_ALT, PP_COUNT };
-#define ALT_DIGITS	4u		// up to 9999 m
+#define ALT_DIGITS	4u		// up to 9999 m; US customary entry has five digits
 #define ALT_MIN		500u		// meters below sea level ui_svc_setting_set() takes
 #define POS_DEC		4u		// decimal places typed
 #define POS_DIGITS_MAX	7u
 
 static bool pos_editing;
+static bool alt_us;
+static int32_t alt_original;
 static uint8_t pos_n;			// digits typed (0 = showing the stored value)
 static char pos_digits[POS_DIGITS_MAX + 1];
 static uint32_t pos_stored;		// the stored value, 1e-4 degree
@@ -106,12 +108,11 @@ static void pos_item(uint16_t i, ui_item_t *it)
 					sb_chr(&b, pos_digits[k]);
 				sb_chr(&b, '_');
 			}
-			sb_str(&b, " m");
+			sb_str(&b, alt_us ? " ft" : " m");
 		} else if (alt == POSITION_ALT_NONE) {
 			sb_str(&b, TR(VALUE_NOT_SET, "Not set"));
 		} else {
-			sb_i32(&b, alt);
-			sb_str(&b, " m");
+			sb_altitude(&b, alt, ui_svc_setting_get(UI_SET_US_UNITS) != 0);
 		}
 		return;
 	}
@@ -132,11 +133,14 @@ static void pos_open(uint16_t row)
 {
 	if (row == PP_ALT) {
 		int32_t alt = ui_svc_setting_get(UI_SET_POS_FIXED_ALT);
+		alt_us = ui_svc_setting_get(UI_SET_US_UNITS) != 0;
+		alt_original = alt;
 		pos_unset = alt == POSITION_ALT_NONE;
 		alt = pos_unset ? 0 : alt;
 		pos_editing = true;
 		pos_n = 0;
 		pos_neg = alt < 0;
+		if (alt_us) alt = units_feet(alt);
 		pos_stored = (uint32_t)(alt < 0 ? -alt : alt);
 		return;
 	}
@@ -153,8 +157,10 @@ static void pos_save(uint16_t row)
 		int32_t v = (int32_t)(pos_n != 0 ? alt_typed() : pos_stored);
 		if (pos_n == 0 && pos_unset) {
 			v = POSITION_ALT_NONE;	// an empty field is "Not set": 0 m is an altitude
-		} else if (pos_neg) {
-			v = -v;
+		} else {
+			if (pos_neg) v = -v;
+			if (alt_us) v = units_meters(v);
+			if (pos_n == 0 && alt_original != POSITION_ALT_NONE && pos_neg == (alt_original < 0)) v = alt_original;
 		}
 		(void)ui_svc_setting_set(UI_SET_POS_FIXED_ALT, v);
 		pos_editing = false;
@@ -180,10 +186,11 @@ static void pos_select(uint16_t i, bool hold)
 // Whether the altitude shown is too far below sea level to store, with a toast that says so
 static bool alt_refused(void)
 {
-	if (!pos_neg || (pos_n != 0 ? alt_typed() : pos_stored) <= ALT_MIN) {
-		return false;
-	}
-	ui_toast(TR(POS_TOAST_ALT_RANGE, "-500 to 9999 m"));
+	int32_t v = (int32_t)(pos_n != 0 ? alt_typed() : pos_stored);
+	if (pos_neg) v = -v;
+	if (alt_us) v = units_meters(v);
+	if (v >= -(int32_t)ALT_MIN && v <= 9999) return false;
+	ui_toast(alt_us ? "-1640 to 32805 ft" : TR(POS_TOAST_ALT_RANGE, "-500 to 9999 m"));
 	return true;
 }
 
@@ -205,7 +212,7 @@ static bool pos_key(const input_event_t *ev)
 		return true;
 	}
 	if (ev->action >= ACT_DIGIT_0 && ev->action <= ACT_DIGIT_9 && press && row == PP_ALT) {
-		if (pos_n < ALT_DIGITS) {
+		if (pos_n < (alt_us ? 5u : ALT_DIGITS)) {
 			pos_digits[pos_n++] = (char)('0' + (ev->action - ACT_DIGIT_0));
 			if (alt_refused()) {
 				pos_n--;

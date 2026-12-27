@@ -264,7 +264,7 @@ typedef struct {
 	// DMR AES: the end of the MI positions reserved for our overs (dmrAesSeq_t, dmr-voice.md 5.1; appended: an older
 	// record reads 0, no position yet). A restart starts here, past every position sent
 	uint32_t aes_mi_res;
-	uint32_t theme_extra;		// 1 = green over legacy Dark; old records read 0
+	uint32_t theme_extra;		// bit 0: green theme; bit 1: US customary units; old records read 0
 } settings_t;
 
 // Pages: settings_t is stored as records of SETTINGS_PAGE_BYTES each (settings-store.md 2.1). Only the pages its size
@@ -371,9 +371,10 @@ static inline void settings_set_aprs_cp_ssid(settings_t *s, uint8_t ssid_plus_1)
 // Each reader has an _of form that takes the field's value, for a caller that read just that field (SETTINGS_FIELD)
 static inline uint8_t settings_theme_of(uint8_t theme) { return theme & SETTINGS_SMALL_MASK; }
 #define SETTINGS_THEME_NIGHT_GREEN 4u
+#define SETTINGS_DISPLAY_US_UNITS 2u
 static inline uint8_t settings_theme_extended(uint8_t theme, uint32_t extra)
 {
-	return CONFIG_KE5EUA_GREEN && settings_theme_of(theme) == 0 && extra == 1 ?
+	return CONFIG_KE5EUA_GREEN && settings_theme_of(theme) == 0 && (extra & 1u) != 0 ?
 		SETTINGS_THEME_NIGHT_GREEN : settings_theme_of(theme);
 }
 static inline uint8_t settings_theme(const settings_t *s) { return settings_theme_extended(s->theme, s->theme_extra); }
@@ -381,7 +382,7 @@ static inline void settings_set_theme(settings_t *s, uint8_t theme)
 {
 	bool green = CONFIG_KE5EUA_GREEN && theme == SETTINGS_THEME_NIGHT_GREEN;
 	s->theme = (uint8_t)((s->theme & ~SETTINGS_SMALL_MASK) | (green ? 0 : theme & SETTINGS_SMALL_MASK));
-	s->theme_extra = green ? 1 : 0;
+	s->theme_extra = (s->theme_extra & ~1u) | (green ? 1u : 0u);
 }
 static inline uint8_t settings_updown_home_of(uint8_t updown_home)
 {

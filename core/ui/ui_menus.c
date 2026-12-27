@@ -1168,10 +1168,10 @@ static void recent_item(uint16_t i, ui_item_t *it)
 		sb_ysf_caller(&b, r->ysf_sub, r->name);
 		if (r->gps_range) {	// how far: also beside the age's second form, then left out
 			sb_str(&vb, TEXT_ALT_OPEN);
-			sb_u32(&vb, (r->gps_dist_m + 500u) / 1000u, 1);
-			sb_str(&vb, "km " TEXT_ALT_NEXT);
-			sb_u32(&vb, (r->gps_dist_m + 500u) / 1000u, 1);
-			sb_str(&vb, "km " TEXT_ALT_NEXT TEXT_ALT_CLOSE);
+			sb_distance_short(&vb, r->gps_dist_m, ui_svc_setting_get(UI_SET_US_UNITS) != 0);
+			sb_str(&vb, " " TEXT_ALT_NEXT);
+			sb_distance_short(&vb, r->gps_dist_m, ui_svc_setting_get(UI_SET_US_UNITS) != 0);
+			sb_str(&vb, " " TEXT_ALT_NEXT TEXT_ALT_CLOSE);
 		}
 	} else
 #endif
@@ -1196,8 +1196,8 @@ static void recent_item(uint16_t i, ui_item_t *it)
 		}
 		sb_chr(&vb, ' ');
 		if (r->gps_range) {	// the caller's position: how far
-			sb_u32(&vb, (r->gps_dist_m + 500u) / 1000u, 1);
-			sb_str(&vb, "km ");
+			sb_distance_short(&vb, r->gps_dist_m, ui_svc_setting_get(UI_SET_US_UNITS) != 0);
+			sb_str(&vb, " ");
 		}
 	}
 	sb_age(&vb, ui_st.now_ms - r->ms);
@@ -4998,8 +4998,7 @@ static const char *info_body(void)
 			if (p.alt_ok) {
 				sb_chr(&b, '\n');
 				sb_str(&b, TR(POS_BODY_ALTITUDE, "Altitude "));
-				sb_i32(&b, p.alt_m);
-				sb_str(&b, " m");
+				sb_altitude(&b, p.alt_m, ui_svc_setting_get(UI_SET_US_UNITS) != 0);
 			}
 		}
 		break;
@@ -7303,6 +7302,8 @@ static const set_item_t s_sigtones[] = {
 	ACTION(TRN(SIG_ROW_IDLE_STEPS, "Idle steps"), "signaling chain frequency length pitch channel free", SA_SIG_IDLE),
 };
 #endif
+static const int16_t v_units[] = { 0, 1 };
+static const tr_id_t n_units[] = { TRN(SET_VALUE_UNITS_METRIC, "Metric"), TRN(SET_VALUE_UNITS_US, "US customary") };
 static const set_item_t s_display[] = {
 	NUMBER(TRN(SET_LABEL_BRIGHTNESS, "Brightness"), "backlight", UI_SET_BRIGHTNESS, 10, 100, 10, "%"),
 	LIST(TRN(SET_LABEL_BACKLIGHT_DIM_OFF, "Backlight Dim/Off"), "timeout", UI_SET_BACKLIGHT_S, v_backlight,
@@ -7321,6 +7322,7 @@ static const set_item_t s_display[] = {
 	// Last, so the rows above keep their places; its search words are "language" in other languages, for a user who
 	// can't read the English
 	ACTION(TRN(SET_LABEL_LANGUAGE, "Language"), "idioma langue sprache lingua taal jezyk", SA_LANGUAGE),
+	LIST(TRN(SET_LABEL_UNITS, "Units"), "metric imperial miles feet mph", UI_SET_US_UNITS, v_units, n_units),
 };
 static const set_item_t s_talk[] = {
 	NUMBER(TRN(SET_LABEL_REPLY_WINDOW, "Reply window"), NULL, UI_SET_REPLY_S, 0, 30, 1, " s"),

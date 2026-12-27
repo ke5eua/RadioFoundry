@@ -2291,10 +2291,10 @@ static int ysf_range(const font_t *f, int y, int room, uint32_t dist_m, uint16_t
 
 	sb_init(&b, s, sizeof s);
 	sb_str(&b, TEXT_ALT_OPEN);
-	sb_range(&b, dist_m, bearing);
+	sb_range_units(&b, dist_m, bearing, ui_svc_setting_get(UI_SET_US_UNITS) != 0);
 	sb_str(&b, TEXT_ALT_NEXT);
-	sb_u32(&b, (dist_m + 500u) / 1000u, 1);
-	sb_str(&b, "km" TEXT_ALT_CLOSE);
+	sb_distance_short(&b, dist_m, ui_svc_setting_get(UI_SET_US_UNITS) != 0);
+		sb_str(&b, "" TEXT_ALT_CLOSE);
 	if (room <= 0)
 		return 0;
 	gfx_text_fit(f, s, room, fit, sizeof fit);
@@ -2469,7 +2469,7 @@ static void draw_dmr_call(const radio_view_t *v, const ui_state_t *s)
 	if (d->call.gps_valid && left >= 1) {	// the caller's ETSI GPS Info: how far and which way, else where
 		sb_init(&b, buf, sizeof buf);
 		if (d->call.gps_range) {
-			sb_range(&b, d->call.gps_dist_m, d->call.gps_bearing);
+			sb_range_units(&b, d->call.gps_dist_m, d->call.gps_bearing, ui_svc_setting_get(UI_SET_US_UNITS) != 0);
 		} else {
 			sb_degrees(&b, d->call.gps_lat);
 			sb_chr(&b, ' ');
@@ -3351,7 +3351,7 @@ static void dual_pane(const radio_view_t *v, const ui_state_t *s, int i, int y, 
 			gfx_text_alt(p->caller, 0, buf, sizeof buf, &more);
 			if (strcmp(buf, fit) != 0) {
 				sb_init(&b, dual_r3, sizeof dual_r3);
-				sb_range(&b, p->dist_m, p->bearing);
+				sb_range_units(&b, p->dist_m, p->bearing, ui_svc_setting_get(UI_SET_US_UNITS) != 0);
 				c3 = ui_col.rx;
 			}
 		}
