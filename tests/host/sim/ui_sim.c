@@ -505,6 +505,17 @@ static bool afsk_tx_busy(void) { return false; }
 static void afsk_tx_stop(void) {}
 // A transmit path (the APRS RF rows are live); the UI doesn't key, so it never sends
 static const hal_afsk_t afsk = { .tx_start = afsk_tx_start, .tx_busy = afsk_tx_busy, .tx_stop = afsk_tx_stop };
+#if CONFIG_MDC1200
+#include "mdc/mdc_rx.h"
+bool mdc_rx_active(void) { return false; }
+uint8_t mdc_rx_count(void) { return 2; }
+bool mdc_rx_heard(uint8_t i, mdc_heard_t *out)
+{
+	if (i >= 2) return false;
+	*out = (mdc_heard_t){ .message = { i ? 0x1234 : 0x5678, 1, i ? 0 : 0x80 }, .hz = 146520000u };
+	return true;
+}
+#endif
 #if CONFIG_POCSAG
 #include "pocsag/pocsag_rx.h"
 static pocsag_view_t pager_view;

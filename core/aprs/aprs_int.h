@@ -93,6 +93,10 @@ typedef struct {
 	bool acars_running;
 	uint32_t acars_hz, acars_lost;
 #endif
+#if CONFIG_MDC1200
+	bool mdc_running;
+	uint32_t mdc_hz, mdc_lost;
+#endif
 #if CONFIG_POCSAG
 	bool pocsag_running;
 	uint32_t pocsag_hz, pocsag_lost, pocsag_filter;

@@ -3145,6 +3145,13 @@ static int check_satellite_path_endpoint_colors(void)
 
 int main(int argc, char **argv)
 {
+#if CONFIG_MDC1200
+	if (argc > 1 && strcmp(argv[1], "--mdc") == 0) {
+		static const flow_t f = { "MDC: caller ID list", "", "ok 6 up ok", "screen=mdc shows=5678", 4, false };
+		run_flow(&f, sim_geom_find("240x320"), SIM_MAP_K, "mdc");
+		return fails ? 1 : 0;
+	}
+#endif
 #if CONFIG_POCSAG
 	if (argc > 1 && strcmp(argv[1], "--pager") == 0) {
 		static const flow_t f = { "POCSAG: menu opens", "", "ok 6 up ok", "screen=pocsag shows=POCSAG_RX", 4, false };

@@ -17,6 +17,9 @@
 #if CONFIG_POCSAG
 #include "pocsag/pocsag_rx.h"
 #endif
+#if CONFIG_MDC1200
+#include "mdc/mdc_rx.h"
+#endif
 #include "aprs/aprs_host.h"
 #include "aprs/aprs_beacon.h"
 #include "aprs/aprs_fmt.h"
@@ -156,9 +159,19 @@ static void decode_tones(void)
 	}
 }
 
+#if CONFIG_MDC1200
+static mdc_message_t mdc_sent[8];
+static unsigned mdc_count;
+static void mdc_received(void *ctx, const mdc_message_t *m)
+{
+	(void)ctx;
+	if (mdc_count < 8) mdc_sent[mdc_count++] = *m;
+}
+#endif
+
 static bool a_tx_start(const uint8_t *t, uint16_t n, uint16_t baud, uint16_t mark, uint16_t space, uint8_t level)
 {
-	if (hw.afsk_fail || !hw.keyed || baud != 1200 || mark != 1200 || space != 2200 || (n + 7u) / 8u > sizeof(hw.tones)) {
+	if (hw.afsk_fail || !hw.keyed || baud != 1200 || mark != 1200 || (space != 2200 && !(CONFIG_MDC1200 && space == 1800)) || (n + 7u) / 8u > sizeof(hw.tones)) {
 		return false;
 	}
 	memcpy(hw.tones, t, (n + 7u) / 8u);
@@ -167,6 +180,13 @@ static bool a_tx_start(const uint8_t *t, uint16_t n, uint16_t baud, uint16_t mar
 	hw.starts++;
 	hw.afsk_busy = true;
 	hw.afsk_end_ms = now + (uint32_t)n * 1000u / 1200u;
+#if CONFIG_MDC1200
+	if (space == MDC_SPACE_HZ) {
+		mdc_decoder_t d;
+		mdc_init(&d, mdc_received, NULL);
+		for (unsigned i = 0; i < n; i++) mdc_bit(&d, hdlc_tone_bit(t, i));
+	} else
+#endif
 	decode_tones();
 	return true;
 }
@@ -2595,6 +2615,83 @@ static void test_pager_capture(void)
 }
 #endif
 
+#if CONFIG_MDC1200
+static void test_mdc(void)
+{
+	hal_afsk_t saved = fake_afsk;
+	fake_afsk.rx_rate_hz = 8000;
+	fake_afsk.rx_start = b_rx_start;
+	fake_afsk.rx_read = b_rx_read;
+	fake_afsk.rx_stop = b_rx_stop;
+	memset(&brx, 0, sizeof brx);
+	reset();
+	mdc_count = 0;
+	settings_t *st = settings_begin();
+	st->mdc_cfg = 0x1234 | SETTINGS_MDC_RX | SETTINGS_MDC_TX_MASK;
+	settings_end(now);
+	radio_sm_init(&sm, now);
+	run(50);
+	CHECK(mdc_rx_active() && brx.starts == 1 && hw.tx_calls == 0);
+	static int16_t samples[1600];
+	uint8_t tones[MDC_BYTES];
+	mdc_message_t msg = { 0x5678, 1, 0x80 };
+	mdc_encode(&msg, tones);
+	afsk_mod_t mod;
+	afsk_mod_init(&mod, 8000);
+	afsk_mod_space(&mod, MDC_SPACE_HZ);
+	memset(samples, 0, sizeof samples);
+	(void)afsk_mod(&mod, tones, MDC_BITS, 18000, samples, sizeof samples / sizeof samples[0]);
+	brx.s = samples;
+	brx.n = sizeof samples / sizeof samples[0];
+	run(100);
+	mdc_heard_t heard;
+	CHECK(mdc_rx_count() == 1 && mdc_rx_heard(0, &heard) && heard.message.id == 0x5678 && heard.hz == CH_HZ);
+	req(RREQ_PTT, 1);
+	CHECK(hw.keyed && !mdc_rx_active());
+	run(25);
+	CHECK(mdc_count == 1 && mdc_sent[0].arg == 0x80 && mdc_sent[0].id == 0x1234 && hw.starts == 1);
+	run(250);
+	CHECK(hw.keyed && !hw.afsk_busy && hw.stops == 1);
+	req(RREQ_PTT, 0);
+	CHECK(hw.keyed && mdc_count == 2 && mdc_sent[1].arg == 0 && mdc_sent[1].id == 0x1234);
+	run(750);
+	CHECK(!hw.keyed && hw.tx_off_calls > 0 && mdc_rx_active());
+	// A very short PTT finishes the first packet then the end packet.
+	req(RREQ_PTT, 1);
+	run(25);
+	req(RREQ_PTT, 0);
+	CHECK(hw.keyed && mdc_count == 3);
+	run(750);
+	CHECK(!hw.keyed && mdc_count == 4 && mdc_sent[3].arg == 0);
+	// A stuck modem cannot extend the transmission without bound.
+	hw.afsk_stuck = true;
+	req(RREQ_PTT, 1);
+	run(25);
+	req(RREQ_PTT, 0);
+	run(1000);
+	CHECK(!hw.keyed && !hw.afsk_busy && mdc_count == 5);
+	hw.afsk_stuck = false;
+	// RX-only channels, and the normal TX guard, are never bypassed.
+	chan.rx_only = true;
+	radio_sm_init(&sm, now);
+	req(RREQ_PTT, 1);
+	run(50);
+	CHECK(!hw.keyed && mdc_count == 5);
+	req(RREQ_PTT, 0);
+	chan.rx_only = false;
+	radio_sm_init(&sm, now);
+	// Disabled unit ID: ordinary transmission with no packets.
+	st = settings_begin(); st->mdc_cfg = SETTINGS_MDC_TX_MASK; settings_end(now);
+	req(RREQ_PTT, 1);
+	run(250);
+	req(RREQ_PTT, 0);
+	run(750);
+	CHECK(!hw.keyed && mdc_count == 5);
+	aprs_rx_release();
+	fake_afsk = saved;
+}
+#endif
+
 static void test_rx_board_only(void)
 {
 	hal_afsk_t saved = fake_afsk;
@@ -2918,6 +3015,9 @@ int main(void)
 #endif
 #if CONFIG_POCSAG
 	test_pager_capture();
+#endif
+	#if CONFIG_MDC1200
+	test_mdc();
 #endif
 	test_rx_board_only();
 	test_rx_board_frames();

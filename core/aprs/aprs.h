@@ -164,6 +164,9 @@ typedef struct {
 	#if CONFIG_ACARS
 	bool acars_rx;
 #endif
+#if CONFIG_MDC1200
+	bool mdc_rx;
+#endif
 #if CONFIG_POCSAG
 	bool pocsag_rx;
 #endif

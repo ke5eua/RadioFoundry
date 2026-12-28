@@ -267,7 +267,13 @@ typedef struct {
 	uint32_t aes_mi_res;
 	uint32_t theme_extra;		// bit 0: green theme; bit 1: US customary units; old records read 0
 	uint32_t pager_cfg; // bits 0-20 capcode, bit 21 filter enabled, bits 22-23 baud (0=1200)
+	uint32_t mdc_cfg; // unit ID in bits 0-15; RX and PTT ID options below
 } settings_t;
+
+#define SETTINGS_MDC_RX (1u << 16)
+#define SETTINGS_MDC_BEGIN (1u << 17)
+#define SETTINGS_MDC_END (1u << 18)
+#define SETTINGS_MDC_TX_MASK (SETTINGS_MDC_BEGIN | SETTINGS_MDC_END)
 
 // Pages: settings_t is stored as records of SETTINGS_PAGE_BYTES each (settings-store.md 2.1). Only the pages its size
 // needs are written, each with its own length, so settings_t grows by appending fields; the record's page field

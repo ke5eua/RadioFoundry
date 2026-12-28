@@ -16,6 +16,9 @@
 #include "radio/beep.h"	// beep_seg_t
 #include "radio/volume_pot.h"
 #include "radio/sigtone.h"	// SIG_STEPS
+#if CONFIG_MDC1200
+#include "mdc/mdc.h"
+#endif
 #if CONFIG_APRS
 #include "aprs/aprs.h"
 #endif
@@ -469,6 +472,11 @@ typedef struct {
 #endif
 	batt_t batt;
 	uint32_t batt_ms;		// last battery reading
+#if CONFIG_MDC1200
+	uint32_t mdc_cfg, mdc_ms; // captured on the physical PTT press
+	uint8_t mdc_phase;
+	uint8_t mdc_tones[MDC_BYTES];
+#endif
 	uint32_t tx_end_ms;		// end of the last transmission (battery readings wait)
 #if CONFIG_BEEP
 	uint8_t beep_due;		// a beep asked for later (RREQ_BEEP arg2), BEEP_NONE = none

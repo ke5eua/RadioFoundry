@@ -332,6 +332,19 @@ Both firmware builds and stack checks passed with C-SKY GCC 15.2.0. The minimum 
 The previous GMRS fix was confirmed on a physical DM-32UV by the maintainer. This new firmware has not been verified on physical hardware. Windows GUI execution, Fedora installation and native FUSE execution have not been verified. Full upstream CI is not claimed.
 
 
+## Development feature branch: MDC-1200 and POCSAG
+
+The unreleased feature branch adds experimental single-packet MDC-1200 PTT
+ID transmit (beginning/end/both) and receive with a four-entry caller history,
+and receive-only POCSAG decode. Both modes are optional build switches;
+enable `CONFIG_MDC1200=y CONFIG_POCSAG=y` in the two build configurations.
+MDC transmission is disabled by default and requires a nonzero unit ID plus
+an explicit send position. The CPS Native settings descriptors expose the
+MDC unit ID, receive toggle, and send position, as well as pager baud/capcode.
+See [MDC-1200](docs/spec/mdc1200.md) and [POCSAG](docs/spec/pocsag.md).
+Hardware RF tests are outstanding. The release links and feature matrix
+above still describe the last published release.
+
 ## Build both radios
 
 Requires C-SKY GCC 15.2.0, Python and GNU Make, plus initialized submodules. See [toolchain setup](docs/dev/building.md). To reproduce the release configuration, check out the published tag and use the resolved per-model configuration text from the release ZIP; prefix each switch with `CONFIG_`. The released build used `LTO=0`.

@@ -356,3 +356,16 @@ values.
 ### Measurement units
 
 In **Settings > Display > Units**, choose Metric (default) or US customary. The latter displays distances in feet and miles, elevation in feet, and speed in miles per hour. Fixed-position altitude entry follows the selected units; the stored altitude remains whole meters. The preference is saved across power cycles and is exposed in the native CPS Settings menu. Radio frequencies and coordinates are unchanged.
+
+
+### MDC-1200 (FM PTT ID)
+
+In builds with MDC-1200, open **Settings > Connections** or read a new
+offline native settings profile in the CPS. Enable **MDC-1200 decode** to
+listen for IDs on FM. **Tools > MDC-1200 IDs** shows the four most recent
+decoded packets; IDs are displayed in hexadecimal, and beginning/end packets
+are identified. Set **MDC unit ID (decimal)** and **MDC PTT ID send** to Off,
+Beginning, End or Both. ID zero disables TX, even if a send position is chosen.
+The default sends nothing. Only normal FM PTT is eligible, and receive-only
+channels remain receive-only. POCSAG/ACARS take priority; scan and dual watch
+pause MDC receive. The implementation is experimental pending real-radio tests.

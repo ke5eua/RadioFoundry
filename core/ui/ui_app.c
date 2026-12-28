@@ -2840,6 +2840,9 @@ __attribute__((noinline)) bool ui_app_tick(const radio_view_t *v, uint32_t now_m
 #if CONFIG_POCSAG
 	ui_pocsag_tick(now_ms);
 #endif
+#if CONFIG_MDC1200
+	ui_mdc_tick(now_ms);
+#endif
 	knob_tick(v);
 	ui_svc_poll();
 	ui_svc_keys_poll();

@@ -77,6 +77,12 @@ static const char features[] =
 #if CONFIG_ACARS
 	"ACARS,"
 #endif
+#if CONFIG_POCSAG
+	"POCSAG,"
+#endif
+#if CONFIG_MDC1200
+	"MDC1200,"
+#endif
 #if CONFIG_APRS
 	"APRS,"
 #endif

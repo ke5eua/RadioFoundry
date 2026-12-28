@@ -346,6 +346,11 @@ static __attribute__((noinline)) int32_t setting_get_flash(uint8_t id)
 		return (SETTINGS_FIELD(ui_flags) & ui_flag(id)) != 0;
 	case UI_SET_VIBRATE:
 		return (SETTINGS_FIELD(ui_flags) & SETTINGS_UI_NO_VIBRATE) == 0;
+#if CONFIG_MDC1200
+	case UI_SET_MDC_RX: return (SETTINGS_FIELD(mdc_cfg) & SETTINGS_MDC_RX) != 0;
+	case UI_SET_MDC_ID: return SETTINGS_FIELD(mdc_cfg) & 0xffffu;
+	case UI_SET_MDC_TX: return (SETTINGS_FIELD(mdc_cfg) & SETTINGS_MDC_TX_MASK) >> 17;
+#endif
 #if CONFIG_POCSAG
 	case UI_SET_PAGER_BAUD: {
 		uint32_t baud = (SETTINGS_FIELD(pager_cfg) >> 22) & 3u;
@@ -563,6 +568,19 @@ bool ui_svc_setting_set(uint8_t id, int32_t value)
 	case UI_SET_BT_HOST_LINK:
 		bt_set_host_link(value != 0);
 		return true;
+#endif
+#if CONFIG_MDC1200
+	case UI_SET_MDC_RX:
+	case UI_SET_MDC_ID:
+	case UI_SET_MDC_TX: {
+		uint32_t mask = id == UI_SET_MDC_RX ? SETTINGS_MDC_RX : id == UI_SET_MDC_ID ? 0xffffu : SETTINGS_MDC_TX_MASK;
+		unsigned shift = id == UI_SET_MDC_RX ? 16 : id == UI_SET_MDC_TX ? 17 : 0;
+		if (value < 0 || (uint32_t)value > (mask >> shift)) return false;
+		st = settings_begin();
+		st->mdc_cfg = (st->mdc_cfg & ~mask) | ((uint32_t)value << shift);
+		settings_end(hal_millis());
+		return true;
+	}
 #endif
 #if CONFIG_POCSAG
 	case UI_SET_PAGER_BAUD:

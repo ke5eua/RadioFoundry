@@ -2790,3 +2790,20 @@ run: run-mdc
 run-mdc: mdcTest
 	./mdcTest
 .PHONY: run-mdc
+
+TESTS += aprsRadioMdcTest
+aprsRadioMdcTest: $(APRSRT) $(wildcard $(CORE)/mdc/*.c) $(wildcard $(CORE)/pocsag/*.c) $(wildcard $(CORE)/acars/*.c)
+	$(CC) $(CFLAGS) $(CORE_HAL) -I. $(FMONLY) -DCONFIG_MDC1200=1 -DCONFIG_POCSAG=1 -DCONFIG_ACARS=1 -o $@ $^ -lm
+
+cpsSettingsMdcTest: cpsSettingsMenuTest.c $(UIDEPS) $(CORE)/ui/ui_mdc.c $(CORE)/ui/ui_pocsag.c
+	$(CC) $(UIFLAGS) -DCONFIG_CPS_SETTINGS=1 -DCONFIG_DEBUGLINK=1 -DCONFIG_P25=1 -DCONFIG_NXDN=1 -DCONFIG_YSF=1 -DCONFIG_DSTAR=1 -DCONFIG_POCSAG=1 -DCONFIG_MDC1200=1 -o $@ cpsSettingsMenuTest.c $(UIAPP) $(CORE)/ui/ui_mdc.c $(CORE)/ui/ui_pocsag.c -lz
+run-mdc-integration: aprsRadioMdcTest cpsSettingsMdcTest
+	./aprsRadioMdcTest
+	./cpsSettingsMdcTest
+run: run-mdc-integration
+.PHONY: run-mdc-integration
+
+uiFlowTestMdc: uiFlowTest.c $(PORT_UI) $(UIDEPS) $(CORE)/ui/ui_mdc.c $(CORE)/ui/ui_pocsag.c
+	$(CC) $(UIFLAGS) -DCONFIG_REPEATER_LIST=1 -DCONFIG_ACARS=1 -DCONFIG_POCSAG=1 -DCONFIG_MDC1200=1 -o $@ uiFlowTest.c $(PORT_UI) $(CORE)/ui/ui_mdc.c $(CORE)/ui/ui_pocsag.c -lm -lz
+uiSimMdc: uiSim.c $(PORT_UI) $(UIDEPS) $(CORE)/ui/ui_mdc.c $(CORE)/ui/ui_pocsag.c
+	$(CC) $(UIFLAGS) -DCONFIG_REPEATER_LIST=1 -DCONFIG_ACARS=1 -DCONFIG_POCSAG=1 -DCONFIG_MDC1200=1 -o $@ uiSim.c $(PORT_UI) $(CORE)/ui/ui_mdc.c $(CORE)/ui/ui_pocsag.c -lm -lz

@@ -14,6 +14,11 @@
 #if CONFIG_POCSAG
 #include "pocsag/pocsag_rx.h"
 #endif
+#if CONFIG_MDC1200
+#include "mdc/mdc_rx.h"
+enum { MDC_IDLE, MDC_PENDING, MDC_BEGIN_ACTIVE, MDC_BEGIN_RELEASE, MDC_END_ACTIVE };
+static void mdc_cancel(radio_sm_t *sm);
+#endif
 #include "radio/tones.h"
 #include "settings/settings.h"
 #include "config.h"
@@ -1200,6 +1205,9 @@ static void tune(radio_sm_t *sm, uint32_t now_ms)
 	pocsag_rx_view(&page);
 	release_capture = release_capture || page.active;
 #endif
+	#if CONFIG_MDC1200
+	release_capture = release_capture || mdc_rx_active();
+#endif
 	if (aprs_rx_listening() && release_capture) {
 		aprs_rx_release();
 	}
@@ -1880,6 +1888,9 @@ static bool key_tx_host(const radio_sm_t *sm, uint32_t hz, radio_bw_t bw, uint8_
 		tx_limit_refused(hz);
 		return false;
 	}
+	#if CONFIG_MDC1200
+	if (mdc_rx_active()) aprs_rx_release();
+#endif
 	return board.radio->tx(hz, bw, power, tone);
 }
 
@@ -6904,6 +6915,13 @@ static void aprs_poll(radio_sm_t *sm, uint32_t now_ms)
 		!sm->hotspot && !BENCH_HELD(sm) && acars_frequency(r.rx_hz);
 	if (r.acars_rx) { r.can_rf = false; r.fm_rx = false; }
 #endif
+#if CONFIG_MDC1200
+	r.mdc_rx = (SETTINGS_FIELD(mdc_cfg) & SETTINGS_MDC_RX) && r.fm_rx && sm->view.ch.mode == RADIO_MODE_FM &&
+		!sm->view.am && !sm->view.bcast && !sm->view.scan && !sm->ptt && !sm->hotspot && !sm->host_audio && !BENCH_HELD(sm);
+#if CONFIG_DUAL_WATCH
+	if (dual_running(sm)) r.mdc_rx = false;
+#endif
+#endif
 #endif
 #if CONFIG_DMR
 	// Dual watch: only on the selected channel, the one PTT and the beacon belong to, not the other it looks at
@@ -6930,6 +6948,9 @@ static void aprs_poll(radio_sm_t *sm, uint32_t now_ms)
 // A digit key would send now: FM TX that PTT holds, with nothing else on the air
 static bool dtmf_allowed(const radio_sm_t *sm)
 {
+#if CONFIG_MDC1200
+	if (sm->mdc_phase >= MDC_BEGIN_ACTIVE) return false;
+#endif
 	if (board.radio->tx_dtmf == NULL || sm->view.state != RS_TX || sm->view.ch.mode != RADIO_MODE_FM || !sm->ptt ||
 			sm->hotspot || sm->host_audio) {
 		return false;
@@ -7044,6 +7065,32 @@ static inline void dtmf_cancel(radio_sm_t *sm, uint32_t now_ms) { (void)sm; (voi
 #endif
 
 // --- FM transmit tones and the end of an FM transmission ---
+#if CONFIG_MDC1200
+#define MDC_TX_LIMIT_MS 500u
+
+static void mdc_cancel(radio_sm_t *sm)
+{
+	if (sm->mdc_phase >= MDC_BEGIN_ACTIVE) board.afsk->tx_stop();
+	sm->mdc_phase = MDC_IDLE;
+}
+
+// The normal PTT path owns the carrier. MDC never keys the transmitter itself.
+static bool mdc_send(radio_sm_t *sm, bool end, uint32_t now_ms)
+{
+	const hal_afsk_t *h = board.afsk;
+	if (h == NULL || h->tx_start == NULL || h->tx_stop == NULL || h->tx_busy == NULL ||
+	    (h->tx_ready != NULL && !h->tx_ready()) || !(sm->mdc_cfg & 0xffffu) ||
+	    sm->view.state != RS_TX || sm->view.ch.mode != RADIO_MODE_FM) return false;
+	mdc_message_t message = { (uint16_t)sm->mdc_cfg, 1, end ? 0 : 0x80 };
+	mdc_encode(&message, sm->mdc_tones);
+	// Conservative level: half the nominal APRS deviation on narrow channels.
+	uint8_t level = sm->view.ch.bw == RADIO_BW_12K5 ? 25u : 50u;
+	if (!h->tx_start(sm->mdc_tones, MDC_BITS, MDC_BAUD, MDC_MARK_HZ, MDC_SPACE_HZ, level)) return false;
+	sm->mdc_phase = end ? MDC_END_ACTIVE : MDC_BEGIN_ACTIVE;
+	sm->mdc_ms = now_ms;
+	return true;
+}
+#endif
 
 #if CONFIG_SUBTONE
 static void tail_cancel(radio_sm_t *sm);
@@ -7053,6 +7100,10 @@ static void tail_cancel(radio_sm_t *sm);
 // keyed: DMR per-burst keying is still armed (dmr_follow releases it), so no tx_off here
 static void fm_tx_end(radio_sm_t *sm, bool keyed, uint32_t now_ms)
 {
+#if CONFIG_MDC1200
+	mdc_cancel(sm);
+	sm->mdc_cfg = 0;
+#endif
 #if CONFIG_FM_TX_TONES
 	sm->burst_timed = sm->burst_held = sm->burst_key_owned = false;
 	sm->burst_ms = sm->burst_end_ms = 0;
@@ -7294,6 +7345,36 @@ static void roger_cancel(radio_sm_t *sm)
 	}
 }
 #endif
+#endif
+
+#if CONFIG_MDC1200
+static void mdc_poll(radio_sm_t *sm, uint32_t now_ms)
+{
+	if (sm->mdc_phase == MDC_IDLE) return;
+	if (sm->mdc_phase == MDC_PENDING) {
+		if (!sm->ptt) { sm->mdc_phase = MDC_IDLE; return; }
+		// Preserve the configured start tone and auto 1750 Hz repeater-opening burst.
+		if (sm->roger_ms || sm->view.tone_burst) return;
+#if CONFIG_DTMF
+		if (sm->view.dtmf) return;
+#endif
+		sm->mdc_phase = MDC_IDLE;
+		(void)mdc_send(sm, false, now_ms);
+		return;
+	}
+	if (board.afsk->tx_busy() && now_ms - sm->mdc_ms < MDC_TX_LIMIT_MS) return;
+	uint8_t phase = sm->mdc_phase;
+	bool complete = !board.afsk->tx_busy();
+	mdc_cancel(sm);
+	if (phase == MDC_BEGIN_ACTIVE) return;
+	// For a short PTT, let the beginning ID finish cleanly before the end ID.
+	if (phase == MDC_BEGIN_RELEASE && complete && (sm->mdc_cfg & SETTINGS_MDC_END) && mdc_send(sm, true, now_ms)) return;
+	sm->mdc_cfg = 0;
+	if (roger_start(sm, now_ms)) {
+		sm->view.roger = true;
+		changed(sm);
+	} else fm_unkey(sm, false, now_ms);
+}
 #endif
 
 #if CONFIG_SIG_TONES && CONFIG_FM_TX_TONES
@@ -7967,6 +8048,14 @@ static void ptt_down(radio_sm_t *sm, uint32_t now_ms)
 	aprs_rf_abort(sm, now_ms);	// back on the channel first: PTT talks there
 	activity(sm, now_ms);
 	roam_cancel(sm, now_ms);	// PTT transmits on the site the user saw before a roaming search
+#if CONFIG_MDC1200
+	if (sm->view.state == RS_TX && sm->mdc_phase >= MDC_BEGIN_RELEASE) {
+		mdc_cancel(sm);
+		sm->ptt = true;
+		if (sm->mdc_cfg & SETTINGS_MDC_BEGIN) sm->mdc_phase = MDC_PENDING;
+		return;
+	}
+#endif
 #if CONFIG_FM_TX_TONES
 	if (sm->roger_ms != 0 && sm->view.state == RS_TX) {
 		roger_cancel(sm);	// pressed again during the roger beep: the transmission goes on
@@ -8140,6 +8229,9 @@ static void ptt_down(radio_sm_t *sm, uint32_t now_ms)
 #if CONFIG_FM_TX_TONES && CONFIG_SIG_TONES
 	fm_lead_start(sm, now_ms);	// and on air
 #endif
+#if CONFIG_MDC1200
+	if ((sm->mdc_cfg & SETTINGS_MDC_BEGIN) && (sm->mdc_cfg & 0xffffu)) sm->mdc_phase = MDC_PENDING;
+#endif
 	changed(sm);
 }
 
@@ -8187,6 +8279,9 @@ static void ptt_release(radio_sm_t *sm, bool roger, uint32_t now_ms)
 #if CONFIG_SIG_TONES
 	if (sm->fm_pre_ms != 0) {
 		sm->fm_pre_ms = 0;	// let go before it keyed: nothing went on air, so no end tone
+#if CONFIG_MDC1200
+		sm->mdc_cfg = 0;
+#endif
 		changed(sm);
 		return;
 	}
@@ -8238,6 +8333,20 @@ static void ptt_release(radio_sm_t *sm, bool roger, uint32_t now_ms)
 		sm->view.tone_burst = false;
 	}
 	sm->burst_keyed = false;
+#if CONFIG_MDC1200
+	// Automatic and emergency releases never prolong the carrier for an ID.
+	if (roger && !keyed && sm->view.state == RS_TX && sm->view.ch.mode == RADIO_MODE_FM &&
+	    (sm->mdc_cfg & 0xffffu)) {
+		if (sm->mdc_phase == MDC_BEGIN_ACTIVE) {
+			sm->mdc_phase = MDC_BEGIN_RELEASE;
+			return;
+		}
+		mdc_cancel(sm);
+		if ((sm->mdc_cfg & SETTINGS_MDC_END) && mdc_send(sm, true, now_ms)) return;
+	}
+	mdc_cancel(sm);
+	sm->mdc_cfg = 0;
+#endif
 	if (roger && !keyed && sm->view.state == RS_TX && sm->view.ch.mode == RADIO_MODE_FM && roger_start(sm, now_ms)) {
 		sm->view.roger = true;
 		changed(sm);
@@ -9951,6 +10060,9 @@ void radio_sm_init(radio_sm_t *sm, uint32_t now_ms)
 static void tone_burst(radio_sm_t *sm, bool on, uint32_t max_ms, uint32_t now_ms)
 {
 	if (on) {
+#if CONFIG_MDC1200
+		if (sm->mdc_phase >= MDC_BEGIN_ACTIVE) return; // don't mix two transmit audio owners
+#endif
 		if (sm->view.tone_burst) {
 			return;
 		}
@@ -10223,6 +10335,12 @@ static void ptt_request(radio_sm_t *sm, const radio_req_t *req, uint32_t now_ms)
 	}
 	if (!sm->ptt) {
 		sm->host_audio = req->arg == 2;	// a transmission keeps the source it started with
+#if CONFIG_MDC1200
+		sm->mdc_cfg = req->arg == 1 ? SETTINGS_FIELD(mdc_cfg) : 0;
+#if CONFIG_SATELLITE_TLE
+		if (sm->satellite_session) sm->mdc_cfg = 0;
+#endif
+#endif
 #if CONFIG_NET_USRP
 		sm->host_pushes = audio_mux_host_pushes();
 		sm->host_push_ms = now_ms;
@@ -11436,6 +11554,12 @@ static int16_t rssi_service(radio_sm_t *sm, int16_t rssi_dbm, uint32_t now_ms)
 
 void radio_sm_poll(radio_sm_t *sm, uint32_t now_ms)
 {
+#if CONFIG_MDC1200
+	if (sm->view.state != RS_TX && sm->mdc_phase != MDC_IDLE) {
+		mdc_cancel(sm);
+		sm->mdc_cfg = 0;
+	}
+#endif
 	radio_status_t st;
 #if CONFIG_SYNTH_LOCK
 	st.unlocked = false;	// a board that can't tell leaves it
@@ -11679,6 +11803,10 @@ void radio_sm_poll(radio_sm_t *sm, uint32_t now_ms)
 		tx_timer(sm, now_ms);
 		if (sm->view.tot_s != 0 && sm->view.tx_elapsed_ms >= (uint32_t)sm->view.tot_s * 1000) {
 			dtmf_cancel(sm, now_ms);
+#if CONFIG_MDC1200
+			mdc_cancel(sm);
+			sm->mdc_cfg = 0;
+#endif
 #if CONFIG_FM_TX_TONES
 			// Keep side-key ownership so its release clears the time-out denial.
 			sm->burst_timed = sm->burst_held = false;
@@ -11702,6 +11830,9 @@ void radio_sm_poll(radio_sm_t *sm, uint32_t now_ms)
 				fm_tx_end(sm, true, now_ms);	// the roger beep ran into the time-out: nothing holds the deny
 			}
 		}
+#if CONFIG_MDC1200
+		else mdc_poll(sm, now_ms);
+#endif
 		return;
 	}
 	if (sm->view.state == RS_TX_DENIED && !sm->deny_rx) {

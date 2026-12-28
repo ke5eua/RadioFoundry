@@ -539,6 +539,7 @@ typedef enum {
 	UI_SET_POS_FIXED_ALT,
 	UI_SET_US_UNITS, // 0 metric, 1 US customary
 	UI_SET_PAGER_BAUD, UI_SET_PAGER_CAPCODE,
+	UI_SET_MDC_RX, UI_SET_MDC_ID, UI_SET_MDC_TX,
 	UI_SET_COUNT
 } ui_setting_t;
 

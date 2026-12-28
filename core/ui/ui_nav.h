@@ -69,6 +69,9 @@ typedef enum {
 #if CONFIG_POCSAG
 	SCR_POCSAG, SCR_POCSAG_MESSAGE,
 #endif
+#if CONFIG_MDC1200
+	SCR_MDC,
+#endif
 	SCR_COUNT
 } ui_scr_t;
 
@@ -176,6 +179,10 @@ void ui_acars_tick(uint32_t now_ms);
 #if CONFIG_POCSAG
 extern const ui_scr_def_t ui_pocsag_screen, ui_pocsag_message_screen;
 void ui_pocsag_tick(uint32_t now_ms);
+#endif
+#if CONFIG_MDC1200
+extern const ui_scr_def_t ui_mdc_screen;
+void ui_mdc_tick(uint32_t now_ms);
 #endif
 extern ui_state_t ui_st;
 extern ui_target_t ui_target;		// the target of SCR_ACTIONS / SCR_COMPOSE

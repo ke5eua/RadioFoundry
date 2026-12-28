@@ -13,6 +13,9 @@
 #if CONFIG_POCSAG
 #include "pocsag/pocsag_rx.h"
 #endif
+#if CONFIG_MDC1200
+#include "mdc/mdc_rx.h"
+#endif
 #include "aprs/aprs_int.h"
 #include "aprs/hdlc.h"
 #include "aprs/kiss.h"
@@ -1036,6 +1039,12 @@ void aprs_rx_release(void)
 #endif
 	}
 	aprs_s.rx_running = false;
+#if CONFIG_MDC1200
+	if (aprs_s.mdc_running) {
+		mdc_rx_end();
+		aprs_s.mdc_running = false;
+	}
+#endif
 #if CONFIG_POCSAG
 	if (aprs_s.pocsag_running) {
 		pocsag_rx_end();
@@ -1084,8 +1093,16 @@ void aprs_ax25_rx_service(const aprs_radio_t *r, uint32_t now_ms)
 #else
 	const bool pager = false;
 #endif
-	bool want = pager || acars || (aprs_s.cfg.rx_on && r->fm_rx && r->rx_hz != 0 && r->rx_hz == aprs_cfg_freq(&aprs_s.cfg) &&
-		    (own || rx_by_stream()));
+	bool aprs = aprs_s.cfg.rx_on && r->fm_rx && r->rx_hz != 0 && r->rx_hz == aprs_cfg_freq(&aprs_s.cfg) &&
+		(own || rx_by_stream());
+#if CONFIG_MDC1200
+	bool mdc = r->mdc_rx && !pager && !acars && own && h->rx_read != NULL && h->rx_stop != NULL && h->rx_rate_hz >= 7200u;
+	if (aprs_s.rx_running && (aprs_s.mdc_running != mdc || (mdc && aprs_s.mdc_hz != r->rx_hz)))
+		aprs_rx_release();
+#else
+	const bool mdc = false;
+#endif
+	bool want = pager || acars || aprs || mdc;
 	// The wait only after a refusal: an old rx_retry_ms compared 24.8 days later would read as in the future
 	if (want && !aprs_s.rx_running && (!aprs_s.rx_retry_wait || (int32_t)(now_ms - aprs_s.rx_retry_ms) >= 0)) {
 		aprs_s.rx_peak = 0;
@@ -1101,6 +1118,18 @@ void aprs_ax25_rx_service(const aprs_radio_t *r, uint32_t now_ms)
 #endif
 		}
 		aprs_s.rx_running = ok;
+#if CONFIG_MDC1200
+		if (mdc && ok) {
+			ok = mdc_rx_begin(r->rx_hz, h->rx_rate_hz);
+			if (ok) {
+				aprs_s.mdc_running = true;
+				aprs_s.mdc_hz = r->rx_hz;
+				uint32_t blocks;
+				aprs_s.mdc_lost = 0;
+				if (h->rx_stats != NULL) h->rx_stats(&blocks, &aprs_s.mdc_lost);
+			} else aprs_rx_release();
+		}
+#endif
 #if CONFIG_POCSAG
 		if (pager && ok) {
 			ok = pocsag_rx_begin(r->rx_hz, h->rx_rate_hz, page.baud, page.filter);
@@ -1181,13 +1210,26 @@ void aprs_ax25_rx_service(const aprs_radio_t *r, uint32_t now_ms)
 				}
 			}
 #endif
+#if CONFIG_MDC1200
+			if (mdc && h->rx_stats != NULL) {
+				uint32_t blocks, lost;
+				h->rx_stats(&blocks, &lost);
+				if (lost != aprs_s.mdc_lost) {
+					aprs_rx_release();
+					break;
+				}
+			}
+#endif
 			if (k == 0) break;
 #if CONFIG_ACARS
 			if (acars) { acars_rx_audio(buf, k, now_ms); continue; }
 #endif
-			aprs_rx_audio(buf, k, now_ms);
+#if CONFIG_MDC1200
+			if (mdc) mdc_rx_audio(buf, k, now_ms);
+#endif
+			if (aprs) aprs_rx_audio(buf, k, now_ms);
 		}
-		while (!pager && !acars && h->rx_frame != NULL && (k = h->rx_frame(&frame)) != 0) {
+		while (aprs_s.rx_running && aprs && !pager && !acars && h->rx_frame != NULL && (k = h->rx_frame(&frame)) != 0) {
 			aprs_rx_frame(frame, k, now_ms);
 		}
 	}

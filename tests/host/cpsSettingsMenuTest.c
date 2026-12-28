@@ -72,6 +72,23 @@ int main(void)
 	put32(r + 2, 1234567); put32(r + 6, 2097152);
 	assert(ui_cps_settings_execute(r, 10, out, sizeof out) == 1 && out[0] == DL_ST_REFUSED);
 #endif
+#if CONFIG_MDC1200
+	const uint8_t mdc_ids[] = { UI_SET_MDC_RX, UI_SET_MDC_ID, UI_SET_MDC_TX };
+	const uint32_t values[] = { 1, 65535, 3 };
+	for (unsigned i = 0; i < 3; i++) {
+		r[0] = 1; r[1] = mdc_ids[i];
+		size_t len = ui_cps_settings_execute(r, 2, out, sizeof out);
+		assert(len > 24 && out[0] == DL_ST_OK);
+		printf("MDC_DESC ");
+		for (size_t k = 1; k < len; k++) printf("%02x", out[k]);
+		puts("");
+		r[0] = 2; put32(r + 2, 0); put32(r + 6, values[i]);
+		assert(ui_cps_settings_execute(r, 10, out, sizeof out) == 1 && out[0] == DL_ST_OK);
+		assert(ui_svc_setting_get(mdc_ids[i]) == (int32_t)values[i]);
+		put32(r + 2, values[i]); put32(r + 6, values[i] + 1);
+		assert(ui_cps_settings_execute(r, 10, out, sizeof out) == 1 && out[0] == DL_ST_REFUSED);
+	}
+#endif
 	r[0] = 3;
 	assert(ui_cps_settings_execute(r, 1, out, sizeof out) == 6 && out[0] == DL_ST_OK && out[1] == 0);
 	puts("CPS settings menu: descriptor, edit, stale, range, TX, foreign storage, busy, secret and status checks passed");
