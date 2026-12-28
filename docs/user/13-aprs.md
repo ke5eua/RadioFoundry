@@ -206,3 +206,17 @@ for both.
 ## ACARS receive (experimental)
 
 On supported builds, **Tools > ACARS RX** offers airband presets and displays CRC-valid conventional ACARS messages, audio peak, sample count and capture gaps. Select a preset to monitor it in AM; transmission is locked out. Messages are held in RAM, not stored. Over-the-air reception has not yet been verified.
+
+
+## POCSAG receive (experimental)
+
+On builds with POCSAG enabled, program an FM receive-only channel in the CPS for
+the paging frequency. Select that channel, then open **Tools > POCSAG RX**.
+Choose 512, 1200 or 2400 baud. Set a capcode to filter pages, or clear it to
+monitor all addresses. The last four received pages are available until power
+off. Select a message to read the text.
+
+The baud rate and capcode also appear under Settings > Connections and in the
+offline CPS settings profile. In that profile, -1 means all capcodes.
+This tool never transmits paging data. Reception through the radio's audio
+path has not yet been verified over the air.

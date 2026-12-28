@@ -346,6 +346,16 @@ static __attribute__((noinline)) int32_t setting_get_flash(uint8_t id)
 		return (SETTINGS_FIELD(ui_flags) & ui_flag(id)) != 0;
 	case UI_SET_VIBRATE:
 		return (SETTINGS_FIELD(ui_flags) & SETTINGS_UI_NO_VIBRATE) == 0;
+#if CONFIG_POCSAG
+	case UI_SET_PAGER_BAUD: {
+		uint32_t baud = (SETTINGS_FIELD(pager_cfg) >> 22) & 3u;
+		return baud == 1 ? 512 : baud == 2 ? 2400 : 1200;
+	}
+	case UI_SET_PAGER_CAPCODE: {
+		uint32_t cfg = SETTINGS_FIELD(pager_cfg);
+		return cfg & 0x200000u ? (int32_t)(cfg & 0x1fffffu) : -1;
+	}
+#endif
 	case UI_SET_US_UNITS:
 		return (SETTINGS_FIELD(theme_extra) & SETTINGS_DISPLAY_US_UNITS) != 0;
 	case UI_SET_THEME:
@@ -552,6 +562,20 @@ bool ui_svc_setting_set(uint8_t id, int32_t value)
 	}
 	case UI_SET_BT_HOST_LINK:
 		bt_set_host_link(value != 0);
+		return true;
+#endif
+#if CONFIG_POCSAG
+	case UI_SET_PAGER_BAUD:
+		if (value != 512 && value != 1200 && value != 2400) return false;
+		st = settings_begin();
+		st->pager_cfg = (st->pager_cfg & ~(3u << 22)) | ((value == 512 ? 1u : value == 2400 ? 2u : 0u) << 22);
+		settings_end(hal_millis());
+		return true;
+	case UI_SET_PAGER_CAPCODE:
+		if (value < -1 || value > 2097151) return false;
+		st = settings_begin();
+		st->pager_cfg = (st->pager_cfg & ~0x3fffffu) | (value < 0 ? 0u : (uint32_t)value | 0x200000u);
+		settings_end(hal_millis());
 		return true;
 #endif
 	case UI_SET_US_UNITS:

@@ -147,7 +147,7 @@ msgctxt "ACARS_TITLE"
 msgid "ACARS RX"
 msgstr "RX ACARS"
 
-#: core/ui/ui_acars.c
+#: core/ui/ui_acars.c core/ui/ui_pocsag.c
 msgctxt "HINT_SELECT_BACK"
 msgid "Select  Back"
 msgstr "Elegir  Atrás"
@@ -187,7 +187,7 @@ msgctxt "ACARS_MESSAGE_TITLE"
 msgid "ACARS message"
 msgstr "Mensaje ACARS"
 
-#: core/ui/ui_acars.c core/ui/ui_aprs.c core/ui/ui_menus.c core/ui/ui_screens.c
+#: core/ui/ui_acars.c core/ui/ui_aprs.c core/ui/ui_menus.c core/ui/ui_pocsag.c core/ui/ui_screens.c
 msgctxt "HINT_BACK"
 msgid "Back"
 msgstr "Atrás"
@@ -4202,6 +4202,11 @@ msgctxt "RPT_TITLE_GMRS"
 msgid "GMRS repeaters"
 msgstr "Repetidores GMRS"
 
+#: core/ui/ui_menus.c core/ui/ui_pocsag.c
+msgctxt "POCSAG_TITLE"
+msgid "POCSAG RX"
+msgstr "Recepción POCSAG"
+
 #: core/ui/ui_menus.c
 msgctxt "WORD_DUAL_WATCH"
 msgid "Dual watch"
@@ -4593,6 +4598,16 @@ msgid "Idle steps"
 msgstr "Pasos libre"
 
 #: core/ui/ui_menus.c
+msgctxt "SET_VALUE_UNITS_METRIC"
+msgid "Metric"
+msgstr ""
+
+#: core/ui/ui_menus.c
+msgctxt "SET_VALUE_UNITS_US"
+msgid "US customary"
+msgstr ""
+
+#: core/ui/ui_menus.c
 msgctxt "SET_LABEL_BRIGHTNESS"
 msgid "Brightness"
 msgstr "Brillo"
@@ -4631,6 +4646,11 @@ msgstr "Ayuda de comandos"
 msgctxt "SET_LABEL_LANGUAGE"
 msgid "Language"
 msgstr "Idioma/Language"
+
+#: core/ui/ui_menus.c
+msgctxt "SET_LABEL_UNITS"
+msgid "Units"
+msgstr ""
 
 #: core/ui/ui_menus.c
 msgctxt "SET_LABEL_REPLY_WINDOW"
@@ -4816,6 +4836,16 @@ msgstr "PC responde datos"
 msgctxt "SET_LABEL_USB_ADDRESS"
 msgid "USB address"
 msgstr "Dirección USB"
+
+#: core/ui/ui_menus.c
+msgctxt "SET_PAGER_BAUD"
+msgid "Pager baud rate"
+msgstr "Velocidad de buscapersonas"
+
+#: core/ui/ui_menus.c
+msgctxt "SET_PAGER_CAPCODE"
+msgid "Pager capcode (-1 = all)"
+msgstr "Capcode de buscapersonas (-1 = todos)"
 
 #: core/ui/ui_menus.c
 msgctxt "SET_ROW_DATA_SERVICES"
@@ -5261,6 +5291,46 @@ msgstr "Respalda antes. Crear nuevo borra contactos, indicativo e ID DMR."
 msgctxt "CPLUG_TITLE_OLD"
 msgid "Old codeplug"
 msgstr "Codeplug anterior"
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_LISTEN"
+msgid "Experimental pager RX"
+msgstr "Recepción de avisos experimental"
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_WAIT"
+msgid "Use a receive-only FM channel"
+msgstr "Use un canal FM de solo recepción"
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_RATE"
+msgid "Baud rate"
+msgstr "Velocidad en baudios"
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_FILTER"
+msgid "Capcode"
+msgstr "Capcode"
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_ALL"
+msgid "All"
+msgstr "Todos"
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_TOTAL"
+msgid "Received pages"
+msgstr "Avisos recibidos"
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_FUNCTION"
+msgid "Function"
+msgstr "Función"
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_PAGE"
+msgid "Pager message"
+msgstr "Mensaje de buscapersonas"
 
 #: core/ui/ui_position.c
 msgctxt "POS_LABEL_LATITUDE"

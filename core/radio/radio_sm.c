@@ -11,6 +11,9 @@
 #if CONFIG_ACARS
 #include "acars/acars.h"
 #endif
+#if CONFIG_POCSAG
+#include "pocsag/pocsag_rx.h"
+#endif
 #include "radio/tones.h"
 #include "settings/settings.h"
 #include "config.h"
@@ -1191,7 +1194,13 @@ static void tune(radio_sm_t *sm, uint32_t now_ms)
 	// Off the APRS frequency (or out of FM): APRS lets go of the FM receive audio before the board changes mode. A
 	// P25, NXDN or YSF engine can't start while it holds it (HR_C7000: air_take), and until the
 	// next retry (AIR_BEGIN_RETRY_MS) the channel has no engine and PTT is refused ("NO TX")
-	if (aprs_rx_listening() && !(sm->view.ch.mode == RADIO_MODE_FM && sm->view.ch.rx_hz == aprs_rx_freq())) {
+	bool release_capture = !(sm->view.ch.mode == RADIO_MODE_FM && sm->view.ch.rx_hz == aprs_rx_freq());
+#if CONFIG_POCSAG
+	static pocsag_view_t page;
+	pocsag_rx_view(&page);
+	release_capture = release_capture || page.active;
+#endif
+	if (aprs_rx_listening() && release_capture) {
 		aprs_rx_release();
 	}
 #endif
@@ -6878,6 +6887,17 @@ static void aprs_poll(radio_sm_t *sm, uint32_t now_ms)
 	r.can_rf = aprs_can_start(sm);
 	r.fm_rx = sm->aprs_phase == APRS_RF_OFF && fm_hears(sm) && sm->view.state != RS_TX;
 	r.rx_hz = sm->view.ch.rx_hz;
+#if CONFIG_POCSAG
+	static pocsag_view_t page;
+	pocsag_rx_view(&page);
+	r.pocsag_rx = page.requested && r.fm_rx && sm->view.ch.rx_only && !sm->view.am && !sm->view.bcast &&
+		!sm->view.scan && !sm->hotspot && !sm->host_audio && !BENCH_HELD(sm);
+#if CONFIG_DUAL_WATCH
+	if (dual_running(sm)) r.pocsag_rx = false;
+#endif
+	if (page.requested) r.can_rf = false;
+	if (r.pocsag_rx) r.fm_rx = false;
+#endif
 #if CONFIG_ACARS
 	r.acars_rx = sm->aprs_phase == APRS_RF_OFF && sm->view.am && !sm->view.am_fault &&
 		sm->view.ch.mode == RADIO_MODE_FM && sm->view.state != RS_TX && !sm->view.scan &&

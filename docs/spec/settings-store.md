@@ -76,7 +76,7 @@ so with two pages a sector is erased once every 64 saves.
 ### 2.1 Pages
 
 `settings_t` is longer than one slot's payload, so it is stored as pages: page k holds bytes `236 * k` on.
-`SETTINGS_PAGES` is the number its size needs (2 now, 416 bytes); the page field allows 16 (3776 bytes). Each page is
+`SETTINGS_PAGES` is the number its size needs (2 now, 420 bytes); the page field allows 16 (3776 bytes). Each page is
 a record with its own length, so `settings_t` grows by appending fields, and a short page fills the fields it has.
 
 | Rule | Why |
@@ -382,3 +382,8 @@ storage lock: the driver keeps the range to itself until the claim ends.
 | `tests/hil/test_cps.py` `test_settings_survive_restart` | opt-in `--allow-reboot`: the channel position survives a restart |
 
 The extended display preference word retains the green-theme selection in bit 0 and US customary measurement units in bit 1 (zero means metric). Theme edits preserve the units bit and units edits preserve the theme bit. No settings record size change is needed.
+
+The appended `pager_cfg` word holds the POCSAG capcode in bits 0–20, enables the
+filter in bit 21, and selects the baud rate in bits 22–23 (0 = 1200, 1 = 512,
+2 = 2400). A record from before this word was added reads as zero: 1200 baud
+and no capcode filter.

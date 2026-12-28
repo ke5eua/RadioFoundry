@@ -2763,3 +2763,22 @@ run-radiofoundry-port: rptListTest acarsTest aprsRadioAcarsTest uiFlowTestPort d
 # The direct CPS menu protocol uses the same UI descriptors in the simulator.
 cpsSettingsMenuTest: cpsSettingsMenuTest.c $(UIDEPS)
 	$(CC) $(UIFLAGS) -DCONFIG_CPS_SETTINGS=1 -DCONFIG_DEBUGLINK=1 -DCONFIG_P25=1 -DCONFIG_NXDN=1 -DCONFIG_YSF=1 -DCONFIG_DSTAR=1 -o $@ cpsSettingsMenuTest.c $(UIAPP) -lz
+
+TESTS += pocsagTest
+pocsagTest: pocsagTest.c $(CORE)/pocsag/pocsag.c $(CORE)/pocsag/pocsag_demod.c
+	$(CC) $(CFLAGS) -o $@ $^
+run: run-pocsag
+run-pocsag: pocsagTest aprsRadioPocsagTest cpsSettingsPocsagTest
+	./pocsagTest
+	./aprsRadioPocsagTest
+	./cpsSettingsPocsagTest
+.PHONY: run-pocsag
+
+TESTS += aprsRadioPocsagTest
+aprsRadioPocsagTest: $(APRSRT) $(wildcard $(CORE)/pocsag/*.c)
+	$(CC) $(CFLAGS) $(CORE_HAL) -I. $(FMONLY) -DCONFIG_POCSAG=1 -o $@ $^ -lm
+
+cpsSettingsPocsagTest: cpsSettingsMenuTest.c $(UIDEPS) $(CORE)/ui/ui_pocsag.c
+	$(CC) $(UIFLAGS) -DCONFIG_CPS_SETTINGS=1 -DCONFIG_DEBUGLINK=1 -DCONFIG_P25=1 -DCONFIG_NXDN=1 -DCONFIG_YSF=1 -DCONFIG_DSTAR=1 -DCONFIG_POCSAG=1 -o $@ cpsSettingsMenuTest.c $(UIAPP) $(CORE)/ui/ui_pocsag.c -lz
+uiFlowTestPocsag: uiFlowTest.c $(PORT_UI) $(UIDEPS) $(CORE)/ui/ui_pocsag.c
+	$(CC) $(UIFLAGS) -DCONFIG_REPEATER_LIST=1 -DCONFIG_ACARS=1 -DCONFIG_POCSAG=1 -o $@ uiFlowTest.c $(PORT_UI) $(CORE)/ui/ui_pocsag.c -lm -lz

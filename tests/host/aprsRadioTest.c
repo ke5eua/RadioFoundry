@@ -14,6 +14,9 @@
 #if CONFIG_ACARS
 #include "acars/acars_rx.h"
 #endif
+#if CONFIG_POCSAG
+#include "pocsag/pocsag_rx.h"
+#endif
 #include "aprs/aprs_host.h"
 #include "aprs/aprs_beacon.h"
 #include "aprs/aprs_fmt.h"
@@ -2538,6 +2541,60 @@ static void test_acars_capture_owner(void)
 }
 #endif
 
+#if CONFIG_POCSAG
+static uint32_t pager_lost;
+static void pager_stats(uint32_t *blocks, uint32_t *lost) { *blocks = 0; *lost = pager_lost; }
+static void test_pager_capture(void)
+{
+	hal_afsk_t saved = fake_afsk;
+	fake_afsk = (hal_afsk_t){ .rx_rate_hz = 8000, .rx_start = b_rx_start,
+		.rx_read = b_rx_read, .rx_stop = b_rx_stop, .rx_stats = pager_stats };
+	memset(&brx, 0, sizeof brx);
+	reset();
+	pocsag_rx_request(true, 1200, 1234567);
+	aprs_radio_t r = { .pocsag_rx = true, .rx_hz = 145250000u };
+	aprs_tick(&r, now);
+	pocsag_view_t v;
+	pocsag_rx_view(&v);
+	CHECK(v.active && v.hz == r.rx_hz && brx.starts == 1);
+	pager_lost++;
+	aprs_tick(&r, now + 25);
+	pocsag_rx_view(&v);
+	CHECK(v.gaps == 1 && !v.active);
+	aprs_tick(&r, now + 50);
+	pocsag_rx_view(&v);
+	CHECK(v.active && brx.starts == 2);
+	pocsag_rx_request(true, 2400, POCSAG_CAPCODE_ALL);
+	aprs_tick(&r, now + 75);
+	pocsag_rx_view(&v);
+	CHECK(v.active && brx.starts == 3);
+	r.pocsag_rx = false;
+	aprs_tick(&r, now + 100);
+	pocsag_rx_view(&v);
+	CHECK(!v.active && !aprs_rx_listening() && hw.tx_calls == 0);
+	pocsag_rx_request(false, 1200, POCSAG_CAPCODE_ALL);
+	// The actual radio core only grants the decoder an explicitly RX-only channel.
+	reset();
+	pocsag_rx_request(true, 1200, POCSAG_CAPCODE_ALL);
+	run(100);
+	pocsag_rx_view(&v);
+	CHECK(!v.active);
+	chan.rx_only = true;
+	radio_sm_init(&sm, now);
+	run(100);
+	pocsag_rx_view(&v);
+	CHECK(v.active && sm.view.ch.rx_only);
+	req(RREQ_PTT, 1);
+	CHECK(hw.tx_calls == 0 && sm.view.state != RS_TX);
+	req(RREQ_PTT, 0);
+	pocsag_rx_request(false, 1200, POCSAG_CAPCODE_ALL);
+	run(100);
+	pocsag_rx_view(&v);
+	CHECK(!v.active && !aprs_rx_listening());
+	fake_afsk = saved;
+}
+#endif
+
 static void test_rx_board_only(void)
 {
 	hal_afsk_t saved = fake_afsk;
@@ -2858,6 +2915,9 @@ int main(void)
 	test_aprs_squelch_hold();
 #if CONFIG_ACARS
 	test_acars_capture_owner();
+#endif
+#if CONFIG_POCSAG
+	test_pager_capture();
 #endif
 	test_rx_board_only();
 	test_rx_board_frames();

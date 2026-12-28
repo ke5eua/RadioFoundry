@@ -174,6 +174,9 @@
 #ifndef CONFIG_REPEATER_LIST
 #define CONFIG_REPEATER_LIST 0
 #endif
+#ifndef CONFIG_POCSAG
+#define CONFIG_POCSAG 0
+#endif
 #ifndef CONFIG_ACARS
 #define CONFIG_ACARS 0
 #endif

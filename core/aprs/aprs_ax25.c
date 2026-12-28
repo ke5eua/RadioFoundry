@@ -10,6 +10,9 @@
 #if CONFIG_ACARS
 #include "acars/acars_rx.h"
 #endif
+#if CONFIG_POCSAG
+#include "pocsag/pocsag_rx.h"
+#endif
 #include "aprs/aprs_int.h"
 #include "aprs/hdlc.h"
 #include "aprs/kiss.h"
@@ -1033,6 +1036,12 @@ void aprs_rx_release(void)
 #endif
 	}
 	aprs_s.rx_running = false;
+#if CONFIG_POCSAG
+	if (aprs_s.pocsag_running) {
+		pocsag_rx_end();
+		aprs_s.pocsag_running = false;
+	}
+#endif
 #if CONFIG_ACARS
 	if (aprs_s.acars_running) {
 		acars_rx_end();
@@ -1063,14 +1072,26 @@ void aprs_ax25_rx_service(const aprs_radio_t *r, uint32_t now_ms)
 #else
 	const bool acars = false;
 #endif
-	bool want = acars || (aprs_s.cfg.rx_on && r->fm_rx && r->rx_hz != 0 && r->rx_hz == aprs_cfg_freq(&aprs_s.cfg) &&
+#if CONFIG_POCSAG
+	static pocsag_view_t page;
+	pocsag_rx_view(&page);
+	bool pager = r->pocsag_rx && page.requested && own && h->rx_read != NULL && h->rx_stop != NULL &&
+		h->rx_rate_hz >= 3u * page.baud;
+	if (aprs_s.rx_running && (aprs_s.pocsag_running != pager ||
+		(pager && (aprs_s.pocsag_hz != r->rx_hz || aprs_s.pocsag_baud != page.baud ||
+			aprs_s.pocsag_filter != page.filter))))
+		aprs_rx_release();
+#else
+	const bool pager = false;
+#endif
+	bool want = pager || acars || (aprs_s.cfg.rx_on && r->fm_rx && r->rx_hz != 0 && r->rx_hz == aprs_cfg_freq(&aprs_s.cfg) &&
 		    (own || rx_by_stream()));
 	// The wait only after a refusal: an old rx_retry_ms compared 24.8 days later would read as in the future
 	if (want && !aprs_s.rx_running && (!aprs_s.rx_retry_wait || (int32_t)(now_ms - aprs_s.rx_retry_ms) >= 0)) {
 		aprs_s.rx_peak = 0;
 		// A rate over AFSK_RATE_MAX fails the init: counted and retried later, as a refused start. A board that only
 		// decodes frames has no audio rate: the demodulator is set up all the same, and idle
-		bool ok = acars || afsk_demod_init(&aprs_s.demod, own && h->rx_rate_hz != 0 ? h->rx_rate_hz : 8000u, demod_frame,
+		bool ok = pager || acars || afsk_demod_init(&aprs_s.demod, own && h->rx_rate_hz != 0 ? h->rx_rate_hz : 8000u, demod_frame,
 					  NULL);
 		if (ok && own) {
 			ok = h->rx_start();
@@ -1080,6 +1101,22 @@ void aprs_ax25_rx_service(const aprs_radio_t *r, uint32_t now_ms)
 #endif
 		}
 		aprs_s.rx_running = ok;
+#if CONFIG_POCSAG
+		if (pager && ok) {
+			ok = pocsag_rx_begin(r->rx_hz, h->rx_rate_hz, page.baud, page.filter);
+			if (ok) {
+				aprs_s.pocsag_running = true;
+				aprs_s.pocsag_hz = r->rx_hz;
+				aprs_s.pocsag_baud = page.baud;
+				aprs_s.pocsag_filter = page.filter;
+				uint32_t blocks;
+				aprs_s.pocsag_lost = 0;
+				if (h->rx_stats != NULL) h->rx_stats(&blocks, &aprs_s.pocsag_lost);
+			} else {
+				aprs_rx_release();
+			}
+		}
+#endif
 #if CONFIG_ACARS
 		if (acars && ok) {
 			aprs_s.acars_running = true;
@@ -1107,6 +1144,22 @@ void aprs_ax25_rx_service(const aprs_radio_t *r, uint32_t now_ms)
 		uint16_t k;
 		while (h->rx_read != NULL) {
 			k = h->rx_read(buf, (uint16_t)(sizeof(buf) / sizeof(buf[0])));
+#if CONFIG_POCSAG
+			if (pager && h->rx_stats != NULL) {
+				uint32_t blocks, lost;
+				h->rx_stats(&blocks, &lost);
+				if (lost != aprs_s.pocsag_lost) {
+					pocsag_rx_gap();
+					aprs_rx_release();
+					break;
+				}
+			}
+			if (pager) {
+				if (!k) break;
+				pocsag_rx_audio(buf, k);
+				continue;
+			}
+#endif
 #if CONFIG_ACARS
 			if (acars && h->rx_stats != NULL) {
 				uint32_t blocks, lost;
@@ -1134,7 +1187,7 @@ void aprs_ax25_rx_service(const aprs_radio_t *r, uint32_t now_ms)
 #endif
 			aprs_rx_audio(buf, k, now_ms);
 		}
-		while (!acars && h->rx_frame != NULL && (k = h->rx_frame(&frame)) != 0) {
+		while (!pager && !acars && h->rx_frame != NULL && (k = h->rx_frame(&frame)) != 0) {
 			aprs_rx_frame(frame, k, now_ms);
 		}
 	}

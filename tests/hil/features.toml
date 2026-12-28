@@ -713,3 +713,8 @@ manual = ["With a backed-up codeplug and a supported flash map, load an authoriz
 switch = "ACARS"
 spec = "docs/spec/acars.md"
 manual = ["With a receive-only AM source on an ACARS preset, verify PCM samples and CRC-valid messages; leave AM and verify capture stops."]
+
+[feature.pocsag]
+switch = "POCSAG"
+spec = "docs/spec/pocsag.md"
+manual = ["With an authorized paging test signal on a receive-only FM channel, verify numeric and text messages at each baud rate, capcode filtering, and no RF transmit on PTT. Check capture stops when leaving the tool."]

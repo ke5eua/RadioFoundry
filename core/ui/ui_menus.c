@@ -6795,7 +6795,7 @@ void ui_crash_tick(uint32_t now_ms)
 
 // Every tool keeps its number on every radio and build, so a key path (OK 6 7: Diagnostics; tests/hil/test_ui.py and the
 // user guide) is the same everywhere. A build without diagnostics skips 7, and one without satellite skips 9.
-enum { T_SCAN, T_POSITION, T_HOTSPOT, T_USB_NET, T_SFR, T_ROAM, T_DIAG, T_APRS, T_SATELLITE, T_ZONE_OFFER, T_ROOMS, T_REPEATERS, T_GMRS, T_ACARS, T_COUNT };
+enum { T_SCAN, T_POSITION, T_HOTSPOT, T_USB_NET, T_SFR, T_ROAM, T_DIAG, T_APRS, T_SATELLITE, T_ZONE_OFFER, T_ROOMS, T_REPEATERS, T_GMRS, T_ACARS, T_POCSAG, T_COUNT };
 
 // A tool this build doesn't have is left out of the list
 static bool tool_shown(uint16_t i)
@@ -6806,7 +6806,7 @@ static bool tool_shown(uint16_t i)
 #endif
 	return (i != T_POSITION || CONFIG_GPS) && (i != T_DIAG || CONFIG_DIAG) && i != T_ZONE_OFFER &&
 	       (i != T_SATELLITE || CONFIG_SATELLITE_TLE) && (i != T_ROOMS || CONFIG_YSF) &&
-	       ((i != T_REPEATERS && i != T_GMRS) || CONFIG_REPEATER_LIST) && (i != T_ACARS || CONFIG_ACARS);
+	       ((i != T_REPEATERS && i != T_GMRS) || CONFIG_REPEATER_LIST) && (i != T_ACARS || CONFIG_ACARS) && (i != T_POCSAG || CONFIG_POCSAG);
 }
 
 static uint16_t tools_last;	// the highest tool's number, found on each count (the list counts before the hint)
@@ -6853,7 +6853,7 @@ static void tools_item(uint16_t row, ui_item_t *it)
 					 TRN(TOOLS_ROW_USB_NETWORK, "USB network"), TRN(TOOLS_ROW_SFR, "Single-freq repeater"),
 					 TRN(TITLE_ROAMING, "Roaming"), TRN(TITLE_DIAGNOSTICS, "Diagnostics"), TRX(WORD_APRS, "APRS"),
 					 TRN(SATELLITE_2, "Satellite"), TRN(TOOLS_ROW_SHARES_RECEIVED, "Zones/Chs Received"),
-					 TRN(WX_TITLE, "Rooms"), TRN(RPT_TITLE_HAM, "HAM repeaters"), TRN(RPT_TITLE_GMRS, "GMRS repeaters"), TRN(ACARS_TITLE, "ACARS RX") };
+					 TRN(WX_TITLE, "Rooms"), TRN(RPT_TITLE_HAM, "HAM repeaters"), TRN(RPT_TITLE_GMRS, "GMRS repeaters"), TRN(ACARS_TITLE, "ACARS RX"), TRN(POCSAG_TITLE, "POCSAG RX") };
 	uint16_t i = tools_row(row);
 	if (i >= T_COUNT)
 		return;
@@ -6869,7 +6869,7 @@ static void tools_item(uint16_t row, ui_item_t *it)
 #endif
 	}
 #endif
-	if (i != T_REPEATERS && i != T_GMRS && i != T_ACARS) item_num(it, num);
+	if (i != T_REPEATERS && i != T_GMRS && i != T_ACARS && i != T_POCSAG) item_num(it, num);
 	sbuf_t b;
 	sb_init(&b, it->value, sizeof it->value);
 	switch (i) {
@@ -6968,6 +6968,9 @@ static void tools_select(uint16_t row, bool hold)
 #endif
 #if CONFIG_ACARS
 	case T_ACARS: ui_push(SCR_ACARS, 0); break;
+#endif
+#if CONFIG_POCSAG
+	case T_POCSAG: ui_push(SCR_POCSAG, 0); break;
 #endif
 	default: break;
 	}
@@ -7398,6 +7401,10 @@ static const set_item_t s_location[] = {
 #endif
 #endif
 };
+#if CONFIG_POCSAG
+static const int16_t v_pager_baud[] = { 512, 1200, 2400 };
+static const tr_id_t n_pager_baud[] = { TRX(PAGER_BAUD_512, "512"), TRX(PAGER_BAUD_1200, "1200"), TRX(PAGER_BAUD_2400, "2400") };
+#endif
 static const set_item_t s_connections[] = {
 	TOGGLE(TRN(SET_LABEL_HOTSPOT_ALLOWED, "Hotspot allowed"), "MMDVM", UI_SET_HOTSPOT_AUTO),
 	TOGGLE(TRN(SET_LABEL_ANSWER_RADIO_CHECKS, "Answer radio checks"), NULL, UI_SET_CHECK_REPLY),
@@ -7425,6 +7432,10 @@ static const set_item_t s_connections[] = {
 #endif
 #if CONFIG_BT
 	ACTION(TRX(WORD_BLUETOOTH, "Bluetooth"), "PTT button headset hand mic key fob pair", SA_BLUETOOTH),
+#endif
+#if CONFIG_POCSAG
+	LIST(TRN(SET_PAGER_BAUD, "Pager baud rate"), "POCSAG", UI_SET_PAGER_BAUD, v_pager_baud, n_pager_baud),
+	NUMBER(TRN(SET_PAGER_CAPCODE, "Pager capcode (-1 = all)"), "POCSAG", UI_SET_PAGER_CAPCODE, -1, 32767, 1, NULL),
 #endif
 #if DATA_IDS	// last, so the rows above keep their places
 	ACTION(TRN(SET_ROW_DATA_SERVICES, "Data services"), "ARS registration presence server IP gateway off-net",
@@ -8113,6 +8124,9 @@ static void set_range(const set_item_t *s, int32_t *lo, int32_t *hi)
 {
 	*lo = s->min;
 	*hi = s->max;
+#if CONFIG_POCSAG
+	if (s->id == UI_SET_PAGER_CAPCODE) *hi = 2097151;
+#endif
 	if (s->id == UI_SET_PRIVACY_KEY && ui_svc_setting_get(UI_SET_PRIVACY_TYPE) == 2) {
 		*lo = 0;
 		*hi = 65535;
@@ -8968,6 +8982,9 @@ const ui_scr_def_t *const ui_scr[SCR_COUNT] = {
 #endif
 #if CONFIG_ACARS
 	[SCR_ACARS] = &ui_acars_screen, [SCR_ACARS_FREQ] = &ui_acars_freq_screen, [SCR_ACARS_MESSAGE] = &ui_acars_message_screen,
+#endif
+#if CONFIG_POCSAG
+	[SCR_POCSAG] = &ui_pocsag_screen, [SCR_POCSAG_MESSAGE] = &ui_pocsag_message_screen,
 #endif
 	[SCR_TOOLS] = &tools_screen, [SCR_SETTINGS] = &settings_screen, [SCR_GROUP] = &group_screen,
 	[SCR_PICKER] = &picker_screen, [SCR_INFO] = &info_screen, [SCR_CONFIRM] = &confirm_screen,

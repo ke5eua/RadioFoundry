@@ -149,7 +149,7 @@ msgctxt "ACARS_TITLE"
 msgid "ACARS RX"
 msgstr "ACARS 接收"
 
-#: core/ui/ui_acars.c
+#: core/ui/ui_acars.c core/ui/ui_pocsag.c
 msgctxt "HINT_SELECT_BACK"
 msgid "Select  Back"
 msgstr "选择  返回"
@@ -189,7 +189,7 @@ msgctxt "ACARS_MESSAGE_TITLE"
 msgid "ACARS message"
 msgstr "ACARS 消息"
 
-#: core/ui/ui_acars.c core/ui/ui_aprs.c core/ui/ui_menus.c core/ui/ui_screens.c
+#: core/ui/ui_acars.c core/ui/ui_aprs.c core/ui/ui_menus.c core/ui/ui_pocsag.c core/ui/ui_screens.c
 msgctxt "HINT_BACK"
 msgid "Back"
 msgstr "返回"
@@ -4204,6 +4204,11 @@ msgctxt "RPT_TITLE_GMRS"
 msgid "GMRS repeaters"
 msgstr "GMRS中继台"
 
+#: core/ui/ui_menus.c core/ui/ui_pocsag.c
+msgctxt "POCSAG_TITLE"
+msgid "POCSAG RX"
+msgstr "POCSAG 接收"
+
 #: core/ui/ui_menus.c
 msgctxt "WORD_DUAL_WATCH"
 msgid "Dual watch"
@@ -4595,6 +4600,16 @@ msgid "Idle steps"
 msgstr "空闲步骤"
 
 #: core/ui/ui_menus.c
+msgctxt "SET_VALUE_UNITS_METRIC"
+msgid "Metric"
+msgstr ""
+
+#: core/ui/ui_menus.c
+msgctxt "SET_VALUE_UNITS_US"
+msgid "US customary"
+msgstr ""
+
+#: core/ui/ui_menus.c
 msgctxt "SET_LABEL_BRIGHTNESS"
 msgid "Brightness"
 msgstr "亮度"
@@ -4633,6 +4648,11 @@ msgstr "提示行"
 msgctxt "SET_LABEL_LANGUAGE"
 msgid "Language"
 msgstr "语言"
+
+#: core/ui/ui_menus.c
+msgctxt "SET_LABEL_UNITS"
+msgid "Units"
+msgstr ""
 
 #: core/ui/ui_menus.c
 msgctxt "SET_LABEL_REPLY_WINDOW"
@@ -4818,6 +4838,16 @@ msgstr "PC 应答数据"
 msgctxt "SET_LABEL_USB_ADDRESS"
 msgid "USB address"
 msgstr "USB 地址"
+
+#: core/ui/ui_menus.c
+msgctxt "SET_PAGER_BAUD"
+msgid "Pager baud rate"
+msgstr "POCSAG 波特率"
+
+#: core/ui/ui_menus.c
+msgctxt "SET_PAGER_CAPCODE"
+msgid "Pager capcode (-1 = all)"
+msgstr "POCSAG 地址 (-1 = 全部)"
 
 #: core/ui/ui_menus.c
 msgctxt "SET_ROW_DATA_SERVICES"
@@ -5263,6 +5293,46 @@ msgstr "请先备份。新建会清除联系人、呼号和 ID。"
 msgctxt "CPLUG_TITLE_OLD"
 msgid "Old codeplug"
 msgstr "旧电台频率"
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_LISTEN"
+msgid "Experimental pager RX"
+msgstr "POCSAG 测试接收"
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_WAIT"
+msgid "Use a receive-only FM channel"
+msgstr "请使用仅接收的 FM 信道"
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_RATE"
+msgid "Baud rate"
+msgstr "波特率"
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_FILTER"
+msgid "Capcode"
+msgstr "POCSAG 地址"
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_ALL"
+msgid "All"
+msgstr "全部"
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_TOTAL"
+msgid "Received pages"
+msgstr "收到的消息"
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_FUNCTION"
+msgid "Function"
+msgstr "功能"
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_PAGE"
+msgid "Pager message"
+msgstr "POCSAG 消息"
 
 #: core/ui/ui_position.c
 msgctxt "POS_LABEL_LATITUDE"

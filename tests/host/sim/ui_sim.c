@@ -505,6 +505,22 @@ static bool afsk_tx_busy(void) { return false; }
 static void afsk_tx_stop(void) {}
 // A transmit path (the APRS RF rows are live); the UI doesn't key, so it never sends
 static const hal_afsk_t afsk = { .tx_start = afsk_tx_start, .tx_busy = afsk_tx_busy, .tx_stop = afsk_tx_stop };
+#if CONFIG_POCSAG
+#include "pocsag/pocsag_rx.h"
+static pocsag_view_t pager_view;
+void pocsag_rx_request(bool on, uint16_t baud, uint32_t capcode)
+{
+	pager_view = (pocsag_view_t){ .requested = on, .active = on, .baud = baud, .filter = capcode, .count = 1, .total = 1 };
+}
+void pocsag_rx_view(pocsag_view_t *out) { *out = pager_view; }
+bool pocsag_rx_message(uint8_t i, pocsag_message_t *out)
+{
+	if (i != 0) return false;
+	*out = (pocsag_message_t){ .capcode = 1234567, .function = 3, .text = "Test pager message" };
+	return true;
+}
+#endif
+
 #if CONFIG_ACARS
 #include "acars/acars_rx.h"
 static bool acars_mock;
@@ -3497,6 +3513,10 @@ void sim_reset(const sim_geom_t *g, sim_map_t map)
 #endif
 	n_edits = 0;
 	n_ct_edits = 0;
+	#if CONFIG_POCSAG
+	sim_late[UI_SET_PAGER_BAUD - UI_SET_RAM_COUNT] = 1200;
+	sim_late[UI_SET_PAGER_CAPCODE - UI_SET_RAM_COUNT] = -1;
+#endif
 	sim_late[UI_SET_POS_FIXED_ALT - UI_SET_RAM_COUNT] = POSITION_ALT_NONE;	// no altitude, as a radio starts
 	sim_names_reset();
 	sim_cp_serial = 0;

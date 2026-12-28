@@ -266,6 +266,7 @@ typedef struct {
 	// record reads 0, no position yet). A restart starts here, past every position sent
 	uint32_t aes_mi_res;
 	uint32_t theme_extra;		// bit 0: green theme; bit 1: US customary units; old records read 0
+	uint32_t pager_cfg; // bits 0-20 capcode, bit 21 filter enabled, bits 22-23 baud (0=1200)
 } settings_t;
 
 // Pages: settings_t is stored as records of SETTINGS_PAGE_BYTES each (settings-store.md 2.1). Only the pages its size

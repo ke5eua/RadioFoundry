@@ -167,7 +167,7 @@ static void update_focus_target(void)
 		ui_svc_focus_target(0, false);
 }
 
-#if CONFIG_BACKLIGHT_TEST || CONFIG_SATELLITE_TLE
+#if CONFIG_BACKLIGHT_TEST || CONFIG_SATELLITE_TLE || CONFIG_POCSAG
 // Screens from the top down to stack level `from` leave the stack: each runs its leave hook (the backlight tests give
 // the light back)
 static void left(uint8_t from)
@@ -2836,6 +2836,9 @@ __attribute__((noinline)) bool ui_app_tick(const radio_view_t *v, uint32_t now_m
 	ui_st.now_ms = now_ms;
 #if CONFIG_ACARS
 	ui_acars_tick(now_ms);
+#endif
+#if CONFIG_POCSAG
+	ui_pocsag_tick(now_ms);
 #endif
 	knob_tick(v);
 	ui_svc_poll();

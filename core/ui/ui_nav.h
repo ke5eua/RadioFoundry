@@ -66,6 +66,9 @@ typedef enum {
 #if CONFIG_ACARS
 	SCR_ACARS, SCR_ACARS_FREQ, SCR_ACARS_MESSAGE,
 #endif
+#if CONFIG_POCSAG
+	SCR_POCSAG, SCR_POCSAG_MESSAGE,
+#endif
 	SCR_COUNT
 } ui_scr_t;
 
@@ -147,7 +150,7 @@ typedef struct {
 	bool (*key)(const input_event_t *ev);		// screen keys before the list's own (true: used)
 	void (*draw)(void);				// own drawing instead of the list
 	void (*enter)(void);				// on push
-#if CONFIG_BACKLIGHT_TEST || CONFIG_SATELLITE_TLE
+#if CONFIG_BACKLIGHT_TEST || CONFIG_SATELLITE_TLE || CONFIG_POCSAG
 	void (*leave)(void);				// on leaving the stack (BACK, Home, replaced)
 #endif
 	const ui_filter_def_t *filter;			// SF_FILTER: the rows before filtering (NULL: not a filtered list)
@@ -169,6 +172,10 @@ void ui_rpt_reset(void);
 #if CONFIG_ACARS
 extern const ui_scr_def_t ui_acars_screen, ui_acars_freq_screen, ui_acars_message_screen;
 void ui_acars_tick(uint32_t now_ms);
+#endif
+#if CONFIG_POCSAG
+extern const ui_scr_def_t ui_pocsag_screen, ui_pocsag_message_screen;
+void ui_pocsag_tick(uint32_t now_ms);
 #endif
 extern ui_state_t ui_st;
 extern ui_target_t ui_target;		// the target of SCR_ACTIONS / SCR_COMPOSE

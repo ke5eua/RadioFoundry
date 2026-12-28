@@ -3145,6 +3145,13 @@ static int check_satellite_path_endpoint_colors(void)
 
 int main(int argc, char **argv)
 {
+#if CONFIG_POCSAG
+	if (argc > 1 && strcmp(argv[1], "--pager") == 0) {
+		static const flow_t f = { "POCSAG: menu opens", "", "ok 6 up ok", "screen=pocsag shows=POCSAG_RX", 4, false };
+		run_flow(&f, sim_geom_find("240x320"), SIM_MAP_K, "pager");
+		return fails ? 1 : 0;
+	}
+#endif
 #if CONFIG_ACARS && CONFIG_REPEATER_LIST
 	if (argc > 1 && strcmp(argv[1], "--port") == 0) {
 		static const flow_t port_flows[] = {
@@ -3158,6 +3165,7 @@ int main(int argc, char **argv)
 			{ "ACARS: presets", "acars-sim ok 6 up ok", "ok", "screen=acars-frequencies shows=131.550", 1, false },
 			{ "ACARS: tune", "acars-sim ok 6 up ok ok", "ok", "screen=acars freq=131550000", 1, false },
 			{ "ACARS: message", "acars-sim ok 6 up ok", "up ok", "screen=acars-message shows=Aircraft", 2, false },
+
 		};
 		for (size_t i = 0; i < sizeof(port_flows)/sizeof(port_flows[0]); i++)
 			run_flow(&port_flows[i], sim_geom_find("240x320"), SIM_MAP_K, "feature port");

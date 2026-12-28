@@ -60,6 +60,18 @@ int main(void)
 	assert(ui_svc_setting_get(UI_SET_BRIGHTNESS) == 70);
 	r[1] = UI_SET_PRIVACY_KEY;
 	assert(ui_cps_settings_execute(r, 10, out, sizeof out) == 1 && out[0] == DL_ST_UNAVAILABLE);
+#if CONFIG_POCSAG
+	r[0] = 2; r[1] = UI_SET_PAGER_BAUD;
+	put32(r + 2, 1200); put32(r + 6, 2400);
+	assert(ui_cps_settings_execute(r, 10, out, sizeof out) == 1 && out[0] == DL_ST_OK);
+	assert(ui_svc_setting_get(UI_SET_PAGER_BAUD) == 2400);
+	r[1] = UI_SET_PAGER_CAPCODE;
+	put32(r + 2, (uint32_t)-1); put32(r + 6, 1234567);
+	assert(ui_cps_settings_execute(r, 10, out, sizeof out) == 1 && out[0] == DL_ST_OK);
+	assert(ui_svc_setting_get(UI_SET_PAGER_CAPCODE) == 1234567);
+	put32(r + 2, 1234567); put32(r + 6, 2097152);
+	assert(ui_cps_settings_execute(r, 10, out, sizeof out) == 1 && out[0] == DL_ST_REFUSED);
+#endif
 	r[0] = 3;
 	assert(ui_cps_settings_execute(r, 1, out, sizeof out) == 6 && out[0] == DL_ST_OK && out[1] == 0);
 	puts("CPS settings menu: descriptor, edit, stale, range, TX, foreign storage, busy, secret and status checks passed");
