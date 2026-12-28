@@ -1,73 +1,245 @@
 # KE5EUA RadioFoundry
 
-**Custom firmware and desktop CPS for Radioddity DB25-D / PRO and Baofeng DM-32UV.**
+Custom multi-mode digital radio firmware and desktop programming software for the **Radioddity DB25-D / PRO** and
+**Baofeng DM-32UV**.
 
-Maintained by Michael D. Hopwood Jr. (KE5EUA). This fork builds on [RadioFoundry](https://github.com/RadioFoundry/RadioFoundry), retains its original authorship and MIT firmware license, and adds the KE5EUA feature set. The CPS has its own GPL-3.0-or-later license and third-party notices.
+Maintained by Michael D. Hopwood Jr. (KE5EUA), based on the open-source
+[RadioFoundry project](https://github.com/RadioFoundry/RadioFoundry).
 
-[Releases](https://github.com/ke5eua/RadioFoundry/releases) · [Features](#firmware-feature-matrix) · [CPS](#desktop-cps-v0412) · [Building](#build-both-radios) · [User manual](docs/user/README.md)
+**[Download latest release](https://github.com/ke5eua/RadioFoundry/releases/tag/ke5eua-2026.12.28-cps-0.4.12)**
+ · [Features](#capabilities-by-radio) · [Screenshots](#screenshots) · [CPS](#desktop-cps-v0412)
+ · [Installation](#installation) · [Building](#build-both-radios)
 
-**Development branch:** [`ke5eua/repeater-acars-speaker`](https://github.com/ke5eua/RadioFoundry/tree/ke5eua/repeater-acars-speaker) · [December 28, 2026 release](https://github.com/ke5eua/RadioFoundry/releases/tag/ke5eua-2026.12.28-cps-0.4.12). The firmware and CPS described below are from this feature branch, not the upstream-compatible `main` branch.
-
-## Source and release status
-
-| Channel | Revision | Status |
-|---|---|---|
-| Published firmware and CPS | `6f3eb19b` / CPS v0.4.12 | Downloadable release; use the matching BIN and JSON |
-| Synced custom source | [`00562881`](https://github.com/ke5eua/RadioFoundry/commit/0056288190203819e599ac73bb657506d4abbb28) | Includes upstream through `eca1b721`; both firmware targets built from the identical source tree at `25239cfc` |
-| Fork main | [`f2c6a4d7`](https://github.com/ke5eua/RadioFoundry/commit/f2c6a4d7ed2a12c5b005943aeadad4797ccdf489) | Upstream-compatible branch; custom feature work remains separate |
-
-The December 28 source sync incorporates upstream DMR trunking and slot terminator fixes. Both custom targets retain
-the exact 117 resolved release switches. The newly synced binaries have not replaced the downloadable release;
-CPS v0.4.12 is validated against the published revision, not every future firmware revision.
-
-## MDC-1200 and POCSAG release — December 28, 2026
-
-- **Firmware revision:** [`6f3eb19b`](https://github.com/ke5eua/RadioFoundry/commit/6f3eb19b0f4148bb2416dde05484d456b9d272d9) for both radios.
-- **Desktop CPS:** v0.4.12, with matching offline native settings and firmware manifest validation.
-- **Release tag:** `ke5eua-2026.12.28-cps-0.4.12`. The tag pins the compiled firmware source, independently of this documentation update.
-- Adds experimental MDC-1200 FM PTT ID encoding/decoding and receive-only POCSAG paging. All prior resolved firmware switches are preserved, with only these two added.
-
-| Download | Format |
-|---|---|
-| [DB25-D + DM-32UV firmware](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/KE5EUA-RadioFoundry-MDC-POCSAG-6f3eb19b-Firmware.zip) | ZIP: both BINs, matching JSON, resolved configurations, source patch, test report and checksums |
-| DB25-D / PRO firmware | [Install BIN](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/rfoundry-db25d-ke5eua-mdc-pocsag-6f3eb19b.bin) · [Matching JSON](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/rfoundry-db25d-ke5eua-mdc-pocsag-6f3eb19b.json) |
-| DM-32UV firmware | [Application BIN](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/rfoundry-dm32-ke5eua-mdc-pocsag-6f3eb19b.bin) · [Matching JSON](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/rfoundry-dm32-ke5eua-mdc-pocsag-6f3eb19b.json) |
-| [Linux x86_64 CPS](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/KE5EUA-RadioFoundry-CPS-v0.4.12-x86_64.AppImage) | AppImage |
-| [Ubuntu / Zorin / Debian CPS](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/ke5eua-radiofoundry-cps_0.4.12_all.deb) | DEB |
-| [CPS source](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/KE5EUA-RadioFoundry-CPS-v0.4.12-Source.zip) | ZIP |
-| [Fedora / RPM Linux CPS](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/ke5eua-radiofoundry-cps-0.4.12-1.noarch.rpm) | RPM (noarch) |
-| [Windows x64 CPS](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/KE5EUA-RadioFoundry-CPS-v0.4.12-Windows-x64.zip) | Portable ZIP |
-| [All-assets SHA-256 checksums](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/KE5EUA-RadioFoundry-6f3eb19b-CPS-0.4.12-SHA256SUMS-all-assets.txt) | TXT |
-
-Windows x64 portable and RPM packages have been added to the existing v0.4.12 release. Individual BIN and JSON files are also available for both models, identical to the firmware ZIP contents. The all-assets checksum file covers all six build packages and the four individual firmware files; earlier checksum files remain available. Use the matching CPS for the new native settings.
+| | |
+|:---:|:---:|
+| <img src="docs/ux/ke5eua/db25d-green.png" width="320" alt="Radioddity DB25-D / PRO — Night Shift Green"><br>**Radioddity DB25-D / PRO — Night Shift Green** | <img src="docs/ux/ke5eua/dm32-green.png" width="240" alt="Baofeng DM-32UV — Night Shift Green"><br>**Baofeng DM-32UV — Night Shift Green** |
 
 ## Supported radios
 
-| Target | Model | Display | Firmware image |
+| Radio | Build target | Display | Firmware |
 |---|---|---|---|
-| `db25d` | Radioddity DB25-D / PRO | 160 × 128 color | Install BIN (includes BL2) |
-| `dm32` | Baofeng DM-32UV | 240 × 320 color | Application BIN |
+| Radioddity DB25-D / PRO | `db25d` | 160 × 128 | Install BIN (includes BL2) |
+| Baofeng DM-32UV | `dm32` | 240 × 320 | Application BIN |
 
-The DM-1701 remains a CPS USB DFU flash-only target; no DM-1701 firmware is built or distributed. Other upstream board definitions are retained for upstream compatibility, not as supported products of this fork.
+The DM-1701 is supported by the CPS USB DFU flasher only; this fork does not build or distribute firmware for it.
+Other upstream radios are outside this fork's release scope.
+
+## Downloads
+
+**Release:** December 28, 2026 · Firmware `6f3eb19b` · Desktop CPS **v0.4.12**
+
+| Radio | Firmware BIN | JSON manifest |
+|---|---|---|
+| DB25-D / PRO | [Download BIN](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/rfoundry-db25d-ke5eua-mdc-pocsag-6f3eb19b.bin) | [Download JSON](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/rfoundry-db25d-ke5eua-mdc-pocsag-6f3eb19b.json) |
+| DM-32UV | [Download BIN](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/rfoundry-dm32-ke5eua-mdc-pocsag-6f3eb19b.bin) | [Download JSON](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/rfoundry-dm32-ke5eua-mdc-pocsag-6f3eb19b.json) |
+
+[Both firmware builds (ZIP)](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/KE5EUA-RadioFoundry-MDC-POCSAG-6f3eb19b-Firmware.zip) — includes both BIN/JSON pairs,
+resolved configurations, source patch and test report.
+
+| Desktop CPS v0.4.12 | Download |
+|---|---|
+| Linux x86_64 | [AppImage](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/KE5EUA-RadioFoundry-CPS-v0.4.12-x86_64.AppImage) |
+| Ubuntu / Debian / Zorin | [DEB](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/ke5eua-radiofoundry-cps_0.4.12_all.deb) |
+| Fedora / RPM-based Linux | [RPM](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/ke5eua-radiofoundry-cps-0.4.12-1.noarch.rpm) |
+| Windows x64 | [Portable ZIP](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/KE5EUA-RadioFoundry-CPS-v0.4.12-Windows-x64.zip) |
+| CPS source | [Source ZIP](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/KE5EUA-RadioFoundry-CPS-v0.4.12-Source.zip) |
+
+[SHA-256 checksums](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/KE5EUA-RadioFoundry-6f3eb19b-CPS-0.4.12-SHA256SUMS-all-assets.txt) · [All releases](https://github.com/ke5eua/RadioFoundry/releases)
+
+Use the matching BIN and JSON for your model. The proprietary voice codec is not included.
+
+## Capabilities by radio
+
+| Modes and features | DB25-D / PRO | DM-32UV |
+|---|:---:|:---:|
+| Analog FM, CTCSS/DCS, DTMF | Enabled | Enabled |
+| DMR Tier II and Tier III trunking | Enabled | Enabled |
+| DMR messaging, roaming, position, emergency and privacy/AES | Enabled | Enabled |
+| P25 Phase 1 conventional / trunked | Enabled | Enabled |
+| P25 Phase 2 TDMA | RX only | RX only |
+| NXDN 4800 / 9600, YSF / C4FM, D-STAR DV | Enabled | Enabled |
+| MDC-1200 PTT ID | Encode/decode* | Encode/decode* |
+| POCSAG paging | RX only* | RX only* |
+| AM airband | — | RX only |
+| ACARS | — | RX only* |
+| Broadcast FM | — | RX only |
+| APRS (AFSK and DMR), host-assisted iGate | Enabled | Enabled |
+| GPS, satellite tracking (TLE and Doppler) | Enabled | Enabled |
+| HAM and GMRS nearby repeaters | Enabled | Enabled |
+| Scan, dual watch, VFO and channel editing | Enabled | Enabled |
+| Hotspot and single-frequency repeating | Enabled | Enabled |
+| Split duplex hotspot | — | Enabled |
+| Serial host networking, PPP and IP services | Enabled | Enabled |
+| Diagnostics, crash logs and compact DMR ID database | Enabled | Enabled |
+| Offline native CPS settings | Enabled | Enabled |
+| Metric / US customary units | Enabled | Enabled |
+| Five color themes and KE5EUA startup logo | Enabled | Enabled |
+| Built-in / hand-mic speaker selection | Enabled | — |
+| Large and anti-aliased fonts | — | Enabled |
+| NAND storage path | Enabled | — |
+| Spanish and other translations, M17, Bluetooth, VOX, FOTA, native USB networking | — | — |
+
+\* Experimental. **Enabled** means compiled in, not independently verified on physical radios for this release.
+Phase 2 is receive-only; voice and transmit capabilities of the other digital modes depend on the radio provider and codec.
+Use only legally authorized frequencies and equipment. GMRS equipment certification is not established.
+
+| Build switches | DB25-D / PRO | DM-32UV |
+|---|---:|---:|
+| Enabled | 85 | 90 |
+| Disabled | 32 | 27 |
+
+[Full firmware feature matrix](#firmware-feature-matrix) · [Radio user manual](docs/user/README.md)
+
+## Desktop CPS v0.4.12
+
+One desktop application for programming both radios, with light and dark appearance.
+
+- Edit channels, zones, contacts, RX groups, DTMF, APRS, DMR IDs and digital mode parameters.
+- Import and export CSV, qdmr YAML and codeplug files; use presets and undo/redo.
+- Read native radio settings, save a profile, edit offline, and explicitly write and verify changes later.
+- Import Google Earth KML, including RepeaterBook HAM and myGMRS exports. Separate HAM and GMRS views preserve
+  the other service on upload; the combined view manages the shared nearby directory. Unlisted tones are skipped.
+  Valid standard GMRS +5 MHz repeater pairs can be used where permitted; unknown inputs remain RX-only.
+- Manage satellite TLEs and radio profiles; choose metric or US customary display units. The radio and CPS preferences persist independently.
+- Flash, update or recover firmware with model and image checks. DM-1701 is flasher-only.
+
+Native settings cover ordinary editable Settings menu rows, not every specialized screen or hidden calibration. No live screen mirroring is required.
+Read a new profile after a firmware upgrade. Writes are sequential; reread before retrying a failed write.
+
+<img src="docs/ux/ke5eua/cps-v0.4.12/repeaters-combined.png" width="900" alt="CPS v0.4.12 combined HAM and GMRS repeater import">
+
+*Combined HAM/GMRS KML importer — synthetic data.*
 
 ## Screenshots
 
-[Radio interface](#radio-interface-gallery) · [Custom features](#firmware-feature-gallery) · [Desktop CPS](#desktop-cps-v0412) · [Full screenshot archive](#full-screenshot-archive)
+All 67 custom firmware and CPS images are included on this page, organized by feature and version. Expand a gallery to
+view its screenshots. Firmware images are simulator captures; CPS images show the actual desktop application with
+test data or locally verified released files. No live RF reception or hardware flashing is implied.
 
-These are actual firmware UI simulator renders from the KE5EUA green/logo build, not photographs of hardware.
+<details>
+<summary><strong>Startup artwork and display themes</strong></summary>
 
-| DB25-D / PRO | DM-32UV |
-|---|---|
-| <img src="docs/ux/ke5eua/db25d-logo.png" width="240" alt="DB25-D KE5EUA startup logo"> | <img src="docs/ux/ke5eua/dm32-logo.png" width="240" alt="DM-32UV KE5EUA startup logo"> |
-| <img src="docs/ux/ke5eua/db25d-green.png" width="240" alt="DB25-D Night Shift Green theme"> | <img src="docs/ux/ke5eua/dm32-green.png" width="240" alt="DM-32UV Night Shift Green theme"> |
+| | |
+|:---:|:---:|
+| <img src="docs/ux/ke5eua/db25d-logo.png" width="320" alt="DB25-D startup artwork"><br>**DB25-D startup artwork** | <img src="docs/ux/ke5eua/dm32-logo.png" width="240" alt="DM-32UV startup artwork"><br>**DM-32UV startup artwork** |
 
-Both radios offer Dark (default), Light, High Contrast, Night (red) and Night Shift Green. Select **Settings > Display > Theme > Night Shift Green**. The original KE5EUA / WRJV225 artwork is embedded; factory bootloader status screens remain unchanged. Outside the single-color night themes, eight accent colors are available: Default, Red, Orange, Yellow, Teal, Light blue, Purple and Pink.
+Both radios have Dark, Light, High Contrast, Night (red), and Night Shift Green; select **Settings > Display > Theme**.
+Eight highlight colors are available outside the single-color night themes.
 
-### Radio interface gallery
+</details>
 
-Representative upstream UI simulator captures at the two supported display sizes. These illustrate the shared interface
-and may use a different simulator configuration from the KE5EUA release. They are not additional claims of enabled
-features or hardware testing. See the exact build matrix below.
+<details>
+<summary><strong>MDC-1200 and POCSAG — both radios</strong></summary>
+
+| | |
+|:---:|:---:|
+| <img src="docs/ux/ke5eua/firmware-6f3eb19b/db25d-mdc.png" width="320" alt="DB25-D MDC-1200 caller history"><br>**DB25-D MDC-1200 caller history** | <img src="docs/ux/ke5eua/firmware-6f3eb19b/dm32-mdc.png" width="240" alt="DM-32UV MDC-1200 caller history"><br>**DM-32UV MDC-1200 caller history** |
+| <img src="docs/ux/ke5eua/firmware-6f3eb19b/db25d-pocsag.png" width="320" alt="DB25-D POCSAG inbox"><br>**DB25-D POCSAG inbox** | <img src="docs/ux/ke5eua/firmware-6f3eb19b/dm32-pocsag.png" width="240" alt="DM-32UV POCSAG inbox"><br>**DM-32UV POCSAG inbox** |
+| <img src="docs/ux/ke5eua/firmware-6f3eb19b/db25d-pocsag-message.png" width="320" alt="DB25-D decoded test page"><br>**DB25-D decoded test page** | <img src="docs/ux/ke5eua/firmware-6f3eb19b/dm32-pocsag-message.png" width="240" alt="DM-32UV decoded test page"><br>**DM-32UV decoded test page** |
+| <img src="docs/ux/ke5eua/cps-v0.4.12/MDC-1200-native-settings-simulated.png" width="440" alt="CPS v0.4.12 native MDC settings"><br>**CPS v0.4.12 native MDC settings** |  |
+
+MDC supports single-packet IDs, with PTT send off by default. POCSAG supports 512, 1200 and 2400 bit/s, numeric and text pages, and a capcode filter. Both are experimental.
+
+</details>
+
+<details>
+<summary><strong>HAM / GMRS nearby repeaters and measurement units</strong></summary>
+
+| | |
+|:---:|:---:|
+| <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-repeater-list.png" width="320" alt="DB25-D HAM list · km"><br>**DB25-D HAM list · km** | <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-repeater-list-us.png" width="320" alt="DB25-D HAM list · mi"><br>**DB25-D HAM list · mi** |
+| <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-ham-detail.png" width="320" alt="DB25-D HAM detail"><br>**DB25-D HAM detail** | <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-gmrs-detail.png" width="320" alt="DB25-D GMRS detail"><br>**DB25-D GMRS detail** |
+| <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-gmrs-list.png" width="240" alt="DM-32UV GMRS list"><br>**DM-32UV GMRS list** | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-gmrs-detail.png" width="240" alt="DM-32UV GMRS detail · metric"><br>**DM-32UV GMRS detail · metric** |
+| <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-gmrs-detail-us.png" width="240" alt="DM-32UV GMRS detail · US customary"><br>**DM-32UV GMRS detail · US customary** | <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-units-us.png" width="320" alt="DB25-D units"><br>**DB25-D units** |
+| <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-units.png" width="240" alt="DM-32UV metric units"><br>**DM-32UV metric units** | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-units-us.png" width="240" alt="DM-32UV US customary units"><br>**DM-32UV US customary units** |
+| <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-gps-metric.png" width="240" alt="GPS · metric"><br>**GPS · metric** | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-gps-us.png" width="240" alt="GPS · US customary"><br>**GPS · US customary** |
+
+</details>
+
+<details>
+<summary><strong>D-STAR and satellite tracking</strong></summary>
+
+| | |
+|:---:|:---:|
+| <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-dstar.png" width="320" alt="DB25-D D-STAR tools"><br>**DB25-D D-STAR tools** | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-dstar.png" width="240" alt="DM-32UV D-STAR tools"><br>**DM-32UV D-STAR tools** |
+| <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-dstar-heard.png" width="240" alt="DM-32UV D-STAR heard caller"><br>**DM-32UV D-STAR heard caller** | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-satellite.png" width="240" alt="DM-32UV satellite tracking"><br>**DM-32UV satellite tracking** |
+| <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-satellite.png" width="320" alt="DB25-D satellite tracking"><br>**DB25-D satellite tracking** |  |
+
+</details>
+
+<details>
+<summary><strong>DB25-D speaker selection · DM-32UV ACARS</strong></summary>
+
+| | |
+|:---:|:---:|
+| <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-speaker.png" width="320" alt="Built-in speaker"><br>**Built-in speaker** | <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-speaker-handmic.png" width="320" alt="Hand microphone speaker"><br>**Hand microphone speaker** |
+| <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-acars.png" width="240" alt="ACARS receive status"><br>**ACARS receive status** | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-acars-presets.png" width="240" alt="ACARS frequency presets"><br>**ACARS frequency presets** |
+| <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-acars-message.png" width="240" alt="Fictional decoded ACARS message"><br>**Fictional decoded ACARS message** |  |
+
+</details>
+
+<details>
+<summary><strong>CPS v0.4.12 — repeater imports and firmware flasher</strong></summary>
+
+| | |
+|:---:|:---:|
+| <img src="docs/ux/ke5eua/cps-v0.4.12/repeaters-ham.png" width="440" alt="HAM repeater import"><br>**HAM repeater import** | <img src="docs/ux/ke5eua/cps-v0.4.12/repeaters-gmrs.png" width="440" alt="GMRS repeater import"><br>**GMRS repeater import** |
+| <img src="docs/ux/ke5eua/cps-v0.4.12/flasher-db25d.png" width="440" alt="DB25-D matched BIN/JSON"><br>**DB25-D matched BIN/JSON** | <img src="docs/ux/ke5eua/cps-v0.4.12/flasher-dm32.png" width="440" alt="DM-32UV matched BIN/JSON"><br>**DM-32UV matched BIN/JSON** |
+| <img src="docs/ux/ke5eua/cps-v0.4.12/flasher-dm1701.png" width="440" alt="DM-1701 flash-only mode"><br>**DM-1701 flash-only mode** |  |
+
+</details>
+
+<details>
+<summary><strong>CPS v0.4.10 — historical gallery</strong></summary>
+
+| | |
+|:---:|:---:|
+| <img src="docs/ux/ke5eua/cps-v0.4.10/channel-dstar.png" width="440" alt="D-STAR channel editor"><br>**D-STAR channel editor** | <img src="docs/ux/ke5eua/cps-v0.4.10/channel-p25.png" width="440" alt="P25 channel editor"><br>**P25 channel editor** |
+| <img src="docs/ux/ke5eua/cps-v0.4.10/codeplug-dark.png" width="440" alt="Dark codeplug editor"><br>**Dark codeplug editor** | <img src="docs/ux/ke5eua/cps-v0.4.10/codeplug-light.png" width="440" alt="Light codeplug editor"><br>**Light codeplug editor** |
+| <img src="docs/ux/ke5eua/cps-v0.4.10/flasher-db25d.png" width="440" alt="DB25-D flasher"><br>**DB25-D flasher** | <img src="docs/ux/ke5eua/cps-v0.4.10/flasher-dm1701.png" width="440" alt="DM-1701 DFU flasher"><br>**DM-1701 DFU flasher** |
+| <img src="docs/ux/ke5eua/cps-v0.4.10/flasher-dm32.png" width="440" alt="DM-32UV flasher"><br>**DM-32UV flasher** | <img src="docs/ux/ke5eua/cps-v0.4.10/ham-gmrs-zones.png" width="440" alt="Separate HAM / GMRS zones"><br>**Separate HAM / GMRS zones** |
+| <img src="docs/ux/ke5eua/cps-v0.4.10/native-display.png" width="440" alt="Native display and units settings"><br>**Native display and units settings** | <img src="docs/ux/ke5eua/cps-v0.4.10/native-settings.png" width="440" alt="Offline native settings"><br>**Offline native settings** |
+| <img src="docs/ux/ke5eua/cps-v0.4.10/radio-digital-settings.png" width="440" alt="Digital radio settings"><br>**Digital radio settings** | <img src="docs/ux/ke5eua/cps-v0.4.10/repeaters-combined.png" width="440" alt="Combined repeater directory"><br>**Combined repeater directory** |
+| <img src="docs/ux/ke5eua/cps-v0.4.10/repeaters-gmrs.png" width="440" alt="GMRS repeater import"><br>**GMRS repeater import** | <img src="docs/ux/ke5eua/cps-v0.4.10/repeaters-ham.png" width="440" alt="HAM repeater import"><br>**HAM repeater import** |
+| <img src="docs/ux/ke5eua/cps-v0.4.10/repeaters-metric.png" width="440" alt="Metric repeater distances"><br>**Metric repeater distances** | <img src="docs/ux/ke5eua/cps-v0.4.10/satellite-profiles.png" width="440" alt="Satellite profiles"><br>**Satellite profiles** |
+
+</details>
+
+<details>
+<summary><strong>CPS v0.4.9 — historical gallery</strong></summary>
+
+| | |
+|:---:|:---:|
+| <img src="docs/ux/ke5eua/cps-v0.4.9/repeaters-combined.png" width="440" alt="Combined repeater directory"><br>**Combined repeater directory** | <img src="docs/ux/ke5eua/cps-v0.4.9/repeaters-gmrs.png" width="440" alt="GMRS repeater import"><br>**GMRS repeater import** |
+| <img src="docs/ux/ke5eua/cps-v0.4.9/repeaters-ham.png" width="440" alt="HAM repeater import"><br>**HAM repeater import** |  |
+
+</details>
+
+<details>
+<summary><strong>CPS v0.4.7 — historical gallery</strong></summary>
+
+| | |
+|:---:|:---:|
+| <img src="docs/ux/ke5eua/cps-v0.4.7/repeaters-combined.png" width="440" alt="Combined repeater directory"><br>**Combined repeater directory** | <img src="docs/ux/ke5eua/cps-v0.4.7/repeaters-gmrs.png" width="440" alt="GMRS repeater import"><br>**GMRS repeater import** |
+| <img src="docs/ux/ke5eua/cps-v0.4.7/repeaters-ham.png" width="440" alt="HAM repeater import"><br>**HAM repeater import** |  |
+
+</details>
+
+<details>
+<summary><strong>CPS v0.4.3 — historical gallery</strong></summary>
+
+| | |
+|:---:|:---:|
+| <img src="docs/ux/ke5eua/cps-v0.4.3/codeplug-dark.png" width="440" alt="Dark codeplug editor"><br>**Dark codeplug editor** | <img src="docs/ux/ke5eua/cps-v0.4.3/codeplug-light.png" width="440" alt="Light codeplug editor"><br>**Light codeplug editor** |
+| <img src="docs/ux/ke5eua/cps-v0.4.3/firmware-flasher.png" width="440" alt="Firmware flasher"><br>**Firmware flasher** | <img src="docs/ux/ke5eua/cps-v0.4.3/native-settings.png" width="440" alt="Offline native settings"><br>**Offline native settings** |
+| <img src="docs/ux/ke5eua/cps-v0.4.3/repeaters.png" width="440" alt="Repeater import"><br>**Repeater import** | <img src="docs/ux/ke5eua/cps-v0.4.3/satellites.png" width="440" alt="Satellite profiles"><br>**Satellite profiles** |
+
+</details>
+
+<details>
+<summary><strong>Standard radio interface — FM, DMR, GPS, themes and menus</strong></summary>
+
+Shared upstream simulator screens at the supported display sizes. The simulator configuration may differ from these firmware releases.
 
 | Screen | DB25-D display size | DM-32UV display size |
 |---|---|---|
@@ -90,142 +262,90 @@ features or hardware testing. See the exact build matrix below.
 | Night red theme | <img src="docs/ux/screens/160x128/home_dmr__night.png" width="240" alt="160 by 128 Night red theme simulator screen"> | <img src="docs/ux/screens/240x320/home_dmr__night.png" width="180" alt="240 by 320 Night red theme simulator screen"> |
 | Light blue accent | <img src="docs/ux/screens/160x128/home_dmr__light_blue.png" width="240" alt="160 by 128 Light blue accent simulator screen"> | <img src="docs/ux/screens/240x320/home_dmr__light_blue.png" width="180" alt="240 by 320 Light blue accent simulator screen"> |
 
-### Firmware feature gallery
+</details>
 
-The following captures are rendered by the native firmware UI simulator using the released source revision `d93cde0d` and synthetic radio data. They demonstrate the menus and display behavior, not physical RF reception, satellite availability, or on-air interoperability. The geometry for DB25-D is 160 × 128 and for DM-32UV is 240 × 320. Only the features listed for the respective radio in the feature matrix are supported by its release build.
+### Full screenshot archive
 
-**Nearby repeaters and measurement units**
-
-| DB25-D — HAM repeaters (metric) | DB25-D — HAM repeaters (US customary) |
+| Gallery | Browse |
 |---|---|
-| <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-repeater-list.png" width="320" alt="DB25-D HAM repeaters with range in kilometers"> | <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-repeater-list-us.png" width="320" alt="DB25-D HAM repeaters with range in miles"> |
+| Custom firmware and CPS | [All versioned screenshots](docs/ux/ke5eua/) |
+| DB25-D display size | [All 160 × 128 screens](docs/ux/screens/160x128/) · [Contact sheet](docs/ux/screens/sheets/160x128.png) |
+| DM-32UV display size | [All 240 × 320 screens](docs/ux/screens/240x320/) · [Contact sheet](docs/ux/screens/sheets/240x320.png) |
+| Other upstream display sizes | [Complete simulator gallery](docs/ux/screens/) |
 
-| DB25-D — GMRS repeater details | DM-32UV — GMRS repeater details |
+## Installation
+
+1. Download the CPS package for your operating system and the correct firmware BIN/JSON pair.
+2. Verify SHA-256 checksums and back up your codeplug. Preserve the appropriate original voice codec and a known-good
+   recovery path.
+3. Open the CPS **Firmware flasher**, select the exact radio model and operation, then select the matching files.
+   Follow the model-specific steps with stable power; do not disconnect while writing.
+4. Read the radio again after updating firmware, and create a fresh native settings profile.
+
+| Platform | Run or install |
 |---|---|
-| <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-gmrs-detail.png" width="320" alt="DB25-D GMRS repeater details and Try action"> | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-gmrs-detail-us.png" width="240" alt="DM-32UV GMRS repeater with plus 5 MHz offset and distance in miles"> |
+| AppImage | `chmod +x KE5EUA-RadioFoundry-CPS-v0.4.12-x86_64.AppImage`, then run it |
+| Ubuntu / Debian / Zorin | `sudo apt install ./ke5eua-radiofoundry-cps_0.4.12_all.deb` |
+| Fedora | `sudo dnf install ./ke5eua-radiofoundry-cps-0.4.12-1.noarch.rpm` |
+| Windows x64 | Extract the entire ZIP and run `KE5EUA-RadioFoundry-CPS.exe` |
 
-| DB25-D — Units preference | DM-32UV — Units preference |
-|---|---|
-| <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-units-us.png" width="320" alt="DB25-D Display settings, US customary units"> | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-units-us.png" width="240" alt="DM-32UV Display settings, US customary units"> |
+See [installation guidance](docs/user/02-installing.md) and [radio-specific instructions](docs/user/23-radios.md).
+For AppImage without FUSE, use `--appimage-extract-and-run`. Windows includes `Smoke-test.cmd`.
 
-| DM-32UV — GPS (metric) | DM-32UV — GPS (US customary) |
-|---|---|
-| <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-gps-metric.png" width="240" alt="GPS altitude in meters and speed in kilometers per hour"> | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-gps-us.png" width="240" alt="GPS altitude in feet and speed in miles per hour"> |
+## Build and test status
 
-**DB25-D speaker selection (exclusive output)**
+| Firmware source | DB25-D flash free | DM-32UV flash free |
+|---|---:|---:|
+| Published release `6f3eb19b` | 54,976 bytes | 33,096 bytes |
+| Synced firmware `25239cfc` | 53,608 bytes | 31,672 bytes |
 
-| Built-in speaker | Hand microphone speaker (Night Shift Green) |
-|---|---|
-| <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-speaker.png" width="320" alt="DB25-D built-in speaker selected"> | <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-speaker-handmic.png" width="320" alt="DB25-D hand microphone speaker selected"> |
+Both targets compiled and passed stack checks with C-SKY GCC 15.2.0 and `LTO=0`. The release passed host regressions
+for the custom features, and CPS v0.4.12 passed 193 automated tests. Physical RF testing and full upstream CI are
+not claimed; Windows native execution and Fedora installation remain untested.
 
-**DM-32UV experimental ACARS receive** — the message below is a fictional simulator fixture, not a live aircraft reception.
+The tested source tree at `25239cfc` and its identical merge tree at `00562881` include upstream through
+`eca1b721`. These development builds have not replaced the published BIN/JSON pairs.
+The fork's `main` branch stays upstream-compatible; custom work lives on
+[`ke5eua/repeater-acars-speaker`](https://github.com/ke5eua/RadioFoundry/tree/ke5eua/repeater-acars-speaker).
 
-| Receiver screen | Frequency presets | Decoded message |
-|---|---|---|
-| <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-acars.png" width="200" alt="ACARS receive status and message counter"> | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-acars-presets.png" width="200" alt="ACARS AM receive frequency presets"> | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-acars-message.png" width="200" alt="Fictional decoded aircraft message"> |
+<details>
+<summary><strong>Detailed validation and memory usage</strong></summary>
 
-**D-STAR and satellite tracking**
+### Published release (6f3eb19b)
 
-| DB25-D — D-STAR (green theme) | DM-32UV — D-STAR (green theme) |
-|---|---|
-| <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-dstar.png" width="320" alt="DB25-D D-STAR tools in the green theme"> | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-dstar.png" width="240" alt="DM-32UV D-STAR tools in the green theme"> |
+| Target | Application bytes | Distributed BIN bytes | Application flash free | Static RAM free |
+|---|---:|---:|---:|---:|
+| DB25-D / PRO | 842,048 | 846,144 (install) | 54,976 | 42,784 |
+| DM-32UV | 868,024 | 868,024 | 33,096 | 14,608 |
 
-| DB25-D — satellite pass tracking | DM-32UV — satellite pass tracking |
-|---|---|
-| <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-satellite.png" width="320" alt="DB25-D satellite track and Doppler-corrected frequencies"> | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-satellite.png" width="240" alt="DM-32UV satellite track and Doppler-corrected frequencies"> |
+Both firmware builds and stack checks passed with C-SKY GCC 15.2.0, LTO disabled. Both meet the required 128-byte stack reserve, with zero excess beyond that reserve at the limiting task. No final compiler warnings were reported. The host regression suite included D-STAR (125 checks), ACARS (184), the combined APRS/ACARS/POCSAG/MDC path (911), settings, UI flow and independent MDC wire/PCM tests. CPS v0.4.12 passed 193 automated tests including the C descriptor shim, matching manifests and wrong-model rejection. See TEST-RESULTS.txt within the firmware ZIP.
 
-**Additional custom firmware views**
+Windows x64 launcher cross-compiled with Go 1.25.5; all pinned runtime files, application payload and ZIP integrity verified. RPM built with nFPM 2.48.0; header, dependencies, payload and extracted Qt/Node/USB DFU startup verified. Native Windows execution and Fedora installation remain untested.
 
-| Screen | Simulator capture |
-|---|---|
-| DB25 D ham detail | <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-ham-detail.png" width="320" alt="DB25 D ham detail"> |
-| DM 32UV dstar heard | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-dstar-heard.png" width="240" alt="DM 32UV dstar heard"> |
-| DM 32UV gmrs detail | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-gmrs-detail.png" width="240" alt="DM 32UV gmrs detail"> |
-| DM 32UV gmrs list | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-gmrs-list.png" width="240" alt="DM 32UV gmrs list"> |
-| DM 32UV units | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-units.png" width="240" alt="DM 32UV units"> |
+Physical RF reception, transmit timing/deviation and on-air interoperability are unverified. The screenshots show host simulator and desktop fixture data only. Full upstream CI and physical radio writes are not claimed.
 
-[Browse the complete firmware simulator gallery](docs/ux/ke5eua/firmware-d93cde0d/), including the D-STAR heard-caller screen, GMRS list and additional repeater detail views.
+### Synced source (25239cfc; identical firmware source tree at 00562881)
 
+| Target | Application bytes | Install/application BIN bytes | Application flash free | Static RAM free |
+|---|---:|---:|---:|---:|
+| DB25-D / PRO | 843,416 | 847,512 | 53,608 | 42,776 |
+| DM-32UV | 869,448 | 869,448 | 31,672 | 14,592 |
 
-### New in 6f3eb19b: MDC-1200 and POCSAG
+Both builds and stack checks passed with the same release configuration and C-SKY GCC 15.2.0. The targeted
+regressions passed for radio core (including APRS and P25 Phase 2), DMR calls, trunking/access, SCT, D-STAR,
+custom repeater and speaker functions, ACARS, POCSAG, MDC-1200 and native settings descriptors. No full CI,
+physical hardware validation or CPS release requalification is claimed for the synced revision. These are
+development build results, not replacement release downloads.
 
-Actual firmware simulator captures with synthetic received IDs and pager text; no physical RF reception was performed.
-
-| DB25-D — MDC-1200 caller history | DM-32UV — MDC-1200 caller history |
-|---|---|
-| <img src="docs/ux/ke5eua/firmware-6f3eb19b/db25d-mdc.png" width="320" alt="MDC-1200 single-packet caller history on DB25-D"> | <img src="docs/ux/ke5eua/firmware-6f3eb19b/dm32-mdc.png" width="240" alt="MDC-1200 single-packet caller history on DM-32UV"> |
-
-| DB25-D — POCSAG inbox | DM-32UV — POCSAG inbox |
-|---|---|
-| <img src="docs/ux/ke5eua/firmware-6f3eb19b/db25d-pocsag.png" width="320" alt="POCSAG baud rate and capcode settings with synthetic pager inbox"> | <img src="docs/ux/ke5eua/firmware-6f3eb19b/dm32-pocsag.png" width="240" alt="POCSAG pager inbox on DM-32UV"> |
-
-| DB25-D — decoded page | DM-32UV — decoded page |
-|---|---|
-| <img src="docs/ux/ke5eua/firmware-6f3eb19b/db25d-pocsag-message.png" width="320" alt="Synthetic pager message and capcode on DB25-D"> | <img src="docs/ux/ke5eua/firmware-6f3eb19b/dm32-pocsag-message.png" width="240" alt="Synthetic pager message and capcode on DM-32UV"> |
-
-## Capabilities by radio
-
-The following table describes the released configuration and its feature paths. A feature being compiled in does not
-mean that every protocol operation has been verified on physical hardware.
-
-| Mode or capability | DB25-D / PRO | DM-32UV |
-|---|---|---|
-| Analog FM, CTCSS/DCS, DTMF and signaling tones | Enabled | Enabled |
-| DMR Tier II voice and data, both slots | Enabled | Enabled |
-| DMR Tier III trunking, roaming and supplementary services | Enabled | Enabled |
-| P25 Phase 1 conventional and trunking | Enabled | Enabled |
-| P25 Phase 2 TDMA trunked voice | Receive only | Receive only |
-| NXDN conventional 4800 and 9600 bit/s | Enabled | Enabled |
-| YSF / C4FM DN and VW | Enabled | Enabled |
-| D-STAR DV and routing fields | Enabled | Enabled |
-| M17 | Not included | Not included |
-| AM airband, experimental ACARS receive | Not included | Enabled |
-| Broadcast FM | Not included | Enabled |
-| MDC-1200 single-packet FM PTT ID (experimental) | Encode/decode | Encode/decode |
-| POCSAG paging (experimental) | Receive only | Receive only |
-
-| Operating tools and settings | DB25-D / PRO | DM-32UV |
-|---|---|---|
-| Channel and VFO operation, scan, dual watch | Enabled | Enabled |
-| Channel, zone and contact editing; zone sharing | Enabled | Enabled |
-| DMR SMS, ARS, GPS, LRRP, TMS and emergency signaling | Enabled | Enabled |
-| DMR privacy/AES and NXDN scrambler code paths | Enabled | Enabled |
-| APRS AFSK, DMR backend, station list, messaging and host-assisted iGate | Enabled | Enabled |
-| GPS position, sky plot, grid locator and satellite TLE pass prediction | Enabled | Enabled |
-| Nearby HAM and GMRS directories, KML import via CPS | Enabled | Enabled |
-| Extended receive, frequency reference trim and key assignment | Enabled | Enabled |
-| Hotspot and single-frequency repeater code paths | Enabled | Enabled |
-| Split duplex hotspot | Off | Enabled |
-| Host serial link, PPP, TCP, HTTP, web control, KISS, rig control, APRS-IS, mDNS, TFTP and SNMP | Enabled | Enabled |
-| Compact DMR ID database and cable programming | Enabled | Enabled |
-| Offline native CPS settings, metric / US customary units | Enabled | Enabled |
-| Five display themes, KE5EUA splash, highlight colors | Enabled | Enabled |
-| Large, extra-large and anti-aliased font options | Off | Enabled |
-| Built-in versus hand-microphone speaker selection | Enabled | Off |
-| NAND storage code path | Enabled | Off |
-| Diagnostics, crash logs, support info and task stack checks | Enabled | Enabled |
-| Bluetooth, VOX, vibration, FOTA, voice capture, native USB networking and USRP | Off | Off |
-| English UI; Spanish and all additional translations disabled | English only | English only |
-
-D-STAR, MDC-1200, POCSAG and ACARS are host-tested, with physical RF performance on the exact custom builds not
-established. Phase 2 is receive-only; other digital-mode transmit/receive capabilities depend on the board provider
-and voice codec. Non-amateur-band receive support does not authorize transmission outside permitted bands.
-
-For detailed protocol behavior, see [FM](docs/user/08-fm.md), [DMR](docs/user/09-dmr.md),
-[P25](docs/spec/p25.md), [Phase 2](docs/spec/p25-phase2.md), [NXDN](docs/spec/nxdn.md),
-[YSF](docs/spec/ysf.md), [D-STAR](docs/spec/dstar.md), [APRS](docs/user/13-aprs.md),
-[satellite operation](docs/user/18-satellite.md) and [radio settings](docs/user/17-settings.md).
+</details>
 
 ## Firmware feature matrix
 
-Every public resolved build switch from the released configuration files is listed below. **On** means compiled in; **Off** means disabled or unsupported. These compile-time flags are not individually exposed user settings or proof of physical RF validation.
+All 117 resolved configuration switches are identical between the published release and the synced development
+builds. On means compiled in; Off means disabled or unsupported.
 
-| Target | Enabled | Disabled |
-|---|---:|---:|
-| DB25-D / PRO | 85 | 32 |
-| DM-32UV | 90 | 27 |
-
-All 117 switches match the latest tested source builds as well as the release configurations. Spanish and every other translation remain off. The JSON manifest feature list enumerates enabled switches; its off list is not an exhaustive list of hardware-unsupported switches.
+<details>
+<summary><strong>Expand all 117 build switches</strong></summary>
 
 | Build switch | DB25-D | DM-32UV |
 |---|---|---|
@@ -347,147 +467,14 @@ All 117 switches match the latest tested source builds as well as the release co
 | `ZONE_EDIT` | On | On |
 | `ZONE_SHARE` | On | On |
 
-## Desktop CPS v0.4.12
-
-The native Qt desktop editor supports both radios through a USB serial programming cable. Its web-editor-inspired workspace has remembered light/dark appearance, searchable editable tables, mode filters, channel/zone/contact/RX group/DTMF/APRS/DMR ID editing, CSV and qdmr imports and exports, presets, undo/redo, repeater import, nearby lists and satellite TLE profiles. The integrated flasher supports model-specific installation, update and recovery with manifest and identity checks.
-
-### APRS compatibility and ACARS detection
-
-CPS v0.4.12 reads the older and current APRS record formats; it converts changed APRS records for older firmware before writing. The DM-32UV advertises the canonical `ACARS` feature switch, and the web updater recognizes the older `ACARS_RX` report. ACARS remains experimental receive-only; it is not enabled on DB25-D.
-
-### Measurement units
-
-Choose **Metric** (default) or **US customary** from the CPS header. Repeater distances and radius labels are shown in km or miles, with filters retaining the same actual distance. On either radio, choose **Settings > Display > Units**; this preference also appears in CPS Native settings after reading a fresh profile from the updated firmware. Both preferences persist independently. GPS and APRS speed use km/h or mph; GPS and fixed-position altitude use meters or feet; nearby, APRS, DMR and YSF distances use metric or US customary units. Frequencies, coordinates and stored values are unchanged.
-
-| Metric | US customary |
-|---|---|
-| ![Metric distances](docs/ux/ke5eua/cps-v0.4.10/repeaters-metric.png) | ![US customary distances](docs/ux/ke5eua/cps-v0.4.10/repeaters-combined.png) |
-
-### HAM and GMRS repeater imports
-
-CPS v0.4.12 imports Google Earth KML (including RepeaterBook HAM and myGMRS exports), normalizes frequency, offset, tone, callsign and coordinates, skips unlisted tones, and filters invalid records. HAM and GMRS are separate views, with a combined mode for writing the shared nearby-repeater directory. Choose supported entries, preview the conversion, and upload with backup and readback. Codeplug import creates separate HAM/GMRS zones; eligible GMRS repeater pairs can be transmitted on with the updated firmware and CPS. Known standard GMRS repeater pairs (+5 MHz) are eligible for transmit where the radio permits it; unknown inputs and off-air entries remain receive-only. HAM and GMRS uploads preserve the other service, enforce combined capacity, and skip unlisted tones. Reimport earlier GMRS codeplug entries if they were saved as receive-only. Use only authorized equipment and operation; GMRS equipment certification is not established.
-
-Actual v0.4.12 screenshots below use synthetic KML test data:
-
-| HAM repeaters | GMRS repeaters |
-|---|---|
-| ![HAM import](docs/ux/ke5eua/cps-v0.4.12/repeaters-ham.png) | ![GMRS import](docs/ux/ke5eua/cps-v0.4.12/repeaters-gmrs.png) |
-
-![Combined repeater upload](docs/ux/ke5eua/cps-v0.4.12/repeaters-combined.png)
-
-### CPS screenshots — codeplug, settings and firmware flasher
-
-The codeplug, settings and satellite captures below are from v0.4.10; the firmware flasher captures are from v0.4.12. All show the actual CPS running locally. Codeplug records, offline settings profiles and satellite orbital elements are illustrative fixtures; no connected radio was read, changed or flashed. The firmware verification screens use the actual released BIN and JSON files and show local validation only.
-
-**Codeplug editing and digital modes**
-
-| Dark codeplug editor | Light codeplug editor |
-|---|---|
-| ![Dark mode channel editor with multiple RF modes](docs/ux/ke5eua/cps-v0.4.10/codeplug-dark.png) | ![Light mode channel editor with multiple RF modes](docs/ux/ke5eua/cps-v0.4.10/codeplug-light.png) |
-
-| Separate imported HAM/GMRS zones | Radio identity and D-STAR station settings |
-|---|---|
-| ![Separate HAM and GMRS codeplug zones](docs/ux/ke5eua/cps-v0.4.10/ham-gmrs-zones.png) | ![Radio and digital station settings](docs/ux/ke5eua/cps-v0.4.10/radio-digital-settings.png) |
-
-| D-STAR channel editor | P25 channel editor |
-|---|---|
-| <img src="docs/ux/ke5eua/cps-v0.4.10/channel-dstar.png" width="360" alt="D-STAR channel editor and repeater routing fields"> | <img src="docs/ux/ke5eua/cps-v0.4.10/channel-p25.png" width="360" alt="P25 receive-only channel editor"> |
-
-**Offline native settings and satellites**
-
-| Example offline settings profile (DB25-D) | Display settings filtered to Units and Theme |
-|---|---|
-| ![Native settings, edited brightness, theme, units and audio output](docs/ux/ke5eua/cps-v0.4.10/native-settings.png) | ![Display settings offline, US customary units and green theme](docs/ux/ke5eua/cps-v0.4.10/native-display.png) |
-
-![Satellite profiles loaded from synthetic TLE fixtures; no installed radio inventory read](docs/ux/ke5eua/cps-v0.4.10/satellite-profiles.png)
-
-**Firmware flasher**
-
-| DB25-D — matched release image | DM-32UV — matched release image |
-|---|---|
-| ![DB25-D firmware manifest and image verified](docs/ux/ke5eua/cps-v0.4.12/flasher-db25d.png) | ![DM-32UV firmware manifest and image verified](docs/ux/ke5eua/cps-v0.4.12/flasher-dm32.png) |
-
-The DM-1701 is supported by the CPS flasher only. No DM-1701 firmware is included or verified:
-
-![DM-1701 flash-only DFU mode, no image selected](docs/ux/ke5eua/cps-v0.4.12/flasher-dm1701.png)
-
-[Browse the complete CPS v0.4.10 screenshot gallery](docs/ux/ke5eua/cps-v0.4.10/). Historical screenshots are retained in the older version folders.
-
-### MDC-1200 and pager settings in CPS v0.4.12
-
-Read a fresh native settings profile from either updated radio. The MDC unit ID, RX decode toggle, and PTT send position are editable offline, together with pager baud and capcode settings.
-
-![Actual CPS v0.4.12 native MDC settings using a simulated profile](docs/ux/ke5eua/cps-v0.4.12/MDC-1200-native-settings-simulated.png)
-
-### Offline radio settings
-
-Both release images advertise `CPS_SETTINGS`. Read the settings profile once from an unlocked radio, save it, edit the typed values offline, and reconnect the same radio and firmware to explicitly write changes. The CPS checks the model, UID, revision and original values; it verifies writes and persistence status. Writes are sequential, not atomic: reread before retrying a failed write. Read a new profile after upgrading firmware and reread the codeplug after changing native settings.
-
-The editor covers ordinary editable native Settings menu rows (77 descriptors in the host fixture, including unavailable rows; per-model lists differ). It does **not** yet cover every specialized screen: privacy credentials/type, fixed coordinates, signal-tone steps, roaming tools, VFO and advanced APRS fields beyond the codeplug editor require dedicated workflows. Hidden calibration, resets, diagnostics and compile-time switches are not ordinary settings. No live screen mirroring or remote-key editor is exposed.
-
-### Full screenshot archive
-
-All screenshot sets are retained in the repository. Open any folder to see the individual full-resolution images.
-
-| Gallery | Contents |
-|---|---|
-| [Custom radio branding](docs/ux/ke5eua/) | Both startup logos and Night Shift Green previews |
-| [Custom firmware at d93cde0d](docs/ux/ke5eua/firmware-d93cde0d/) | Nearby repeaters, US customary units, speaker selection, D-STAR, satellite tracking and ACARS |
-| [Custom firmware at 6f3eb19b](docs/ux/ke5eua/firmware-6f3eb19b/) | MDC-1200 and POCSAG on both models |
-| [CPS v0.4.12](docs/ux/ke5eua/cps-v0.4.12/) | Latest KML importer, MDC native settings and all three flasher targets |
-| [CPS v0.4.10](docs/ux/ke5eua/cps-v0.4.10/) | Codeplug, modes, radio settings, repeaters, satellites and flashing |
-| [CPS v0.4.9](docs/ux/ke5eua/cps-v0.4.9/) · [v0.4.7](docs/ux/ke5eua/cps-v0.4.7/) · [v0.4.3](docs/ux/ke5eua/cps-v0.4.3/) | Historical CPS screenshots |
-| [160 × 128](docs/ux/screens/160x128/) · [240 × 320](docs/ux/screens/240x320/) | Complete shared firmware simulator galleries by display geometry |
-| [160 × 128 contact sheet](docs/ux/screens/sheets/160x128.png) · [240 × 320 contact sheet](docs/ux/screens/sheets/240x320.png) | All standard simulator screens in one image per display size |
-
-### Installation
-
-- Linux x86_64: `chmod +x KE5EUA-RadioFoundry-CPS-v0.4.12-x86_64.AppImage` then run it; use `--appimage-extract-and-run` if FUSE is unavailable.
-- Ubuntu/Zorin/Debian: `sudo apt install ./ke5eua-radiofoundry-cps_0.4.12_all.deb`.
-- Fedora/RPM: `sudo dnf install ./ke5eua-radiofoundry-cps-0.4.12-1.noarch.rpm`.
-- Windows x64: extract the entire portable ZIP, then run `KE5EUA-RadioFoundry-CPS.exe`. Use `Smoke-test.cmd` to check the bundled runtime.
-
-Use the matched BIN and JSON for the exact radio model. Verify the published SHA-256 sums, back up the codeplug, preserve the appropriate stock codec, use stable power and have a known-good recovery path. The proprietary codec is **not included**.
-
-## Validation and build results
-
-### Published release (6f3eb19b)
-
-| Target | Application bytes | Distributed BIN bytes | Application flash free | Static RAM free |
-|---|---:|---:|---:|---:|
-| DB25-D / PRO | 842,048 | 846,144 (install) | 54,976 | 42,784 |
-| DM-32UV | 868,024 | 868,024 | 33,096 | 14,608 |
-
-Both firmware builds and stack checks passed with C-SKY GCC 15.2.0, LTO disabled. Both meet the required 128-byte stack reserve, with zero excess beyond that reserve at the limiting task. No final compiler warnings were reported. The host regression suite included D-STAR (125 checks), ACARS (184), the combined APRS/ACARS/POCSAG/MDC path (911), settings, UI flow and independent MDC wire/PCM tests. CPS v0.4.12 passed 193 automated tests including the C descriptor shim, matching manifests and wrong-model rejection. See TEST-RESULTS.txt within the firmware ZIP.
-
-Windows x64 launcher cross-compiled with Go 1.25.5; all pinned runtime files, application payload and ZIP integrity verified. RPM built with nFPM 2.48.0; header, dependencies, payload and extracted Qt/Node/USB DFU startup verified. Native Windows execution and Fedora installation remain untested.
-
-Physical RF reception, transmit timing/deviation and on-air interoperability are unverified. The screenshots show host simulator and desktop fixture data only. Full upstream CI and physical radio writes are not claimed.
-
-### Synced source (25239cfc; identical firmware source tree at 00562881)
-
-| Target | Application bytes | Install/application BIN bytes | Application flash free | Static RAM free |
-|---|---:|---:|---:|---:|
-| DB25-D / PRO | 843,416 | 847,512 | 53,608 | 42,776 |
-| DM-32UV | 869,448 | 869,448 | 31,672 | 14,592 |
-
-Both builds and stack checks passed with the same release configuration and C-SKY GCC 15.2.0. The targeted
-regressions passed for radio core (including APRS and P25 Phase 2), DMR calls, trunking/access, SCT, D-STAR,
-custom repeater and speaker functions, ACARS, POCSAG, MDC-1200 and native settings descriptors. No full CI,
-physical hardware validation or CPS release requalification is claimed for the synced revision. These are
-development build results, not replacement release downloads.
-
-## Using MDC-1200 and POCSAG
-
-- **MDC-1200:** configure the unit ID (nonzero for TX), decode toggle and PTT send position (beginning, end, both or off) in native settings. TX defaults off and the normal FM PTT transmit checks still apply. Tools > MDC-1200 IDs shows the four latest valid single-packet IDs in volatile history. Double-packet commands, emergency signaling and selective-call control are not implemented.
-- **POCSAG:** use Tools > POCSAG RX on an FM receive-only channel. Select 512, 1200 or 2400 bit/s and a capcode filter (all addresses by default). The four-message volatile inbox supports numeric and 7-bit text; leaving the tool stops reception. No paging TX is implemented.
-- Both are experimental. See [MDC-1200](docs/spec/mdc1200.md) and [POCSAG](docs/spec/pocsag.md) for implementation details and test limitations.
+</details>
 
 ## Build both radios
 
-Requires C-SKY GCC 15.2.0, Python and GNU Make, plus initialized submodules. See [toolchain setup](docs/dev/building.md). To reproduce the release configuration, check out the published tag and use the resolved per-model configuration text from the release ZIP; prefix each switch with `CONFIG_`. The released build used `LTO=0`.
+C-SKY GCC 15.2.0, Python, Bash, GNU Make and initialized submodules are required. Download the firmware ZIP and
+set `RELEASE_DIR` to its extracted directory. See [toolchain setup](docs/dev/building.md).
 
-```sh
+```bash
 git clone --branch ke5eua-2026.12.28-cps-0.4.12 https://github.com/ke5eua/RadioFoundry.git
 cd RadioFoundry
 git submodule update --init --recursive
@@ -499,15 +486,84 @@ done
 make -C tests/host run-dstar run-radiofoundry-port run-pocsag run-mdc run-mdc-integration
 ```
 
-The configuration reproduces the enabled/disabled choices, not necessarily byte-identical binaries (build timestamps and toolchain environment also matter). Firmware is provided under [MIT](LICENSE); see [AUTHORS](AUTHORS), [CONTRIBUTORS](CONTRIBUTORS) and [LICENSES](LICENSES).
+This reproduces the configured feature choices, not necessarily identical binary bytes.
+To work on the latest source, check out the custom feature branch instead of the published tag.
 
----
+## Documentation
 
-## Upstream reference (not KE5EUA release scope)
+- [User manual](docs/user/README.md) and [radio settings](docs/user/17-settings.md)
+- [Protocol specifications](docs/spec/README.md), including [D-STAR](docs/spec/dstar.md),
+  [P25 Phase 2](docs/spec/p25-phase2.md), [MDC-1200](docs/spec/mdc1200.md) and [POCSAG](docs/spec/pocsag.md)
+- [Developer guide](docs/dev/README.md), [build configuration](docs/build-config.md), and [testing](docs/testing/README.md)
+- [Upstream feature matrix](docs/feature-matrix.md) and [on-air coverage](docs/testing/on-air-coverage.md)
 
-The following RadioFoundry registry and documentation describe the wider upstream project, including boards this fork does not release. Retained to preserve upstream documentation and generated registry checks.
+## License and credits
+
+RadioFoundry firmware is [MIT licensed](LICENSE). The desktop CPS is GPL-3.0-or-later with its own third-party
+notices in the source ZIP. The radio codec is proprietary and never distributed here. This fork retains the authorship,
+licensing and clean-room rules of the original project.
+
+[AUTHORS](AUTHORS) · [CONTRIBUTORS](CONTRIBUTORS) · [Third-party licenses](LICENSES/) · [FORKING](FORKING.md)
+ · [Clean-room policy](docs/CLEANROOM.md) · [Upstream](https://github.com/RadioFoundry/RadioFoundry)
+
+## Acknowledgements
+
+<details>
+<summary><strong>Original RadioFoundry project acknowledgements</strong></summary>
+
+RadioFoundry builds on years of community work that opened these radios up. None of that code is in RadioFoundry (see above), but
+the reverse engineering and documentation behind it made this project possible. Thanks to:
+
+- Travis Goodspeed KK4VCZ and the md380tools contributors, for the first open work on the MD-380 family.
+- Warren Merkel KD4Z, for md380tools-vm and for support of the open DMR software development community.
+- Roger Clark VK3KYY, Kai Ludwig DG4KLU, Daniel Caujolle-Bert F1RMB and the OpenGD77 contributors, for open
+  firmware on the GD-77, MD-UV380, DM-1701, MD-9600 and others.
+- The OpenRTX team, for their hardware documentation.
+- The OpenDM32 project, for its DM-32UV research.
+- Jonathan Naylor G4KLX and the MMDVM and MMDVMHost contributors, for open hotspots and repeaters.
+- Cort Buffington N0MJS and the HBlink contributors, for open DMR networking.
+- Hannes Matuschek DM3MAT and the qdmr contributors, for qdmr, which RadioFoundry radios work with.
+
+And to the author of mbelib, whose ISC-licensed decoder the full-rate voice decoder's dequantizer is ported from.
+
+</details>
+
+## Contributing
+
+Follow the [contribution guidelines](docs/dev/contributing.md). Report issues with the radio model, firmware revision
+and steps to reproduce. Read [AGENTS.md](AGENTS.md) before making code changes.
+
+## Layout
+
+<details>
+<summary><strong>Repository structure</strong></summary>
+
+| Path | What |
+|---|---|
+| `core/` | Radio-independent code: DMR stack (`core/dmr`), radio state machine (`core/radio`), UI (`core/ui`), hotspot, host link, codeplug, settings, CPS, debug link |
+| `hal/` | Interfaces the core uses (modem, RF, audio, codec, flash, display, input), and the `board_t` descriptor |
+| `drivers/` | Chip drivers shared across radios |
+| `platform/` | Per-SoC startup, clocks, interrupts and RTOS glue (`stm32f4`, `hrc7000`) |
+| `boards/` | One directory per radio: board descriptor, pins, feature defaults, linker script, codec hosting |
+| `boot/` | BL2s in front of the application, for radios whose loader starts it directly (`boot/db25d`, `boot/gd88`, `boot/gd88b`; the common part in `boot/hrc7000`) |
+| `config/` | Build-time feature switches |
+| `third_party/` | Permissively licensed upstream code, as submodules (FreeRTOS, ST HAL and CMSIS, TinyUSB) |
+| `tools/` | Flashing (`rfoundry`), release packaging, codec merge, CPS client, debug link client (`rfoundry_debug.py`), CI, SDR bench tools |
+| `tests/host/` | Unit and SIL tests, the UI simulator (`tests/host/sim`) |
+| `tests/hil/` | HIL tests: pytest against a radio and the SDR bench |
+| `docs/spec/` | Behavior, hardware facts and protocols; `gotchas.md` indexes past bugs, one page per subsystem in `gotchas/` |
+| `docs/ux/` | UI principles, flows, the screenshot gallery |
+| `docs/user/`, `docs/dev/`, `docs/testing/` | User manual (built to PDF on release tags), developer documentation, test procedures |
+
+</details>
 
 ## Radios and status
+
+The upstream registry below is retained for contributor tooling and reference only; it is not a list of KE5EUA
+release targets.
+
+<details>
+<summary><strong>Upstream board registry</strong></summary>
 
 <!-- generated: tools/boards.py docs radios; edit boards/*/board.toml [status] and docs/spec/radios.md -->
 | Radio | Builds | Host tests | On the radio | Support |
@@ -533,199 +589,6 @@ The following RadioFoundry registry and documentation describe the wider upstrea
 | BTECH DMR-6X2 / DMR-6X2 PRO, Alinco DJ-MD5, Radioddity GD-AT10G | ○ | ○ | ○ | Planned. Follows the AT-D878UV port. |
 <!-- end generated -->
 
-● done&nbsp;&nbsp; ◐ partly, or only in the linked pull request so far&nbsp;&nbsp; ○ not yet
+● done · ◐ partly tested · ○ not yet
 
-- **Releases** carry firmware for the supported radios (without the codec), `rfoundry` for Windows, macOS and Linux,
-  and the user manual as a PDF. Nothing to build: install with the [web installer](https://radiofoundry.org/flash/index.html), or see [Installing](docs/user/02-installing.md).
-- **What has been checked on the air**, per feature and per radio: [on-air coverage](docs/testing/on-air-coverage.md)
-  and the [feature matrix](docs/feature-matrix.md#checked-on-each-radio). "Host-tested" means it works against
-  simulated chips, not yet on air.
-- **Check TX frequency** against an external reference (counter, service monitor or MMDVMCal) before relying on it:
-  accuracy comes from each radio's factory calibration, and one MD-380 measured 1.9 kHz high
-  ([#108](https://github.com/radiofoundry/radiofoundry/issues/108)).
-- The chips in each radio and the planned port order: [docs/spec/radios.md](docs/spec/radios.md).
-
-## Features
-
-| Feature | What it does |
-|---|---|
-| **DMR voice** | Group and private calls, talker alias, basic privacy ([dmr-voice](docs/spec/dmr-voice.md)) |
-| **DMR data** | Text messages, wireless zone & channel sharing, ARS, LRRP, call alert, radio check ([dmr-data](docs/spec/dmr-data.md), [zone-share](docs/spec/zone-share.md)) |
-| **Emergency** | Alarm, emergency call with hot mic, alerts ([dmr-emergency](docs/spec/dmr-emergency.md)) |
-| **FM** | CTCSS/DCS, roger beep, 1750 Hz burst ([radio-features](docs/spec/radio-features.md)) |
-| **Dual watch, scan, VFO** | Two channels at once; zone, VFO and dual watch scan that stops for DMR calls in progress; any frequency by hand in FM or DMR ([radio-features](docs/spec/radio-features.md)) |
-| **Roaming** | Moves to the strongest repeater of a zone, surveying sites during idle beacons ([dmr-roaming](docs/spec/dmr-roaming.md)) |
-| **APRS** | Position, status and messages on FM, positions over DMR to an APRS gateway, KISS TNC ([aprs](docs/spec/aprs.md)) |
-| **Hotspot** | The radio is an MMDVM modem over USB, including MMDVM single frequency repeating ([mmdvm-protocol](docs/spec/mmdvm-protocol.md), [sfr](docs/spec/sfr.md)) |
-| **USB network** | The radio is a USB network adapter that routes IP over DMR, with a status page, rigctld, KISS over TCP, APRS-IS, mDNS, TFTP and SNMP on the link ([usb-network](docs/spec/usb-network.md), [tcp-services](docs/spec/tcp-services.md)) |
-| **Split duplex repeater** | Experimental: two radios on one MMDVM host as a full duplex repeater ([split-duplex](docs/spec/split-duplex.md)) |
-| **Programming** | The Codeplug Editor on the web site, or qdmr ([cps-protocol](docs/spec/cps-protocol.md)) |
-| **UI** | Designed from first principles, the same on a 128x64 mono LCD or a 240x320 color panel, keypad or knob, with press budgets checked by the host tests ([principles](docs/ux/principles.md), [screens](docs/ux/screens/)) |
-
-What each radio supports is in the [feature matrix](docs/feature-matrix.md). Every feature that costs flash has a
-build switch ([build-config](docs/build-config.md)).
-
-## Interoperability
-
-**Across hardware.** One core runs on every radio, and never checks which radio it's on. A board file picks the chips
-and describes the bands, power levels, screen and keys. Today that's two MCUs (STM32F405, C-SKY CK803S), three DMR
-modems (HR_C5000, HR_C6000, HR_C7000) and four RF chips (AT1846S, BK4819, FD6818, SKY72310) under the same code.
-
-**With the radios and software people already have.** We support the formats other radios use:
-
-| Area | Supported now | Planned |
-|---|---|---|
-| Air interface | ETSI DMR Tier II: simplex, repeater, MMDVM SFR (single frequency repeater), repeater roaming; ETSI DMR Tier III trunking, radio side ([few radio checks recorded](docs/feature-matrix.md#checked-on-each-radio)) | Standalone SFR (repeater and user roles on a channel) |
-| Text messages | ETSI IP text (the default; individual texts confirmed); Motorola TMS; ETSI short data in 7-bit, ISO 8859, UTF-8 and UTF-16; ETSI UDT text | Hytera text format |
-| Location | Motorola LRRP location answers and ARS registration; ETSI GPS Info in voice calls (the caller's position shown with distance and bearing, ours sent from the APRS position); APRS position, status and messages on FM (Bell 202 AFSK) and positions over DMR to an APRS gateway ID; KISS TNC on USB | NMEA from the radio's GPS receiver, ETSI UDT location reports, APRS receive and iGate on radios that can sample received audio |
-| Signaling | call alert, radio check and emergency, each in the Motorola and ETSI forms; talker alias in all four ETSI formats | DTMF and 5-tone on FM |
-| Privacy and encryption | Motorola Basic Privacy, Anytone 16-bit Basic Privacy; AES-256 voice per the DMR Association interoperability profile ([no radio checks recorded yet](docs/feature-matrix.md#checked-on-each-radio)) | ARC4 per the DMR Association interoperability profile; AES-256 voice to radios of other makes confirmed on every radio |
-| Programming | The Codeplug Editor on the web site: every RadioFoundry radio over USB or the programming cable, CSV and qdmr YAML import and export, DMR ID database and contacts from RadioID.net. qdmr, over its open-firmware codeplug protocol | an open, published native codeplug format with its own qdmr driver |
-| Hotspot and network | MMDVM modem protocol (MMDVMHost, Pi-Star, WPSD and the networks behind them); IP over DMR with the radio as a USB network adapter (confirmed data, SAP 3 compressed UDP headers, control station mode for dispatch software); HTTP status, Hamlib rigctld, KISS over TCP, APRS-IS, mDNS, TFTP and SNMPv2c on the USB link; two radios as one full duplex repeater (experimental, build switch; each half passes on air, one pair checked on the bench) | the split duplex host side (`tools/split_duplex_host.py` is a test host) |
-| Audio to a computer | | USRP over UDP (AllStarLink, DVSwitch), USB sound card with serial-line PTT ([usb-audio](docs/spec/usb-audio.md)) |
-
-"Supported now" means built and passing its tests; [Radios and status](#radios-and-status) says what is checked on air.
-Every format is specified in [docs/spec](docs/spec), so other projects can implement the same thing.
-
-## The AMBE codec
-
-DMR voice needs DVSI's proprietary AMBE+2 vocoder. RadioFoundry never ships it, in this repository or in any binary.
-
-Each radio runs the codec from its own stock firmware. [rfoundry](tools/rfoundry/README.md) takes it from the stock
-firmware file you downloaded, on your machine, checks that file by SHA-256 and writes the codec with RadioFoundry. If the radio
-already holds the right codec, it writes only RadioFoundry's own sectors. Without a codec the firmware runs FM only. Details
-and supported stock files: [the codec](docs/dev/codec.md).
-
-## Building
-
-You need make, Python 3.11 or later, and `arm-none-eabi-gcc` (STM32F405 radios) or a `csky-elf` GCC (HR_C7000
-radios).
-
-```
-tools/boards.py list        # the board ids
-make BOARD=dm1701           # one board's image; there is no default board
-make -C tests/host          # host tests
-tools/ci.sh                 # everything a pull request must pass
-```
-
-Toolchains, make targets and each radio's flashing route: [building](docs/dev/building.md).
-
-## Documentation
-
-| | |
-|---|---|
-| [User manual](docs/user/README.md) | Installing, keys and screens, FM, DMR, messages, hotspot, settings, troubleshooting (also a PDF in each release) |
-| [Developer docs](docs/dev/README.md) | Architecture, building, adding a radio, testing, the debug link, CPS, the codec, contributing, releases |
-| [Specs](docs/spec/README.md), [UX](docs/ux/), [Testing](docs/testing/README.md) | Behavior, hardware and protocols; UI design; test procedures. Everything: [docs/README.md](docs/README.md) |
-
-## How it's tested
-
-| Level | What it does |
-|---|---|
-| Unit | Single pieces (error correction, encoders, the settings format) against answers from the standards or real radios |
-| Software in the loop | The real firmware code, built for the host, runs whole features (calls, messages, codeplug writes) against simulated chips |
-| UI simulator | Draws the real screens at every display size, walks the menus with scripted keys, and renders every screenshot here |
-| Hardware in the loop | The same kind of scripts against a radio on USB over the [debug link](docs/spec/debuglink.md), with an SDR bench as the other station ([tests/hil](tests/hil/README.md)) |
-
-`tools/ci.sh` builds every radio with each feature switch on and off, checks that every image fits, and runs the
-license and clean-room checks. CI runs the host tests (also under ASan and UBSan) and every default build on each
-push, and the full matrix nightly ([CI](docs/dev/ci.md), [testing](docs/dev/testing.md)).
-
-## FAQ
-
-**Why allow commercial use?**
-
-Why not? Commercial use is the reason we can buy $40 DMR radios. If everything DMR were ham-only, we would still be
-paying $500 for a decent radio. Nobody "loses" here, because the project authors aren't trying to make any money off
-of this. If someone can figure out a way to use it in their product and make money, great! We're not in the business
-of selling DMR firmware, we just want everyone to have access to a decent one.
-
-**Why reinvent the wheel?**
-
-RadioFoundry covers most of these radios with one core under a license that lets anyone use it, so work on one radio
-helps every other.
-
-**Why another radio firmware?**
-
-DMR has features that cheaper radios almost never implement: data, location, emergency, roaming, IP. They are
-useful in commercial service and to hams alike.
-
-**How can I help?**
-
-Any way you can:
-
-- **Test and report.** Run RadioFoundry on your radio and [report what breaks](https://github.com/radiofoundry/radiofoundry/issues/new?template=bug_report.yml). If the radio restarted,
-  include the crash log from **Settings > Advanced > Crash log** ([settings](docs/user/17-settings.md#crash-log)).
-- **Ask.** [Request a feature](https://github.com/radiofoundry/radiofoundry/issues/new?template=feature_request.yml) or [a radio](https://github.com/radiofoundry/radiofoundry/issues/new?template=radio_request.yml) you'd like supported.
-- **Contribute.** Send pull requests for code or docs ([contributing](docs/dev/contributing.md)).
-- **Donate or lend a radio.** This helps the most, especially older models that are hard to find now, because every
-  port needs the hardware on the bench.
-
-**Can I use RadioFoundry in my own project?**
-
-Yes, including commercial and closed-source products. The license has one condition: keep our copyright and
-license notices in the code you copy and with the firmware you ship. We also ask that you give your project its
-own name. If you're adding a feature, we'd be glad to have it here, credited to you, on every radio whose
-hardware can run it: start a [discussion](https://github.com/radiofoundry/radiofoundry/discussions) or send a pull
-request. Details: [using RadioFoundry in your project](FORKING.md).
-
-**Was this project AI-generated?**
-
-No. This project is the result of thousands of hours of combined human effort from several contributors, spent on
-radio teardowns, reverse engineering, software architecture, and testing. AI was used as a pair programmer to speed up
-support for additional radios and to make the project's ambitious scope possible and sustainable.
-
-## Clean room and licensing
-
-RadioFoundry is MIT licensed ([LICENSE](LICENSE)) and a clean-room project: code is written from prose specs, datasheets and
-public standards, independent of earlier radio firmwares. No GPL code, no non-commercial code, no vendor SDKs. The
-rules and checks: [docs/CLEANROOM.md](docs/CLEANROOM.md). Third-party code in `third_party/` (FreeRTOS, TinyUSB, ST's
-HAL and CMSIS) keeps its own permissive license ([LICENSES/](LICENSES/)). So do the few files in the tree ported from
-permissively licensed code, each under its original notice: the full-rate voice decoder's dequantizer and tables come
-from mbelib (ISC). One file is under a stricter license: the SCT3258 boot block
-([drivers/modem/sct/sct3258_boot.c](drivers/modem/sct/sct3258_boot.c), BSD-3-Clause-Attribution): every copy, source
-or binary, carries its notice and acknowledgment. To build on RadioFoundry in
-another project: [using RadioFoundry in your project](FORKING.md).
-
-## Acknowledgements
-
-RadioFoundry builds on years of community work that opened these radios up. None of that code is in RadioFoundry (see above), but
-the reverse engineering and documentation behind it made this project possible. Thanks to:
-
-- Travis Goodspeed KK4VCZ and the md380tools contributors, for the first open work on the MD-380 family.
-- Warren Merkel KD4Z, for md380tools-vm and for support of the open DMR software development community.
-- Roger Clark VK3KYY, Kai Ludwig DG4KLU, Daniel Caujolle-Bert F1RMB and the OpenGD77 contributors, for open
-  firmware on the GD-77, MD-UV380, DM-1701, MD-9600 and others.
-- The OpenRTX team, for their hardware documentation.
-- The OpenDM32 project, for its DM-32UV research.
-- Jonathan Naylor G4KLX and the MMDVM and MMDVMHost contributors, for open hotspots and repeaters.
-- Cort Buffington N0MJS and the HBlink contributors, for open DMR networking.
-- Hannes Matuschek DM3MAT and the qdmr contributors, for qdmr, which RadioFoundry radios work with.
-
-And to the author of mbelib, whose ISC-licensed decoder the full-rate voice decoder's dequantizer is ported from.
-
-## Contributing
-
-Issues and pull requests are welcome. Read [docs/CLEANROOM.md](docs/CLEANROOM.md) first, keep radio-specific code out
-of `core/`, put anything that costs flash behind a `CONFIG_` switch, and make sure `tools/ci.sh` passes. Details:
-[contributing](docs/dev/contributing.md). Building something on RadioFoundry in your own project? Read
-[FORKING.md](FORKING.md): what the license asks, and why we'd rather have your feature here.
-
-## Layout
-
-| Path | What |
-|---|---|
-| `core/` | Radio-independent code: DMR stack (`core/dmr`), radio state machine (`core/radio`), UI (`core/ui`), hotspot, host link, codeplug, settings, CPS, debug link |
-| `hal/` | Interfaces the core uses (modem, RF, audio, codec, flash, display, input), and the `board_t` descriptor |
-| `drivers/` | Chip drivers shared across radios |
-| `platform/` | Per-SoC startup, clocks, interrupts and RTOS glue (`stm32f4`, `hrc7000`) |
-| `boards/` | One directory per radio: board descriptor, pins, feature defaults, linker script, codec hosting |
-| `boot/` | BL2s in front of the application, for radios whose loader starts it directly (`boot/db25d`, `boot/gd88`, `boot/gd88b`; the common part in `boot/hrc7000`) |
-| `config/` | Build-time feature switches |
-| `third_party/` | Permissively licensed upstream code, as submodules (FreeRTOS, ST HAL and CMSIS, TinyUSB) |
-| `tools/` | Flashing (`rfoundry`), release packaging, codec merge, CPS client, debug link client (`rfoundry_debug.py`), CI, SDR bench tools |
-| `tests/host/` | Unit and SIL tests, the UI simulator (`tests/host/sim`) |
-| `tests/hil/` | HIL tests: pytest against a radio and the SDR bench |
-| `docs/spec/` | Behavior, hardware facts and protocols; `gotchas.md` indexes past bugs, one page per subsystem in `gotchas/` |
-| `docs/ux/` | UI principles, flows, the screenshot gallery |
-| `docs/user/`, `docs/dev/`, `docs/testing/` | User manual (built to PDF on release tags), developer documentation, test procedures |
+</details>
