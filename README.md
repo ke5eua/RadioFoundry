@@ -4,25 +4,26 @@
 
 Maintained by Michael D. Hopwood Jr. (KE5EUA). This fork builds on [RadioFoundry](https://github.com/RadioFoundry/RadioFoundry), retains its original authorship and MIT firmware license, and adds the KE5EUA feature set. The CPS has its own GPL-3.0-or-later license and third-party notices.
 
-[Releases](https://github.com/ke5eua/RadioFoundry/releases) · [Features](#firmware-feature-matrix) · [CPS](#desktop-cps-v0411) · [Building](#build-both-radios) · [User manual](docs/user/README.md)
+[Releases](https://github.com/ke5eua/RadioFoundry/releases) · [Features](#firmware-feature-matrix) · [CPS](#desktop-cps-v0412) · [Building](#build-both-radios) · [User manual](docs/user/README.md)
 
-**Release source:** [`ke5eua/repeater-acars-speaker`](https://github.com/ke5eua/RadioFoundry/tree/ke5eua/repeater-acars-speaker) · [December 28, 2026 release](https://github.com/ke5eua/RadioFoundry/releases/tag/ke5eua-2026.12.28-cps-0.4.11). The firmware and CPS described below are from this feature branch, not the upstream-compatible `main` branch.
+**Release source:** [`ke5eua/repeater-acars-speaker`](https://github.com/ke5eua/RadioFoundry/tree/ke5eua/repeater-acars-speaker) · [December 28, 2026 release](https://github.com/ke5eua/RadioFoundry/releases/tag/ke5eua-2026.12.28-cps-0.4.12). The firmware and CPS described below are from this feature branch, not the upstream-compatible `main` branch.
 
-## Latest release — December 28, 2026
+## MDC-1200 and POCSAG release — December 28, 2026
 
-- **Firmware revision:** [`efb41739`](https://github.com/ke5eua/RadioFoundry/commit/efb41739cf653b7fd5cefd37a57b1be08dc41b98) for both targets; upstream through `9794462d` (20 commits, including DMR, NXDN, APRS compatibility and flash fixes).
-- **Desktop CPS:** v0.4.11 for both models; matched native offline settings and codeplug mode layouts.
-- **Release tag:** `ke5eua-2026.12.28-cps-0.4.11`. This tag pins the actual firmware source, independent of later source and documentation updates. Both branches include upstream commit `9794462d`. This release fixes ACARS feature reporting, supports both APRS record formats in CPS and retains all custom settings. The upstream-compatible main branch does not receive the custom firmware changes.
+- **Firmware revision:** [`6f3eb19b`](https://github.com/ke5eua/RadioFoundry/commit/6f3eb19b0f4148bb2416dde05484d456b9d272d9) for both radios.
+- **Desktop CPS:** v0.4.12, with matching offline native settings and firmware manifest validation.
+- **Release tag:** `ke5eua-2026.12.28-cps-0.4.12`. The tag pins the compiled firmware source, independently of this documentation update.
+- Adds experimental MDC-1200 FM PTT ID encoding/decoding and receive-only POCSAG paging. All prior resolved firmware switches are preserved, with only these two added.
 
 | Download | Format |
 |---|---|
-| [DB25-D + DM-32UV firmware](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.11/KE5EUA-RadioFoundry-Sync-Firmware-efb41739.zip) | ZIP: both BINs, matching JSON manifests, configuration, source patch and checksums |
-| [Linux x86_64 CPS](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.11/KE5EUA-RadioFoundry-CPS-v0.4.11-x86_64.AppImage) | AppImage |
-| [Ubuntu / Zorin / Debian CPS](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.11/ke5eua-radiofoundry-cps_0.4.11_all.deb) | DEB |
-| [Fedora / RPM Linux CPS](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.11/ke5eua-radiofoundry-cps-0.4.11-1.noarch.rpm) | RPM |
-| [Windows x64 CPS](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.11/KE5EUA-RadioFoundry-CPS-v0.4.11-Windows-x64.zip) | Portable ZIP |
-| [CPS source](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.11/KE5EUA-RadioFoundry-CPS-v0.4.11-Source.zip) | ZIP |
-| [SHA-256 checksums](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.11/KE5EUA-RadioFoundry-efb41739-CPS-0.4.11-SHA256SUMS.txt) | TXT |
+| [DB25-D + DM-32UV firmware](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/KE5EUA-RadioFoundry-MDC-POCSAG-6f3eb19b-Firmware.zip) | ZIP: both BINs, matching JSON, resolved configurations, source patch, test report and checksums |
+| [Linux x86_64 CPS](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/KE5EUA-RadioFoundry-CPS-v0.4.12-x86_64.AppImage) | AppImage |
+| [Ubuntu / Zorin / Debian CPS](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/ke5eua-radiofoundry-cps_0.4.12_all.deb) | DEB |
+| [CPS source](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/KE5EUA-RadioFoundry-CPS-v0.4.12-Source.zip) | ZIP |
+| [SHA-256 checksums](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/KE5EUA-RadioFoundry-6f3eb19b-CPS-0.4.12-SHA256SUMS.txt) | TXT |
+
+Windows and RPM binaries were not built for v0.4.12; the [previous v0.4.11 release](https://github.com/ke5eua/RadioFoundry/releases/tag/ke5eua-2026.12.28-cps-0.4.11) remains available. Use the matching CPS for the new native settings.
 
 ## Supported radios
 
@@ -91,6 +92,22 @@ The following captures are rendered by the native firmware UI simulator using th
 [Browse the complete firmware simulator gallery](docs/ux/ke5eua/firmware-d93cde0d/), including the D-STAR heard-caller screen, GMRS list and additional repeater detail views.
 
 
+### New in 6f3eb19b: MDC-1200 and POCSAG
+
+Actual firmware simulator captures with synthetic received IDs and pager text; no physical RF reception was performed.
+
+| DB25-D — MDC-1200 caller history | DM-32UV — MDC-1200 caller history |
+|---|---|
+| <img src="docs/ux/ke5eua/firmware-6f3eb19b/db25d-mdc.png" width="320" alt="MDC-1200 single-packet caller history on DB25-D"> | <img src="docs/ux/ke5eua/firmware-6f3eb19b/dm32-mdc.png" width="240" alt="MDC-1200 single-packet caller history on DM-32UV"> |
+
+| DB25-D — POCSAG inbox | DM-32UV — POCSAG inbox |
+|---|---|
+| <img src="docs/ux/ke5eua/firmware-6f3eb19b/db25d-pocsag.png" width="320" alt="POCSAG baud rate and capcode settings with synthetic pager inbox"> | <img src="docs/ux/ke5eua/firmware-6f3eb19b/dm32-pocsag.png" width="240" alt="POCSAG pager inbox on DM-32UV"> |
+
+| DB25-D — decoded page | DM-32UV — decoded page |
+|---|---|
+| <img src="docs/ux/ke5eua/firmware-6f3eb19b/db25d-pocsag-message.png" width="320" alt="Synthetic pager message and capcode on DB25-D"> | <img src="docs/ux/ke5eua/firmware-6f3eb19b/dm32-pocsag-message.png" width="240" alt="Synthetic pager message and capcode on DM-32UV"> |
+
 ## Highlights
 
 | Feature | DB25-D | DM-32UV |
@@ -101,6 +118,8 @@ The following captures are rendered by the native firmware UI simulator using th
 | Exclusive speaker selection | Enabled | Not enabled |
 | AM airband receive, experimental ACARS receive, broadcast FM | Not enabled | Enabled |
 | Split duplex hotspot | Disabled | Enabled |
+| MDC-1200 FM PTT ID encode/decode (experimental) | Enabled | Enabled |
+| POCSAG paging receive (experimental) | Enabled | Enabled |
 | Offline native CPS settings | Enabled | Enabled |
 | Metric / US customary measurements | Enabled | Enabled |
 | English user interface | Enabled | Enabled |
@@ -111,14 +130,14 @@ D-STAR and experimental ACARS are compiled and host-tested; physical RF performa
 
 ## Firmware feature matrix
 
-Every resolved build switch in the released `efb41739` BIN/JSON pairs is listed below; the firmware ZIP includes the complete resolved configurations. Manifest `features` lists enabled switches; `off` excludes board-unsupported and not-yet-written features, following upstream convention. **On** means compiled in, **Off** means disabled or unsupported for that image. These are compile-time flags, not necessarily individually exposed user settings, and not proof of physical RF validation.
+Every resolved build switch in the `6f3eb19b` BIN/JSON pairs is listed below. **On** means compiled in; **Off** means disabled or unsupported. These compile-time flags are not individually exposed user settings or proof of physical RF validation.
 
 | Target | Enabled | Disabled |
 |---|---:|---:|
-| DB25-D / PRO | 83 | 32 |
-| DM-32UV | 88 | 27 |
+| DB25-D / PRO | 85 | 32 |
+| DM-32UV | 90 | 27 |
 
-The obsolete `CJK_GLYPHS` switch was removed upstream; all language switches, including Chinese and Spanish, remain off. M17 has no enabled feature flag in either released manifest. All resolved enabled feature flags match the previous v0.4.10 release.
+All earlier resolved switches are unchanged except for enabling MDC1200 and POCSAG. Spanish and every other translation remain off.
 
 | Build switch | DB25-D | DM-32UV |
 |---|---|---|
@@ -195,6 +214,7 @@ The obsolete `CJK_GLYPHS` switch was removed upstream; all language switches, in
 | `LANG_IT` | Off | Off |
 | `LANG_PT` | Off | Off |
 | `LANG_ZH` | Off | Off |
+| `MDC1200` | On | On |
 | `MDNS` | On | On |
 | `NAND_STORAGE` | On | Off |
 | `NET_APRSIS` | On | On |
@@ -210,6 +230,7 @@ The obsolete `CJK_GLYPHS` switch was removed upstream; all language switches, in
 | `P25` | On | On |
 | `P25_PHASE2` | On | On |
 | `P25_TRUNK` | On | On |
+| `POCSAG` | On | On |
 | `REF_TRIM` | On | On |
 | `REPEATER_LIST` | On | On |
 | `RX_EXT` | On | On |
@@ -238,14 +259,13 @@ The obsolete `CJK_GLYPHS` switch was removed upstream; all language switches, in
 | `ZONE_EDIT` | On | On |
 | `ZONE_SHARE` | On | On |
 
-
-## Desktop CPS v0.4.11
+## Desktop CPS v0.4.12
 
 The native Qt desktop editor supports both radios through a USB serial programming cable. Its web-editor-inspired workspace has remembered light/dark appearance, searchable editable tables, mode filters, channel/zone/contact/RX group/DTMF/APRS/DMR ID editing, CSV and qdmr imports and exports, presets, undo/redo, repeater import, nearby lists and satellite TLE profiles. The integrated flasher supports model-specific installation, update and recovery with manifest and identity checks.
 
 ### APRS compatibility and ACARS detection
 
-CPS v0.4.11 reads the older and current APRS record formats; it converts changed APRS records for older firmware before writing. The DM-32UV advertises the canonical `ACARS` feature switch, and the web updater recognizes the older `ACARS_RX` report. ACARS remains experimental receive-only; it is not enabled on DB25-D.
+CPS v0.4.12 reads the older and current APRS record formats; it converts changed APRS records for older firmware before writing. The DM-32UV advertises the canonical `ACARS` feature switch, and the web updater recognizes the older `ACARS_RX` report. ACARS remains experimental receive-only; it is not enabled on DB25-D.
 
 ### Measurement units
 
@@ -257,7 +277,7 @@ Choose **Metric** (default) or **US customary** from the CPS header. Repeater di
 
 ### HAM and GMRS repeater imports
 
-CPS v0.4.11 imports Google Earth KML (including RepeaterBook HAM and myGMRS exports), normalizes frequency, offset, tone, callsign and coordinates, skips unlisted tones, and filters invalid records. HAM and GMRS are separate views, with a combined mode for writing the shared nearby-repeater directory. Choose supported entries, preview the conversion, and upload with backup and readback. Codeplug import creates separate HAM/GMRS zones; eligible GMRS repeater pairs can be transmitted on with the updated firmware and CPS. Known standard GMRS repeater pairs (+5 MHz) are eligible for transmit where the radio permits it; unknown inputs and off-air entries remain receive-only. HAM and GMRS uploads preserve the other service, enforce combined capacity, and skip unlisted tones. Reimport earlier GMRS codeplug entries if they were saved as receive-only. Use only authorized equipment and operation; GMRS equipment certification is not established.
+CPS v0.4.12 imports Google Earth KML (including RepeaterBook HAM and myGMRS exports), normalizes frequency, offset, tone, callsign and coordinates, skips unlisted tones, and filters invalid records. HAM and GMRS are separate views, with a combined mode for writing the shared nearby-repeater directory. Choose supported entries, preview the conversion, and upload with backup and readback. Codeplug import creates separate HAM/GMRS zones; eligible GMRS repeater pairs can be transmitted on with the updated firmware and CPS. Known standard GMRS repeater pairs (+5 MHz) are eligible for transmit where the radio permits it; unknown inputs and off-air entries remain receive-only. HAM and GMRS uploads preserve the other service, enforce combined capacity, and skip unlisted tones. Reimport earlier GMRS codeplug entries if they were saved as receive-only. Use only authorized equipment and operation; GMRS equipment certification is not established.
 
 Actual v0.4.10 screenshots below use synthetic KML test data:
 
@@ -267,7 +287,7 @@ Actual v0.4.10 screenshots below use synthetic KML test data:
 
 ![Combined repeater upload](docs/ux/ke5eua/cps-v0.4.10/repeaters-combined.png)
 
-### CPS screenshots — v0.4.10 (layout unchanged in v0.4.11)
+### CPS screenshots — historical v0.4.10 gallery
 
 Current desktop captures show the actual CPS running locally. Codeplug records, offline settings profiles and satellite orbital elements are illustrative fixtures; no connected radio was read, changed or flashed. The firmware verification screens use the actual released BIN and JSON files and show local validation only.
 
@@ -305,52 +325,49 @@ The DM-1701 is supported by the CPS flasher only. No DM-1701 firmware is include
 
 [Browse the complete CPS v0.4.10 screenshot gallery](docs/ux/ke5eua/cps-v0.4.10/). Historical screenshots are retained in the older version folders.
 
+### MDC-1200 and pager settings in CPS v0.4.12
+
+Read a fresh native settings profile from either updated radio. The MDC unit ID, RX decode toggle, and PTT send position are editable offline, together with pager baud and capcode settings.
+
+![Actual CPS v0.4.12 native MDC settings using a simulated profile](docs/ux/ke5eua/cps-v0.4.12/MDC-1200-native-settings-simulated.png)
+
 ### Offline radio settings
 
 Both release images advertise `CPS_SETTINGS`. Read the settings profile once from an unlocked radio, save it, edit the typed values offline, and reconnect the same radio and firmware to explicitly write changes. The CPS checks the model, UID, revision and original values; it verifies writes and persistence status. Writes are sequential, not atomic: reread before retrying a failed write. Read a new profile after upgrading firmware and reread the codeplug after changing native settings.
 
-The editor covers ordinary editable native Settings menu rows (72 descriptors in the host fixture, including unavailable rows; per-model lists differ). It does **not** yet cover every specialized screen: privacy credentials/type, fixed coordinates, signal-tone steps, roaming tools, VFO and advanced APRS fields beyond the codeplug editor require dedicated workflows. Hidden calibration, resets, diagnostics and compile-time switches are not ordinary settings. No live screen mirroring or remote-key editor is exposed.
+The editor covers ordinary editable native Settings menu rows (77 descriptors in the host fixture, including unavailable rows; per-model lists differ). It does **not** yet cover every specialized screen: privacy credentials/type, fixed coordinates, signal-tone steps, roaming tools, VFO and advanced APRS fields beyond the codeplug editor require dedicated workflows. Hidden calibration, resets, diagnostics and compile-time switches are not ordinary settings. No live screen mirroring or remote-key editor is exposed.
 
 ### Installation
 
-- Linux x86_64: `chmod +x KE5EUA-RadioFoundry-CPS-v0.4.11-x86_64.AppImage` then run it; use `--appimage-extract-and-run` if FUSE is unavailable.
-- Ubuntu/Zorin/Debian: `sudo apt install ./ke5eua-radiofoundry-cps_0.4.11_all.deb`.
-- Fedora/RPM: `sudo dnf install ./ke5eua-radiofoundry-cps-0.4.11-1.noarch.rpm`.
-- Windows x64: extract the portable ZIP and start the included launcher.
+- Linux x86_64: `chmod +x KE5EUA-RadioFoundry-CPS-v0.4.12-x86_64.AppImage` then run it; use `--appimage-extract-and-run` if FUSE is unavailable.
+- Ubuntu/Zorin/Debian: `sudo apt install ./ke5eua-radiofoundry-cps_0.4.12_all.deb`.
+- Windows and RPM: no v0.4.12 binary packages yet; source is included.
 
 Use the matched BIN and JSON for the exact radio model. Verify the published SHA-256 sums, back up the codeplug, preserve the appropriate stock codec, use stable power and have a known-good recovery path. The proprietary codec is **not included**.
 
 ## Validation and build results
 
-| Target | Image size | Flash change vs v0.4.10 | Required stack reserve |
-|---|---:|---:|---:|
-| DB25-D / PRO (install image) | 838,996 bytes | −1,348 bytes | 128 bytes met |
-| DM-32UV (application image) | 860,920 bytes | −1,852 bytes | 128 bytes met |
+| Target | Application bytes | Distributed BIN bytes | Application flash free | Static RAM free |
+|---|---:|---:|---:|---:|
+| DB25-D / PRO | 842,048 | 846,144 (install) | 54,976 | 42,784 |
+| DM-32UV | 868,024 | 868,024 | 33,096 | 14,608 |
 
-Both firmware builds and stack checks passed with C-SKY GCC 15.2.0. The minimum excess above the required 128-byte stack reserve is 0 bytes on both targets. The feature settings match v0.4.10. Targeted D-STAR, ACARS, APRS, DMR, NXDN, NAND, repeater, speaker, native settings and codeplug regressions passed. Both actual BIN/JSON pairs passed CPS manifest/model validation and wrong-model rejection. The ACARS catalog test and previously failing web flasher regression tests pass. See the [release test report](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.11/KE5EUA-RadioFoundry-efb41739-CPS-0.4.11-TEST-RESULTS.txt) for package and regression validation.
+Both firmware builds and stack checks passed with C-SKY GCC 15.2.0, LTO disabled. Both meet the required 128-byte stack reserve, with zero excess beyond that reserve at the limiting task. No final compiler warnings were reported. The host regression suite included D-STAR (125 checks), ACARS (184), the combined APRS/ACARS/POCSAG/MDC path (911), settings, UI flow and independent MDC wire/PCM tests. CPS v0.4.12 passed 193 automated tests including the C descriptor shim, matching manifests and wrong-model rejection. See TEST-RESULTS.txt within the firmware ZIP.
 
-The previous GMRS fix was confirmed on a physical DM-32UV by the maintainer. This new firmware has not been verified on physical hardware. Windows GUI execution, Fedora installation and native FUSE execution have not been verified. Full upstream CI is not claimed.
+Physical RF reception, transmit timing/deviation and on-air interoperability are unverified. The screenshots show host simulator and desktop fixture data only. Full upstream CI and physical radio writes are not claimed.
 
+## Using MDC-1200 and POCSAG
 
-## Development feature branch: MDC-1200 and POCSAG
-
-The unreleased feature branch adds experimental single-packet MDC-1200 PTT
-ID transmit (beginning/end/both) and receive with a four-entry caller history,
-and receive-only POCSAG decode. Both modes are optional build switches;
-enable `CONFIG_MDC1200=y CONFIG_POCSAG=y` in the two build configurations.
-MDC transmission is disabled by default and requires a nonzero unit ID plus
-an explicit send position. The CPS Native settings descriptors expose the
-MDC unit ID, receive toggle, and send position, as well as pager baud/capcode.
-See [MDC-1200](docs/spec/mdc1200.md) and [POCSAG](docs/spec/pocsag.md).
-Hardware RF tests are outstanding. The release links and feature matrix
-above still describe the last published release.
+- **MDC-1200:** configure the unit ID (nonzero for TX), decode toggle and PTT send position (beginning, end, both or off) in native settings. TX defaults off and the normal FM PTT transmit checks still apply. Tools > MDC-1200 IDs shows the four latest valid single-packet IDs in volatile history. Double-packet commands, emergency signaling and selective-call control are not implemented.
+- **POCSAG:** use Tools > POCSAG RX on an FM receive-only channel. Select 512, 1200 or 2400 bit/s and a capcode filter (all addresses by default). The four-message volatile inbox supports numeric and 7-bit text; leaving the tool stops reception. No paging TX is implemented.
+- Both are experimental. See [MDC-1200](docs/spec/mdc1200.md) and [POCSAG](docs/spec/pocsag.md) for implementation details and test limitations.
 
 ## Build both radios
 
 Requires C-SKY GCC 15.2.0, Python and GNU Make, plus initialized submodules. See [toolchain setup](docs/dev/building.md). To reproduce the release configuration, check out the published tag and use the resolved per-model configuration text from the release ZIP; prefix each switch with `CONFIG_`. The released build used `LTO=0`.
 
 ```sh
-git clone --branch ke5eua-2026.12.28-cps-0.4.11 https://github.com/ke5eua/RadioFoundry.git
+git clone --branch ke5eua-2026.12.28-cps-0.4.12 https://github.com/ke5eua/RadioFoundry.git
 cd RadioFoundry
 git submodule update --init --recursive
 # Set RELEASE_DIR to the extracted firmware ZIP directory (absolute path).
@@ -358,7 +375,7 @@ for board in db25d dm32; do
     mapfile -t flags < <(sed 's/^/CONFIG_/' "$RELEASE_DIR/$board-config.txt")
     make BOARD="$board" LTO=0 -j4 "${flags[@]}" all stack-check
 done
-make -C tests/host run-dstar run-radiofoundry-port
+make -C tests/host run-dstar run-radiofoundry-port run-pocsag run-mdc run-mdc-integration
 ```
 
 The configuration reproduces the enabled/disabled choices, not necessarily byte-identical binaries (build timestamps and toolchain environment also matter). Firmware is provided under [MIT](LICENSE); see [AUTHORS](AUTHORS), [CONTRIBUTORS](CONTRIBUTORS) and [LICENSES](LICENSES).
