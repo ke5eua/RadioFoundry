@@ -7,11 +7,19 @@ Maintained by Michael D. Hopwood Jr. (KE5EUA), based on the open-source
 [RadioFoundry project](https://github.com/RadioFoundry/RadioFoundry).
 
 **[Development source on main](https://github.com/ke5eua/RadioFoundry/tree/main)** · **[Download latest release](https://github.com/ke5eua/RadioFoundry/releases/tag/ke5eua-2026.12.28-cps-0.4.12)**
- · [Features](#capabilities-by-radio) · [Screenshots](#screenshots) · [CPS](#desktop-cps-v0412)
+ · [Video](#promotional-video) · [Features](#capabilities-by-radio) · [Screenshots](#screenshots) · [CPS](#desktop-cps-v0412)
  · [Installation](#installation) · [Building](#build-both-radios)
 
 <a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/db25d-green.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/db25d-green.png" width="320" alt="Radioddity DB25-D / PRO — Night Shift Green"></a>
 <a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/dm32-green.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/dm32-green.png" width="240" alt="Baofeng DM-32UV — Night Shift Green"></a>
+
+## Promotional video
+
+<a href="https://github.com/ke5eua/RadioFoundry/blob/main/docs/ux/ke5eua/promo/KE5EUA-RadioFoundry-Promo.mp4"><img src="https://github.com/ke5eua/RadioFoundry/raw/main/docs/ux/ke5eua/promo/KE5EUA-RadioFoundry-Promo.jpg" width="960" alt="Watch the KE5EUA RadioFoundry promotional video"></a>
+
+A 45-second overview of the DB25-D / PRO and DM-32UV firmware and desktop CPS, using simulator and CPS captures.
+
+[Watch or download the MP4 (1080p)](https://github.com/ke5eua/RadioFoundry/raw/main/docs/ux/ke5eua/promo/KE5EUA-RadioFoundry-Promo.mp4)
 
 ## Supported radios
 
