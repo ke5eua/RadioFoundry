@@ -24,7 +24,8 @@ export const PRESET_SINCE = 1794924691;
 const TEST_GROUP = "Bench";
 const testSwitches = (features) => new Set(features.filter((f) => f.group === TEST_GROUP).map((f) => f.name));
 
-const split = (s) => String(s || "").split(",").filter(Boolean);
+// Earlier KE5EUA builds named the ACARS switch ACARS_RX in VERSION.
+const split = (s) => [...new Set(String(s || "").split(",").filter(Boolean).map((n) => n === "ACARS_RX" ? "ACARS" : n))];
 const sameCommit = (e, git) => !!git && !!e.git && (e.git.startsWith(git) || git.startsWith(e.git));
 const commitOf = (probe) => String(probe.git || "").replace(/-dirty$/, "");
 

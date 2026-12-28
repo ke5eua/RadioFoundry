@@ -75,7 +75,7 @@ static const char features[] =
 	"REPEATER_LIST,"
 #endif
 #if CONFIG_ACARS
-	"ACARS_RX,"
+	"ACARS,"
 #endif
 #if CONFIG_APRS
 	"APRS,"
