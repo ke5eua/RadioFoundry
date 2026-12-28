@@ -64,6 +64,8 @@
 //   timeout             the TX timeout cuts the transmission off while PTT is still held (shows the timeout deny)
 //   unlocked:on|off     the receiver's synthesizer can't lock on the frequency (view.rx_unlocked); PTT is refused
 //   offband:on|off      the receive frequency is outside the radio's bands (view.rx_off_band); PTT is refused
+//   tscc                a trunked site's control channel is on the frequency (dmr_call_view_t.tscc): PTT on a
+//                       DMR channel is refused with TXDENY_TRUNKED_SITE, until the next reset
 //   pttlocked:on|off    turns Settings > Key lock > PTT when locked on or off
 //   autolock:<s>        Settings > Keys > Auto lock: s seconds, 0 off
 //   battery:<pct>       the battery reads pct; offfailed: auto power off couldn't switch off
@@ -996,6 +998,7 @@ bool codeplug_tag_copy(uint16_t from, uint16_t to, const channel_t *ch)
 	return true;
 }
 
+static bool sim_tscc;		// below: the "tscc" token
 #if CONFIG_P25
 static bool p25_radio;		// below: the "p25" token
 // A stored P25 channel's block (p25_codeplug.c): the defaults (NAC 293, normal squelch)
@@ -1533,6 +1536,8 @@ static bool t3_tagged;
 int ui_svc_t3_channel(uint16_t num, const channel_t *ch, bool *usable)
 {
 	(void)ch;
+	if (worst && num > 984)
+		num -= 984;	// the worst-case codeplug numbers the same positions from 985
 	if (!t3_tagged || (num != 3 && num != 5))
 		return -1;
 	if (usable != NULL)
@@ -1999,6 +2004,12 @@ static void ptt(bool down)
 			return;
 		}
 #endif
+		if (view.ch.mode == RADIO_MODE_DMR && sim_tscc) {
+			view.state = RS_TX_DENIED;	// as the DMR stack: a conventional channel on a trunked site's carrier
+			view.tx_deny = TXDENY_TRUNKED_SITE;
+			changed();
+			return;
+		}
 		view.state = RS_TX;
 		view.tx_elapsed_ms = 0;
 		if (view.scan != 3)
@@ -2417,6 +2428,12 @@ bool ui_svc_talk_to(uint32_t id, bool private_call, uint8_t life)
 	view.dmr.reply_active = false;
 	reply_until = 0;
 	default_target();
+#if CONFIG_DMR_TRUNK
+	// As the radio core: a talkgroup picked or the pick cleared on a trunked channel registers again with it
+	// (dmr-trunking.md 11); a private target leaves the registration alone
+	if (view.t3.on && view.t3.reg == T3_REG_OK && (life == UI_TALK_DEFAULT || !private_call))
+		view.t3.reg = T3_REG_NEEDED;
+#endif
 	changed();
 	return true;
 }
@@ -3514,6 +3531,7 @@ void sim_reset(const sim_geom_t *g, sim_map_t map)
 #if CONFIG_YSF
 	sim_no_ysf_call = false;
 #endif
+	sim_tscc = false;
 #if CONFIG_YSF
 	memset(&sim_wx, 0, sizeof sim_wx);
 	sim_wx.asked_cmd = YSF_WX_NONE;
@@ -3571,6 +3589,7 @@ void sim_reset(const sim_geom_t *g, sim_map_t map)
 	for (uint8_t k = UI_SET_KEY_FIRST; k <= UI_SET_KEY_LAST; k++)
 		ui_svc_setting_set(k, 0);	// the side keys as the board has them
 	ui_svc_setting_set(UI_SET_AUTO_OFF_MIN, 0);
+	ui_svc_setting_set(UI_SET_BATTERY_SAVER, 0);
 	ui_svc_setting_set(UI_SET_LOW_BATTERY, 15);
 	ui_svc_setting_set(UI_SET_THEME, 0);
 	ui_svc_setting_set(UI_SET_ACCENT, 0);
@@ -4024,6 +4043,10 @@ static bool run_token(char *t, char *err, size_t len)
 		advance(200);
 		return true;
 	}
+	if (strcmp(t, "tscc") == 0) {	// a trunked site's control channel on the frequency
+		sim_tscc = true;
+		return true;
+	}
 	if (strcmp(t, "offband") == 0 && arg != NULL) {	// a channel outside the radio's bands
 		view.rx_off_band = strcmp(arg, "on") == 0;
 		changed();
@@ -4197,7 +4220,7 @@ static bool run_token(char *t, char *err, size_t len)
 	// hunt, other (hunting, another system heard), otherkind (one of another kind: FID 0x06), denyother /
 	// denyotherkind (PTT refused for either), regrefused,
 	// denyreg (PTT refused for it), denyunmapped (PTT: the grant named channel 311, which no row lists), follow,
-	// refused, fallback, back
+	// refused, fallback, back, requesting (PTT held, no answer yet)
 	if (strcmp(t, "t3state") == 0 && arg != NULL && view.t3.sys != 0) {
 		view.t3.on = true;
 		view.t3.fallback = 0;
@@ -4206,6 +4229,7 @@ static bool run_token(char *t, char *err, size_t len)
 		view.t3.other = 0;
 		view.t3.other_fid = 0;
 		view.t3.refused = false;
+		view.t3.requesting = false;
 		if (strcmp(arg, "hunt") == 0) {
 			view.t3.state = T3_HUNT;
 		} else if (strcmp(arg, "otherkind") == 0 || strcmp(arg, "denyotherkind") == 0) {
@@ -4240,6 +4264,8 @@ static bool run_token(char *t, char *err, size_t len)
 			view.t3.unmapped = 311;
 		} else if (strcmp(arg, "follow") == 0) {
 			view.t3.state = T3_FOLLOW;
+		} else if (strcmp(arg, "requesting") == 0) {
+			view.t3.requesting = true;
 		} else if (strcmp(arg, "refused") == 0) {
 			view.t3.reg = T3_REG_DENIED;
 		} else if (strcmp(arg, "fallback") == 0) {
