@@ -112,157 +112,439 @@ Read a new profile after a firmware upgrade. Writes are sequential; reread befor
 
 ## Screenshots
 
-All 67 custom firmware and CPS images are included on this page, organized by feature and version. Expand a gallery to
-view its screenshots. Firmware images are simulator captures; CPS images show the actual desktop application with
-test data or locally verified released files. No live RF reception or hardware flashing is implied.
+**Scroll horizontally to browse all 105 screenshots and contact sheets.** Click any image to view it at full size.
 
-<details>
-<summary><strong>Startup artwork and display themes</strong></summary>
+Firmware images are simulator captures. CPS images show the actual desktop application with test data or verified
+release files. Standard simulator previews may use a different configuration. No live RF reception or radio flashing is implied.
 
-| | |
-|:---:|:---:|
-| <img src="docs/ux/ke5eua/db25d-logo.png" width="320" alt="DB25-D startup artwork"><br>**DB25-D startup artwork** | <img src="docs/ux/ke5eua/dm32-logo.png" width="240" alt="DM-32UV startup artwork"><br>**DM-32UV startup artwork** |
+<table>
+  <tr>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/ke5eua/db25d-green.png"><img src="docs/ux/ke5eua/db25d-green.png" width="320" alt="Radioddity DB25-D / PRO — Night Shift Green"></a><br>
+      <strong>Radioddity DB25-D / PRO — Night Shift Green</strong><br><sub>Featured screenshots</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/ke5eua/dm32-green.png"><img src="docs/ux/ke5eua/dm32-green.png" width="240" alt="Baofeng DM-32UV — Night Shift Green"></a><br>
+      <strong>Baofeng DM-32UV — Night Shift Green</strong><br><sub>Featured screenshots</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.12/repeaters-combined.png"><img src="docs/ux/ke5eua/cps-v0.4.12/repeaters-combined.png" width="420" alt="CPS v0.4.12 combined HAM and GMRS repeater import"></a><br>
+      <strong>CPS v0.4.12 combined HAM and GMRS repeater import</strong><br><sub>Featured screenshots</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/ke5eua/db25d-logo.png"><img src="docs/ux/ke5eua/db25d-logo.png" width="320" alt="DB25-D startup artwork"></a><br>
+      <strong>DB25-D startup artwork</strong><br><sub>Startup artwork and display themes</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/ke5eua/dm32-logo.png"><img src="docs/ux/ke5eua/dm32-logo.png" width="240" alt="DM-32UV startup artwork"></a><br>
+      <strong>DM-32UV startup artwork</strong><br><sub>Startup artwork and display themes</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/ke5eua/firmware-6f3eb19b/db25d-mdc.png"><img src="docs/ux/ke5eua/firmware-6f3eb19b/db25d-mdc.png" width="320" alt="DB25-D MDC-1200 caller history"></a><br>
+      <strong>DB25-D MDC-1200 caller history</strong><br><sub>MDC-1200 and POCSAG — both radios</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/ke5eua/firmware-6f3eb19b/dm32-mdc.png"><img src="docs/ux/ke5eua/firmware-6f3eb19b/dm32-mdc.png" width="240" alt="DM-32UV MDC-1200 caller history"></a><br>
+      <strong>DM-32UV MDC-1200 caller history</strong><br><sub>MDC-1200 and POCSAG — both radios</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/ke5eua/firmware-6f3eb19b/db25d-pocsag.png"><img src="docs/ux/ke5eua/firmware-6f3eb19b/db25d-pocsag.png" width="320" alt="DB25-D POCSAG inbox"></a><br>
+      <strong>DB25-D POCSAG inbox</strong><br><sub>MDC-1200 and POCSAG — both radios</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/ke5eua/firmware-6f3eb19b/dm32-pocsag.png"><img src="docs/ux/ke5eua/firmware-6f3eb19b/dm32-pocsag.png" width="240" alt="DM-32UV POCSAG inbox"></a><br>
+      <strong>DM-32UV POCSAG inbox</strong><br><sub>MDC-1200 and POCSAG — both radios</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/ke5eua/firmware-6f3eb19b/db25d-pocsag-message.png"><img src="docs/ux/ke5eua/firmware-6f3eb19b/db25d-pocsag-message.png" width="320" alt="DB25-D decoded test page"></a><br>
+      <strong>DB25-D decoded test page</strong><br><sub>MDC-1200 and POCSAG — both radios</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/ke5eua/firmware-6f3eb19b/dm32-pocsag-message.png"><img src="docs/ux/ke5eua/firmware-6f3eb19b/dm32-pocsag-message.png" width="240" alt="DM-32UV decoded test page"></a><br>
+      <strong>DM-32UV decoded test page</strong><br><sub>MDC-1200 and POCSAG — both radios</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.12/MDC-1200-native-settings-simulated.png"><img src="docs/ux/ke5eua/cps-v0.4.12/MDC-1200-native-settings-simulated.png" width="420" alt="CPS v0.4.12 native MDC settings"></a><br>
+      <strong>CPS v0.4.12 native MDC settings</strong><br><sub>MDC-1200 and POCSAG — both radios</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/ke5eua/firmware-d93cde0d/db25d-repeater-list.png"><img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-repeater-list.png" width="320" alt="DB25-D HAM list · km"></a><br>
+      <strong>DB25-D HAM list · km</strong><br><sub>HAM / GMRS nearby repeaters and measurement units</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/ke5eua/firmware-d93cde0d/db25d-repeater-list-us.png"><img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-repeater-list-us.png" width="320" alt="DB25-D HAM list · mi"></a><br>
+      <strong>DB25-D HAM list · mi</strong><br><sub>HAM / GMRS nearby repeaters and measurement units</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/ke5eua/firmware-d93cde0d/db25d-ham-detail.png"><img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-ham-detail.png" width="320" alt="DB25-D HAM detail"></a><br>
+      <strong>DB25-D HAM detail</strong><br><sub>HAM / GMRS nearby repeaters and measurement units</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/ke5eua/firmware-d93cde0d/db25d-gmrs-detail.png"><img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-gmrs-detail.png" width="320" alt="DB25-D GMRS detail"></a><br>
+      <strong>DB25-D GMRS detail</strong><br><sub>HAM / GMRS nearby repeaters and measurement units</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/ke5eua/firmware-d93cde0d/dm32-gmrs-list.png"><img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-gmrs-list.png" width="240" alt="DM-32UV GMRS list"></a><br>
+      <strong>DM-32UV GMRS list</strong><br><sub>HAM / GMRS nearby repeaters and measurement units</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/ke5eua/firmware-d93cde0d/dm32-gmrs-detail.png"><img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-gmrs-detail.png" width="240" alt="DM-32UV GMRS detail · metric"></a><br>
+      <strong>DM-32UV GMRS detail · metric</strong><br><sub>HAM / GMRS nearby repeaters and measurement units</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/ke5eua/firmware-d93cde0d/dm32-gmrs-detail-us.png"><img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-gmrs-detail-us.png" width="240" alt="DM-32UV GMRS detail · US customary"></a><br>
+      <strong>DM-32UV GMRS detail · US customary</strong><br><sub>HAM / GMRS nearby repeaters and measurement units</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/ke5eua/firmware-d93cde0d/db25d-units-us.png"><img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-units-us.png" width="320" alt="DB25-D units"></a><br>
+      <strong>DB25-D units</strong><br><sub>HAM / GMRS nearby repeaters and measurement units</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/ke5eua/firmware-d93cde0d/dm32-units.png"><img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-units.png" width="240" alt="DM-32UV metric units"></a><br>
+      <strong>DM-32UV metric units</strong><br><sub>HAM / GMRS nearby repeaters and measurement units</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/ke5eua/firmware-d93cde0d/dm32-units-us.png"><img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-units-us.png" width="240" alt="DM-32UV US customary units"></a><br>
+      <strong>DM-32UV US customary units</strong><br><sub>HAM / GMRS nearby repeaters and measurement units</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/ke5eua/firmware-d93cde0d/dm32-gps-metric.png"><img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-gps-metric.png" width="240" alt="GPS · metric"></a><br>
+      <strong>GPS · metric</strong><br><sub>HAM / GMRS nearby repeaters and measurement units</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/ke5eua/firmware-d93cde0d/dm32-gps-us.png"><img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-gps-us.png" width="240" alt="GPS · US customary"></a><br>
+      <strong>GPS · US customary</strong><br><sub>HAM / GMRS nearby repeaters and measurement units</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/ke5eua/firmware-d93cde0d/db25d-dstar.png"><img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-dstar.png" width="320" alt="DB25-D D-STAR tools"></a><br>
+      <strong>DB25-D D-STAR tools</strong><br><sub>D-STAR and satellite tracking</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/ke5eua/firmware-d93cde0d/dm32-dstar.png"><img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-dstar.png" width="240" alt="DM-32UV D-STAR tools"></a><br>
+      <strong>DM-32UV D-STAR tools</strong><br><sub>D-STAR and satellite tracking</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/ke5eua/firmware-d93cde0d/dm32-dstar-heard.png"><img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-dstar-heard.png" width="240" alt="DM-32UV D-STAR heard caller"></a><br>
+      <strong>DM-32UV D-STAR heard caller</strong><br><sub>D-STAR and satellite tracking</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/ke5eua/firmware-d93cde0d/dm32-satellite.png"><img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-satellite.png" width="240" alt="DM-32UV satellite tracking"></a><br>
+      <strong>DM-32UV satellite tracking</strong><br><sub>D-STAR and satellite tracking</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/ke5eua/firmware-d93cde0d/db25d-satellite.png"><img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-satellite.png" width="320" alt="DB25-D satellite tracking"></a><br>
+      <strong>DB25-D satellite tracking</strong><br><sub>D-STAR and satellite tracking</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/ke5eua/firmware-d93cde0d/db25d-speaker.png"><img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-speaker.png" width="320" alt="Built-in speaker"></a><br>
+      <strong>Built-in speaker</strong><br><sub>DB25-D speaker selection · DM-32UV ACARS</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/ke5eua/firmware-d93cde0d/db25d-speaker-handmic.png"><img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-speaker-handmic.png" width="320" alt="Hand microphone speaker"></a><br>
+      <strong>Hand microphone speaker</strong><br><sub>DB25-D speaker selection · DM-32UV ACARS</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/ke5eua/firmware-d93cde0d/dm32-acars.png"><img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-acars.png" width="240" alt="ACARS receive status"></a><br>
+      <strong>ACARS receive status</strong><br><sub>DB25-D speaker selection · DM-32UV ACARS</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/ke5eua/firmware-d93cde0d/dm32-acars-presets.png"><img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-acars-presets.png" width="240" alt="ACARS frequency presets"></a><br>
+      <strong>ACARS frequency presets</strong><br><sub>DB25-D speaker selection · DM-32UV ACARS</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/ke5eua/firmware-d93cde0d/dm32-acars-message.png"><img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-acars-message.png" width="240" alt="Fictional decoded ACARS message"></a><br>
+      <strong>Fictional decoded ACARS message</strong><br><sub>DB25-D speaker selection · DM-32UV ACARS</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.12/repeaters-ham.png"><img src="docs/ux/ke5eua/cps-v0.4.12/repeaters-ham.png" width="420" alt="HAM repeater import"></a><br>
+      <strong>HAM repeater import</strong><br><sub>CPS v0.4.12 — repeater imports and firmware flasher</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.12/repeaters-gmrs.png"><img src="docs/ux/ke5eua/cps-v0.4.12/repeaters-gmrs.png" width="420" alt="GMRS repeater import"></a><br>
+      <strong>GMRS repeater import</strong><br><sub>CPS v0.4.12 — repeater imports and firmware flasher</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.12/flasher-db25d.png"><img src="docs/ux/ke5eua/cps-v0.4.12/flasher-db25d.png" width="420" alt="DB25-D matched BIN/JSON"></a><br>
+      <strong>DB25-D matched BIN/JSON</strong><br><sub>CPS v0.4.12 — repeater imports and firmware flasher</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.12/flasher-dm32.png"><img src="docs/ux/ke5eua/cps-v0.4.12/flasher-dm32.png" width="420" alt="DM-32UV matched BIN/JSON"></a><br>
+      <strong>DM-32UV matched BIN/JSON</strong><br><sub>CPS v0.4.12 — repeater imports and firmware flasher</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.12/flasher-dm1701.png"><img src="docs/ux/ke5eua/cps-v0.4.12/flasher-dm1701.png" width="420" alt="DM-1701 flash-only mode"></a><br>
+      <strong>DM-1701 flash-only mode</strong><br><sub>CPS v0.4.12 — repeater imports and firmware flasher</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.10/channel-dstar.png"><img src="docs/ux/ke5eua/cps-v0.4.10/channel-dstar.png" width="420" alt="D-STAR channel editor"></a><br>
+      <strong>D-STAR channel editor</strong><br><sub>CPS v0.4.10 — historical gallery</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.10/channel-p25.png"><img src="docs/ux/ke5eua/cps-v0.4.10/channel-p25.png" width="420" alt="P25 channel editor"></a><br>
+      <strong>P25 channel editor</strong><br><sub>CPS v0.4.10 — historical gallery</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.10/codeplug-dark.png"><img src="docs/ux/ke5eua/cps-v0.4.10/codeplug-dark.png" width="420" alt="Dark codeplug editor"></a><br>
+      <strong>Dark codeplug editor</strong><br><sub>CPS v0.4.10 — historical gallery</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.10/codeplug-light.png"><img src="docs/ux/ke5eua/cps-v0.4.10/codeplug-light.png" width="420" alt="Light codeplug editor"></a><br>
+      <strong>Light codeplug editor</strong><br><sub>CPS v0.4.10 — historical gallery</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.10/flasher-db25d.png"><img src="docs/ux/ke5eua/cps-v0.4.10/flasher-db25d.png" width="420" alt="DB25-D flasher"></a><br>
+      <strong>DB25-D flasher</strong><br><sub>CPS v0.4.10 — historical gallery</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.10/flasher-dm1701.png"><img src="docs/ux/ke5eua/cps-v0.4.10/flasher-dm1701.png" width="420" alt="DM-1701 DFU flasher"></a><br>
+      <strong>DM-1701 DFU flasher</strong><br><sub>CPS v0.4.10 — historical gallery</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.10/flasher-dm32.png"><img src="docs/ux/ke5eua/cps-v0.4.10/flasher-dm32.png" width="420" alt="DM-32UV flasher"></a><br>
+      <strong>DM-32UV flasher</strong><br><sub>CPS v0.4.10 — historical gallery</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.10/ham-gmrs-zones.png"><img src="docs/ux/ke5eua/cps-v0.4.10/ham-gmrs-zones.png" width="420" alt="Separate HAM / GMRS zones"></a><br>
+      <strong>Separate HAM / GMRS zones</strong><br><sub>CPS v0.4.10 — historical gallery</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.10/native-display.png"><img src="docs/ux/ke5eua/cps-v0.4.10/native-display.png" width="420" alt="Native display and units settings"></a><br>
+      <strong>Native display and units settings</strong><br><sub>CPS v0.4.10 — historical gallery</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.10/native-settings.png"><img src="docs/ux/ke5eua/cps-v0.4.10/native-settings.png" width="420" alt="Offline native settings"></a><br>
+      <strong>Offline native settings</strong><br><sub>CPS v0.4.10 — historical gallery</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.10/radio-digital-settings.png"><img src="docs/ux/ke5eua/cps-v0.4.10/radio-digital-settings.png" width="420" alt="Digital radio settings"></a><br>
+      <strong>Digital radio settings</strong><br><sub>CPS v0.4.10 — historical gallery</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.10/repeaters-combined.png"><img src="docs/ux/ke5eua/cps-v0.4.10/repeaters-combined.png" width="420" alt="Combined repeater directory"></a><br>
+      <strong>Combined repeater directory</strong><br><sub>CPS v0.4.10 — historical gallery</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.10/repeaters-gmrs.png"><img src="docs/ux/ke5eua/cps-v0.4.10/repeaters-gmrs.png" width="420" alt="GMRS repeater import"></a><br>
+      <strong>GMRS repeater import</strong><br><sub>CPS v0.4.10 — historical gallery</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.10/repeaters-ham.png"><img src="docs/ux/ke5eua/cps-v0.4.10/repeaters-ham.png" width="420" alt="HAM repeater import"></a><br>
+      <strong>HAM repeater import</strong><br><sub>CPS v0.4.10 — historical gallery</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.10/repeaters-metric.png"><img src="docs/ux/ke5eua/cps-v0.4.10/repeaters-metric.png" width="420" alt="Metric repeater distances"></a><br>
+      <strong>Metric repeater distances</strong><br><sub>CPS v0.4.10 — historical gallery</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.10/satellite-profiles.png"><img src="docs/ux/ke5eua/cps-v0.4.10/satellite-profiles.png" width="420" alt="Satellite profiles"></a><br>
+      <strong>Satellite profiles</strong><br><sub>CPS v0.4.10 — historical gallery</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.9/repeaters-combined.png"><img src="docs/ux/ke5eua/cps-v0.4.9/repeaters-combined.png" width="420" alt="Combined repeater directory"></a><br>
+      <strong>Combined repeater directory</strong><br><sub>CPS v0.4.9 — historical gallery</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.9/repeaters-gmrs.png"><img src="docs/ux/ke5eua/cps-v0.4.9/repeaters-gmrs.png" width="420" alt="GMRS repeater import"></a><br>
+      <strong>GMRS repeater import</strong><br><sub>CPS v0.4.9 — historical gallery</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.9/repeaters-ham.png"><img src="docs/ux/ke5eua/cps-v0.4.9/repeaters-ham.png" width="420" alt="HAM repeater import"></a><br>
+      <strong>HAM repeater import</strong><br><sub>CPS v0.4.9 — historical gallery</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.7/repeaters-combined.png"><img src="docs/ux/ke5eua/cps-v0.4.7/repeaters-combined.png" width="420" alt="Combined repeater directory"></a><br>
+      <strong>Combined repeater directory</strong><br><sub>CPS v0.4.7 — historical gallery</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.7/repeaters-gmrs.png"><img src="docs/ux/ke5eua/cps-v0.4.7/repeaters-gmrs.png" width="420" alt="GMRS repeater import"></a><br>
+      <strong>GMRS repeater import</strong><br><sub>CPS v0.4.7 — historical gallery</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.7/repeaters-ham.png"><img src="docs/ux/ke5eua/cps-v0.4.7/repeaters-ham.png" width="420" alt="HAM repeater import"></a><br>
+      <strong>HAM repeater import</strong><br><sub>CPS v0.4.7 — historical gallery</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.3/codeplug-dark.png"><img src="docs/ux/ke5eua/cps-v0.4.3/codeplug-dark.png" width="420" alt="Dark codeplug editor"></a><br>
+      <strong>Dark codeplug editor</strong><br><sub>CPS v0.4.3 — historical gallery</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.3/codeplug-light.png"><img src="docs/ux/ke5eua/cps-v0.4.3/codeplug-light.png" width="420" alt="Light codeplug editor"></a><br>
+      <strong>Light codeplug editor</strong><br><sub>CPS v0.4.3 — historical gallery</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.3/firmware-flasher.png"><img src="docs/ux/ke5eua/cps-v0.4.3/firmware-flasher.png" width="420" alt="Firmware flasher"></a><br>
+      <strong>Firmware flasher</strong><br><sub>CPS v0.4.3 — historical gallery</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.3/native-settings.png"><img src="docs/ux/ke5eua/cps-v0.4.3/native-settings.png" width="420" alt="Offline native settings"></a><br>
+      <strong>Offline native settings</strong><br><sub>CPS v0.4.3 — historical gallery</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.3/repeaters.png"><img src="docs/ux/ke5eua/cps-v0.4.3/repeaters.png" width="420" alt="Repeater import"></a><br>
+      <strong>Repeater import</strong><br><sub>CPS v0.4.3 — historical gallery</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/ke5eua/cps-v0.4.3/satellites.png"><img src="docs/ux/ke5eua/cps-v0.4.3/satellites.png" width="420" alt="Satellite profiles"></a><br>
+      <strong>Satellite profiles</strong><br><sub>CPS v0.4.3 — historical gallery</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/screens/160x128/home_vfo.png"><img src="docs/ux/screens/160x128/home_vfo.png" width="320" alt="160 by 128 FM VFO simulator screen"></a><br>
+      <strong>160 by 128 FM VFO simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/screens/240x320/home_vfo.png"><img src="docs/ux/screens/240x320/home_vfo.png" width="240" alt="240 by 320 FM VFO simulator screen"></a><br>
+      <strong>240 by 320 FM VFO simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/screens/160x128/home_dmr_lastheard.png"><img src="docs/ux/screens/160x128/home_dmr_lastheard.png" width="320" alt="160 by 128 DMR home / last heard simulator screen"></a><br>
+      <strong>160 by 128 DMR home / last heard simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/screens/240x320/home_dmr_lastheard.png"><img src="docs/ux/screens/240x320/home_dmr_lastheard.png" width="240" alt="240 by 320 DMR home / last heard simulator screen"></a><br>
+      <strong>240 by 320 DMR home / last heard simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/screens/160x128/home_dual.png"><img src="docs/ux/screens/160x128/home_dual.png" width="320" alt="160 by 128 Dual watch simulator screen"></a><br>
+      <strong>160 by 128 Dual watch simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/screens/240x320/home_dual.png"><img src="docs/ux/screens/240x320/home_dual.png" width="240" alt="240 by 320 Dual watch simulator screen"></a><br>
+      <strong>240 by 320 Dual watch simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/screens/160x128/channels.png"><img src="docs/ux/screens/160x128/channels.png" width="320" alt="160 by 128 Channel list simulator screen"></a><br>
+      <strong>160 by 128 Channel list simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/screens/240x320/channels.png"><img src="docs/ux/screens/240x320/channels.png" width="240" alt="240 by 320 Channel list simulator screen"></a><br>
+      <strong>240 by 320 Channel list simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/screens/160x128/channel.png"><img src="docs/ux/screens/160x128/channel.png" width="320" alt="160 by 128 Channel editor simulator screen"></a><br>
+      <strong>160 by 128 Channel editor simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/screens/240x320/channel.png"><img src="docs/ux/screens/240x320/channel.png" width="240" alt="240 by 320 Channel editor simulator screen"></a><br>
+      <strong>240 by 320 Channel editor simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/screens/160x128/zones.png"><img src="docs/ux/screens/160x128/zones.png" width="320" alt="160 by 128 Zones simulator screen"></a><br>
+      <strong>160 by 128 Zones simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/screens/240x320/zones.png"><img src="docs/ux/screens/240x320/zones.png" width="240" alt="240 by 320 Zones simulator screen"></a><br>
+      <strong>240 by 320 Zones simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/screens/160x128/contacts.png"><img src="docs/ux/screens/160x128/contacts.png" width="320" alt="160 by 128 Contacts simulator screen"></a><br>
+      <strong>160 by 128 Contacts simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/screens/240x320/contacts.png"><img src="docs/ux/screens/240x320/contacts.png" width="240" alt="240 by 320 Contacts simulator screen"></a><br>
+      <strong>240 by 320 Contacts simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/screens/160x128/messages.png"><img src="docs/ux/screens/160x128/messages.png" width="320" alt="160 by 128 DMR messaging simulator screen"></a><br>
+      <strong>160 by 128 DMR messaging simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/screens/240x320/messages.png"><img src="docs/ux/screens/240x320/messages.png" width="240" alt="240 by 320 DMR messaging simulator screen"></a><br>
+      <strong>240 by 320 DMR messaging simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/screens/160x128/gps_sky.png"><img src="docs/ux/screens/160x128/gps_sky.png" width="320" alt="160 by 128 GPS sky view simulator screen"></a><br>
+      <strong>160 by 128 GPS sky view simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/screens/240x320/gps_sky.png"><img src="docs/ux/screens/240x320/gps_sky.png" width="240" alt="240 by 320 GPS sky view simulator screen"></a><br>
+      <strong>240 by 320 GPS sky view simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/screens/160x128/aprs_station.png"><img src="docs/ux/screens/160x128/aprs_station.png" width="320" alt="160 by 128 APRS station details simulator screen"></a><br>
+      <strong>160 by 128 APRS station details simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/screens/240x320/aprs_station.png"><img src="docs/ux/screens/240x320/aprs_station.png" width="240" alt="240 by 320 APRS station details simulator screen"></a><br>
+      <strong>240 by 320 APRS station details simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/screens/160x128/satellite_passes.png"><img src="docs/ux/screens/160x128/satellite_passes.png" width="320" alt="160 by 128 Satellite pass prediction simulator screen"></a><br>
+      <strong>160 by 128 Satellite pass prediction simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/screens/240x320/satellite_passes.png"><img src="docs/ux/screens/240x320/satellite_passes.png" width="240" alt="240 by 320 Satellite pass prediction simulator screen"></a><br>
+      <strong>240 by 320 Satellite pass prediction simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/screens/160x128/scan_actions.png"><img src="docs/ux/screens/160x128/scan_actions.png" width="320" alt="160 by 128 Scan actions simulator screen"></a><br>
+      <strong>160 by 128 Scan actions simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/screens/240x320/scan_actions.png"><img src="docs/ux/screens/240x320/scan_actions.png" width="240" alt="240 by 320 Scan actions simulator screen"></a><br>
+      <strong>240 by 320 Scan actions simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/screens/160x128/hotspot.png"><img src="docs/ux/screens/160x128/hotspot.png" width="320" alt="160 by 128 Hotspot simulator screen"></a><br>
+      <strong>160 by 128 Hotspot simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/screens/240x320/hotspot.png"><img src="docs/ux/screens/240x320/hotspot.png" width="240" alt="240 by 320 Hotspot simulator screen"></a><br>
+      <strong>240 by 320 Hotspot simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/screens/160x128/settings_sound.png"><img src="docs/ux/screens/160x128/settings_sound.png" width="320" alt="160 by 128 Sound settings simulator screen"></a><br>
+      <strong>160 by 128 Sound settings simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/screens/240x320/settings_sound.png"><img src="docs/ux/screens/240x320/settings_sound.png" width="240" alt="240 by 320 Sound settings simulator screen"></a><br>
+      <strong>240 by 320 Sound settings simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/screens/160x128/home_dmr__light.png"><img src="docs/ux/screens/160x128/home_dmr__light.png" width="320" alt="160 by 128 Light theme simulator screen"></a><br>
+      <strong>160 by 128 Light theme simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/screens/240x320/home_dmr__light.png"><img src="docs/ux/screens/240x320/home_dmr__light.png" width="240" alt="240 by 320 Light theme simulator screen"></a><br>
+      <strong>240 by 320 Light theme simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/screens/160x128/home_dmr__high_contrast.png"><img src="docs/ux/screens/160x128/home_dmr__high_contrast.png" width="320" alt="160 by 128 High contrast theme simulator screen"></a><br>
+      <strong>160 by 128 High contrast theme simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/screens/240x320/home_dmr__high_contrast.png"><img src="docs/ux/screens/240x320/home_dmr__high_contrast.png" width="240" alt="240 by 320 High contrast theme simulator screen"></a><br>
+      <strong>240 by 320 High contrast theme simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/screens/160x128/home_dmr__night.png"><img src="docs/ux/screens/160x128/home_dmr__night.png" width="320" alt="160 by 128 Night red theme simulator screen"></a><br>
+      <strong>160 by 128 Night red theme simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/screens/240x320/home_dmr__night.png"><img src="docs/ux/screens/240x320/home_dmr__night.png" width="240" alt="240 by 320 Night red theme simulator screen"></a><br>
+      <strong>240 by 320 Night red theme simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="344">
+      <a href="docs/ux/screens/160x128/home_dmr__light_blue.png"><img src="docs/ux/screens/160x128/home_dmr__light_blue.png" width="320" alt="160 by 128 Light blue accent simulator screen"></a><br>
+      <strong>160 by 128 Light blue accent simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="264">
+      <a href="docs/ux/screens/240x320/home_dmr__light_blue.png"><img src="docs/ux/screens/240x320/home_dmr__light_blue.png" width="240" alt="240 by 320 Light blue accent simulator screen"></a><br>
+      <strong>240 by 320 Light blue accent simulator screen</strong><br><sub>Standard radio interface — FM, DMR, GPS, themes and menus</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/screens/sheets/160x128.png"><img src="docs/ux/screens/sheets/160x128.png" width="420" alt="DB25-D full contact sheet"></a><br>
+      <strong>DB25-D full contact sheet</strong><br><sub>Simulator contact sheets</sub>
+    </td>
+    <td align="center" valign="middle" width="444">
+      <a href="docs/ux/screens/sheets/240x320.png"><img src="docs/ux/screens/sheets/240x320.png" width="420" alt="DM-32UV full contact sheet"></a><br>
+      <strong>DM-32UV full contact sheet</strong><br><sub>Simulator contact sheets</sub>
+    </td>
+  </tr>
+</table>
 
-Both radios have Dark, Light, High Contrast, Night (red), and Night Shift Green; select **Settings > Display > Theme**.
-Eight highlight colors are available outside the single-color night themes.
-
-</details>
-
-<details>
-<summary><strong>MDC-1200 and POCSAG — both radios</strong></summary>
-
-| | |
-|:---:|:---:|
-| <img src="docs/ux/ke5eua/firmware-6f3eb19b/db25d-mdc.png" width="320" alt="DB25-D MDC-1200 caller history"><br>**DB25-D MDC-1200 caller history** | <img src="docs/ux/ke5eua/firmware-6f3eb19b/dm32-mdc.png" width="240" alt="DM-32UV MDC-1200 caller history"><br>**DM-32UV MDC-1200 caller history** |
-| <img src="docs/ux/ke5eua/firmware-6f3eb19b/db25d-pocsag.png" width="320" alt="DB25-D POCSAG inbox"><br>**DB25-D POCSAG inbox** | <img src="docs/ux/ke5eua/firmware-6f3eb19b/dm32-pocsag.png" width="240" alt="DM-32UV POCSAG inbox"><br>**DM-32UV POCSAG inbox** |
-| <img src="docs/ux/ke5eua/firmware-6f3eb19b/db25d-pocsag-message.png" width="320" alt="DB25-D decoded test page"><br>**DB25-D decoded test page** | <img src="docs/ux/ke5eua/firmware-6f3eb19b/dm32-pocsag-message.png" width="240" alt="DM-32UV decoded test page"><br>**DM-32UV decoded test page** |
-| <img src="docs/ux/ke5eua/cps-v0.4.12/MDC-1200-native-settings-simulated.png" width="440" alt="CPS v0.4.12 native MDC settings"><br>**CPS v0.4.12 native MDC settings** |  |
-
-MDC supports single-packet IDs, with PTT send off by default. POCSAG supports 512, 1200 and 2400 bit/s, numeric and text pages, and a capcode filter. Both are experimental.
-
-</details>
-
-<details>
-<summary><strong>HAM / GMRS nearby repeaters and measurement units</strong></summary>
-
-| | |
-|:---:|:---:|
-| <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-repeater-list.png" width="320" alt="DB25-D HAM list · km"><br>**DB25-D HAM list · km** | <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-repeater-list-us.png" width="320" alt="DB25-D HAM list · mi"><br>**DB25-D HAM list · mi** |
-| <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-ham-detail.png" width="320" alt="DB25-D HAM detail"><br>**DB25-D HAM detail** | <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-gmrs-detail.png" width="320" alt="DB25-D GMRS detail"><br>**DB25-D GMRS detail** |
-| <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-gmrs-list.png" width="240" alt="DM-32UV GMRS list"><br>**DM-32UV GMRS list** | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-gmrs-detail.png" width="240" alt="DM-32UV GMRS detail · metric"><br>**DM-32UV GMRS detail · metric** |
-| <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-gmrs-detail-us.png" width="240" alt="DM-32UV GMRS detail · US customary"><br>**DM-32UV GMRS detail · US customary** | <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-units-us.png" width="320" alt="DB25-D units"><br>**DB25-D units** |
-| <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-units.png" width="240" alt="DM-32UV metric units"><br>**DM-32UV metric units** | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-units-us.png" width="240" alt="DM-32UV US customary units"><br>**DM-32UV US customary units** |
-| <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-gps-metric.png" width="240" alt="GPS · metric"><br>**GPS · metric** | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-gps-us.png" width="240" alt="GPS · US customary"><br>**GPS · US customary** |
-
-</details>
-
-<details>
-<summary><strong>D-STAR and satellite tracking</strong></summary>
-
-| | |
-|:---:|:---:|
-| <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-dstar.png" width="320" alt="DB25-D D-STAR tools"><br>**DB25-D D-STAR tools** | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-dstar.png" width="240" alt="DM-32UV D-STAR tools"><br>**DM-32UV D-STAR tools** |
-| <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-dstar-heard.png" width="240" alt="DM-32UV D-STAR heard caller"><br>**DM-32UV D-STAR heard caller** | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-satellite.png" width="240" alt="DM-32UV satellite tracking"><br>**DM-32UV satellite tracking** |
-| <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-satellite.png" width="320" alt="DB25-D satellite tracking"><br>**DB25-D satellite tracking** |  |
-
-</details>
-
-<details>
-<summary><strong>DB25-D speaker selection · DM-32UV ACARS</strong></summary>
-
-| | |
-|:---:|:---:|
-| <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-speaker.png" width="320" alt="Built-in speaker"><br>**Built-in speaker** | <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-speaker-handmic.png" width="320" alt="Hand microphone speaker"><br>**Hand microphone speaker** |
-| <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-acars.png" width="240" alt="ACARS receive status"><br>**ACARS receive status** | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-acars-presets.png" width="240" alt="ACARS frequency presets"><br>**ACARS frequency presets** |
-| <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-acars-message.png" width="240" alt="Fictional decoded ACARS message"><br>**Fictional decoded ACARS message** |  |
-
-</details>
-
-<details>
-<summary><strong>CPS v0.4.12 — repeater imports and firmware flasher</strong></summary>
-
-| | |
-|:---:|:---:|
-| <img src="docs/ux/ke5eua/cps-v0.4.12/repeaters-ham.png" width="440" alt="HAM repeater import"><br>**HAM repeater import** | <img src="docs/ux/ke5eua/cps-v0.4.12/repeaters-gmrs.png" width="440" alt="GMRS repeater import"><br>**GMRS repeater import** |
-| <img src="docs/ux/ke5eua/cps-v0.4.12/flasher-db25d.png" width="440" alt="DB25-D matched BIN/JSON"><br>**DB25-D matched BIN/JSON** | <img src="docs/ux/ke5eua/cps-v0.4.12/flasher-dm32.png" width="440" alt="DM-32UV matched BIN/JSON"><br>**DM-32UV matched BIN/JSON** |
-| <img src="docs/ux/ke5eua/cps-v0.4.12/flasher-dm1701.png" width="440" alt="DM-1701 flash-only mode"><br>**DM-1701 flash-only mode** |  |
-
-</details>
-
-<details>
-<summary><strong>CPS v0.4.10 — historical gallery</strong></summary>
-
-| | |
-|:---:|:---:|
-| <img src="docs/ux/ke5eua/cps-v0.4.10/channel-dstar.png" width="440" alt="D-STAR channel editor"><br>**D-STAR channel editor** | <img src="docs/ux/ke5eua/cps-v0.4.10/channel-p25.png" width="440" alt="P25 channel editor"><br>**P25 channel editor** |
-| <img src="docs/ux/ke5eua/cps-v0.4.10/codeplug-dark.png" width="440" alt="Dark codeplug editor"><br>**Dark codeplug editor** | <img src="docs/ux/ke5eua/cps-v0.4.10/codeplug-light.png" width="440" alt="Light codeplug editor"><br>**Light codeplug editor** |
-| <img src="docs/ux/ke5eua/cps-v0.4.10/flasher-db25d.png" width="440" alt="DB25-D flasher"><br>**DB25-D flasher** | <img src="docs/ux/ke5eua/cps-v0.4.10/flasher-dm1701.png" width="440" alt="DM-1701 DFU flasher"><br>**DM-1701 DFU flasher** |
-| <img src="docs/ux/ke5eua/cps-v0.4.10/flasher-dm32.png" width="440" alt="DM-32UV flasher"><br>**DM-32UV flasher** | <img src="docs/ux/ke5eua/cps-v0.4.10/ham-gmrs-zones.png" width="440" alt="Separate HAM / GMRS zones"><br>**Separate HAM / GMRS zones** |
-| <img src="docs/ux/ke5eua/cps-v0.4.10/native-display.png" width="440" alt="Native display and units settings"><br>**Native display and units settings** | <img src="docs/ux/ke5eua/cps-v0.4.10/native-settings.png" width="440" alt="Offline native settings"><br>**Offline native settings** |
-| <img src="docs/ux/ke5eua/cps-v0.4.10/radio-digital-settings.png" width="440" alt="Digital radio settings"><br>**Digital radio settings** | <img src="docs/ux/ke5eua/cps-v0.4.10/repeaters-combined.png" width="440" alt="Combined repeater directory"><br>**Combined repeater directory** |
-| <img src="docs/ux/ke5eua/cps-v0.4.10/repeaters-gmrs.png" width="440" alt="GMRS repeater import"><br>**GMRS repeater import** | <img src="docs/ux/ke5eua/cps-v0.4.10/repeaters-ham.png" width="440" alt="HAM repeater import"><br>**HAM repeater import** |
-| <img src="docs/ux/ke5eua/cps-v0.4.10/repeaters-metric.png" width="440" alt="Metric repeater distances"><br>**Metric repeater distances** | <img src="docs/ux/ke5eua/cps-v0.4.10/satellite-profiles.png" width="440" alt="Satellite profiles"><br>**Satellite profiles** |
-
-</details>
-
-<details>
-<summary><strong>CPS v0.4.9 — historical gallery</strong></summary>
-
-| | |
-|:---:|:---:|
-| <img src="docs/ux/ke5eua/cps-v0.4.9/repeaters-combined.png" width="440" alt="Combined repeater directory"><br>**Combined repeater directory** | <img src="docs/ux/ke5eua/cps-v0.4.9/repeaters-gmrs.png" width="440" alt="GMRS repeater import"><br>**GMRS repeater import** |
-| <img src="docs/ux/ke5eua/cps-v0.4.9/repeaters-ham.png" width="440" alt="HAM repeater import"><br>**HAM repeater import** |  |
-
-</details>
-
-<details>
-<summary><strong>CPS v0.4.7 — historical gallery</strong></summary>
-
-| | |
-|:---:|:---:|
-| <img src="docs/ux/ke5eua/cps-v0.4.7/repeaters-combined.png" width="440" alt="Combined repeater directory"><br>**Combined repeater directory** | <img src="docs/ux/ke5eua/cps-v0.4.7/repeaters-gmrs.png" width="440" alt="GMRS repeater import"><br>**GMRS repeater import** |
-| <img src="docs/ux/ke5eua/cps-v0.4.7/repeaters-ham.png" width="440" alt="HAM repeater import"><br>**HAM repeater import** |  |
-
-</details>
-
-<details>
-<summary><strong>CPS v0.4.3 — historical gallery</strong></summary>
-
-| | |
-|:---:|:---:|
-| <img src="docs/ux/ke5eua/cps-v0.4.3/codeplug-dark.png" width="440" alt="Dark codeplug editor"><br>**Dark codeplug editor** | <img src="docs/ux/ke5eua/cps-v0.4.3/codeplug-light.png" width="440" alt="Light codeplug editor"><br>**Light codeplug editor** |
-| <img src="docs/ux/ke5eua/cps-v0.4.3/firmware-flasher.png" width="440" alt="Firmware flasher"><br>**Firmware flasher** | <img src="docs/ux/ke5eua/cps-v0.4.3/native-settings.png" width="440" alt="Offline native settings"><br>**Offline native settings** |
-| <img src="docs/ux/ke5eua/cps-v0.4.3/repeaters.png" width="440" alt="Repeater import"><br>**Repeater import** | <img src="docs/ux/ke5eua/cps-v0.4.3/satellites.png" width="440" alt="Satellite profiles"><br>**Satellite profiles** |
-
-</details>
-
-<details>
-<summary><strong>Standard radio interface — FM, DMR, GPS, themes and menus</strong></summary>
-
-Shared upstream simulator screens at the supported display sizes. The simulator configuration may differ from these firmware releases.
-
-| Screen | DB25-D display size | DM-32UV display size |
-|---|---|---|
-| FM VFO | <img src="docs/ux/screens/160x128/home_vfo.png" width="240" alt="160 by 128 FM VFO simulator screen"> | <img src="docs/ux/screens/240x320/home_vfo.png" width="180" alt="240 by 320 FM VFO simulator screen"> |
-| DMR home / last heard | <img src="docs/ux/screens/160x128/home_dmr_lastheard.png" width="240" alt="160 by 128 DMR home / last heard simulator screen"> | <img src="docs/ux/screens/240x320/home_dmr_lastheard.png" width="180" alt="240 by 320 DMR home / last heard simulator screen"> |
-| Dual watch | <img src="docs/ux/screens/160x128/home_dual.png" width="240" alt="160 by 128 Dual watch simulator screen"> | <img src="docs/ux/screens/240x320/home_dual.png" width="180" alt="240 by 320 Dual watch simulator screen"> |
-| Channel list | <img src="docs/ux/screens/160x128/channels.png" width="240" alt="160 by 128 Channel list simulator screen"> | <img src="docs/ux/screens/240x320/channels.png" width="180" alt="240 by 320 Channel list simulator screen"> |
-| Channel editor | <img src="docs/ux/screens/160x128/channel.png" width="240" alt="160 by 128 Channel editor simulator screen"> | <img src="docs/ux/screens/240x320/channel.png" width="180" alt="240 by 320 Channel editor simulator screen"> |
-| Zones | <img src="docs/ux/screens/160x128/zones.png" width="240" alt="160 by 128 Zones simulator screen"> | <img src="docs/ux/screens/240x320/zones.png" width="180" alt="240 by 320 Zones simulator screen"> |
-| Contacts | <img src="docs/ux/screens/160x128/contacts.png" width="240" alt="160 by 128 Contacts simulator screen"> | <img src="docs/ux/screens/240x320/contacts.png" width="180" alt="240 by 320 Contacts simulator screen"> |
-| DMR messaging | <img src="docs/ux/screens/160x128/messages.png" width="240" alt="160 by 128 DMR messaging simulator screen"> | <img src="docs/ux/screens/240x320/messages.png" width="180" alt="240 by 320 DMR messaging simulator screen"> |
-| GPS sky view | <img src="docs/ux/screens/160x128/gps_sky.png" width="240" alt="160 by 128 GPS sky view simulator screen"> | <img src="docs/ux/screens/240x320/gps_sky.png" width="180" alt="240 by 320 GPS sky view simulator screen"> |
-| APRS station details | <img src="docs/ux/screens/160x128/aprs_station.png" width="240" alt="160 by 128 APRS station details simulator screen"> | <img src="docs/ux/screens/240x320/aprs_station.png" width="180" alt="240 by 320 APRS station details simulator screen"> |
-| Satellite pass prediction | <img src="docs/ux/screens/160x128/satellite_passes.png" width="240" alt="160 by 128 Satellite pass prediction simulator screen"> | <img src="docs/ux/screens/240x320/satellite_passes.png" width="180" alt="240 by 320 Satellite pass prediction simulator screen"> |
-| Scan actions | <img src="docs/ux/screens/160x128/scan_actions.png" width="240" alt="160 by 128 Scan actions simulator screen"> | <img src="docs/ux/screens/240x320/scan_actions.png" width="180" alt="240 by 320 Scan actions simulator screen"> |
-| Hotspot | <img src="docs/ux/screens/160x128/hotspot.png" width="240" alt="160 by 128 Hotspot simulator screen"> | <img src="docs/ux/screens/240x320/hotspot.png" width="180" alt="240 by 320 Hotspot simulator screen"> |
-| Sound settings | <img src="docs/ux/screens/160x128/settings_sound.png" width="240" alt="160 by 128 Sound settings simulator screen"> | <img src="docs/ux/screens/240x320/settings_sound.png" width="180" alt="240 by 320 Sound settings simulator screen"> |
-| Light theme | <img src="docs/ux/screens/160x128/home_dmr__light.png" width="240" alt="160 by 128 Light theme simulator screen"> | <img src="docs/ux/screens/240x320/home_dmr__light.png" width="180" alt="240 by 320 Light theme simulator screen"> |
-| High contrast theme | <img src="docs/ux/screens/160x128/home_dmr__high_contrast.png" width="240" alt="160 by 128 High contrast theme simulator screen"> | <img src="docs/ux/screens/240x320/home_dmr__high_contrast.png" width="180" alt="240 by 320 High contrast theme simulator screen"> |
-| Night red theme | <img src="docs/ux/screens/160x128/home_dmr__night.png" width="240" alt="160 by 128 Night red theme simulator screen"> | <img src="docs/ux/screens/240x320/home_dmr__night.png" width="180" alt="240 by 320 Night red theme simulator screen"> |
-| Light blue accent | <img src="docs/ux/screens/160x128/home_dmr__light_blue.png" width="240" alt="160 by 128 Light blue accent simulator screen"> | <img src="docs/ux/screens/240x320/home_dmr__light_blue.png" width="180" alt="240 by 320 Light blue accent simulator screen"> |
-
-</details>
+Both radios have Dark, Light, High Contrast, Night (red), and Night Shift Green themes, plus eight highlight colors
+outside the single-color night themes. MDC supports single-packet IDs with PTT send off by default; POCSAG supports
+512, 1200 and 2400 bit/s, numeric and text pages, and a capcode filter. Both are experimental.
 
 ### Full screenshot archive
 
