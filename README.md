@@ -111,457 +111,42 @@ Read a new profile after a firmware upgrade. Writes are sequential; reread befor
 
 ## Screenshots
 
-All 105 screenshots and contact sheets are displayed below. Scroll down the page to browse the complete gallery.
-Select any picture to view the original at full size.
+Each radio has one complete contact sheet. Select a sheet to open the full-resolution image and zoom in.
+Custom firmware captures appear first, followed by all standard simulator screens. The standard reference may use a different configuration.
 
-Firmware images are simulator captures. CPS images show the actual desktop application with test data or verified
-release files. Standard simulator previews may use a different configuration. No live RF reception or radio flashing is implied.
+### Radioddity DB25-D / PRO
 
-### Featured screenshots
+**209 screenshots:** 14 custom firmware captures and 195 standard simulator screens.
 
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/db25d-green.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/db25d-green.png" width="320" alt="Radioddity DB25-D / PRO — Night Shift Green"></a>
+<a href="https://github.com/ke5eua/RadioFoundry/blob/main/docs/ux/ke5eua/sheets/db25d-complete.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/main/docs/ux/ke5eua/sheets/db25d-complete.png" width="1000" alt="Complete DB25-D / PRO contact sheet — all 209 screenshots"></a>
 
-*Radioddity DB25-D / PRO — Night Shift Green*
+### Baofeng DM-32UV
 
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/dm32-green.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/dm32-green.png" width="240" alt="Baofeng DM-32UV — Night Shift Green"></a>
+**213 screenshots:** 18 custom firmware captures and 195 standard simulator screens.
 
-*Baofeng DM-32UV — Night Shift Green*
+<a href="https://github.com/ke5eua/RadioFoundry/blob/main/docs/ux/ke5eua/sheets/dm32-complete.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/main/docs/ux/ke5eua/sheets/dm32-complete.png" width="1000" alt="Complete DM-32UV contact sheet — all 213 screenshots"></a>
 
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.12/repeaters-combined.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.12/repeaters-combined.png" width="800" alt="CPS v0.4.12 combined HAM and GMRS repeater import"></a>
+### Desktop CPS
 
-*CPS v0.4.12 combined HAM and GMRS repeater import*
+Selected desktop screenshots are shown below; [all historical and current CPS screenshots](docs/ux/ke5eua/) remain in the archive.
 
-### Startup artwork and display themes
+<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/codeplug-dark.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/codeplug-dark.png" width="800" alt="Codeplug editor (v0.4.10)"></a>
 
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/db25d-logo.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/db25d-logo.png" width="320" alt="DB25-D startup artwork"></a>
+*Codeplug editor (v0.4.10)*
 
-*DB25-D startup artwork*
+<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.12/MDC-1200-native-settings-simulated.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.12/MDC-1200-native-settings-simulated.png" width="800" alt="Native settings — MDC-1200 (v0.4.12, simulated)"></a>
 
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/dm32-logo.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/dm32-logo.png" width="240" alt="DM-32UV startup artwork"></a>
+*Native settings — MDC-1200 (v0.4.12, simulated)*
 
-*DM-32UV startup artwork*
+<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.12/flasher-db25d.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.12/flasher-db25d.png" width="800" alt="DB25-D flasher — matched firmware and JSON (v0.4.12)"></a>
 
-### MDC-1200 and POCSAG — both radios
+*DB25-D flasher — matched firmware and JSON (v0.4.12)*
 
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-6f3eb19b/db25d-mdc.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-6f3eb19b/db25d-mdc.png" width="320" alt="DB25-D MDC-1200 caller history"></a>
+<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.12/flasher-dm32.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.12/flasher-dm32.png" width="800" alt="DM-32UV flasher — matched firmware and JSON (v0.4.12)"></a>
 
-*DB25-D MDC-1200 caller history*
+*DM-32UV flasher — matched firmware and JSON (v0.4.12)*
 
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-6f3eb19b/dm32-mdc.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-6f3eb19b/dm32-mdc.png" width="240" alt="DM-32UV MDC-1200 caller history"></a>
-
-*DM-32UV MDC-1200 caller history*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-6f3eb19b/db25d-pocsag.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-6f3eb19b/db25d-pocsag.png" width="320" alt="DB25-D POCSAG inbox"></a>
-
-*DB25-D POCSAG inbox*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-6f3eb19b/dm32-pocsag.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-6f3eb19b/dm32-pocsag.png" width="240" alt="DM-32UV POCSAG inbox"></a>
-
-*DM-32UV POCSAG inbox*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-6f3eb19b/db25d-pocsag-message.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-6f3eb19b/db25d-pocsag-message.png" width="320" alt="DB25-D decoded test page"></a>
-
-*DB25-D decoded test page*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-6f3eb19b/dm32-pocsag-message.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-6f3eb19b/dm32-pocsag-message.png" width="240" alt="DM-32UV decoded test page"></a>
-
-*DM-32UV decoded test page*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.12/MDC-1200-native-settings-simulated.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.12/MDC-1200-native-settings-simulated.png" width="800" alt="CPS v0.4.12 native MDC settings"></a>
-
-*CPS v0.4.12 native MDC settings*
-
-### HAM / GMRS nearby repeaters and measurement units
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/db25d-repeater-list.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/db25d-repeater-list.png" width="320" alt="DB25-D HAM list · km"></a>
-
-*DB25-D HAM list · km*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/db25d-repeater-list-us.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/db25d-repeater-list-us.png" width="320" alt="DB25-D HAM list · mi"></a>
-
-*DB25-D HAM list · mi*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/db25d-ham-detail.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/db25d-ham-detail.png" width="320" alt="DB25-D HAM detail"></a>
-
-*DB25-D HAM detail*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/db25d-gmrs-detail.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/db25d-gmrs-detail.png" width="320" alt="DB25-D GMRS detail"></a>
-
-*DB25-D GMRS detail*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/dm32-gmrs-list.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/dm32-gmrs-list.png" width="240" alt="DM-32UV GMRS list"></a>
-
-*DM-32UV GMRS list*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/dm32-gmrs-detail.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/dm32-gmrs-detail.png" width="240" alt="DM-32UV GMRS detail · metric"></a>
-
-*DM-32UV GMRS detail · metric*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/dm32-gmrs-detail-us.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/dm32-gmrs-detail-us.png" width="240" alt="DM-32UV GMRS detail · US customary"></a>
-
-*DM-32UV GMRS detail · US customary*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/db25d-units-us.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/db25d-units-us.png" width="320" alt="DB25-D units"></a>
-
-*DB25-D units*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/dm32-units.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/dm32-units.png" width="240" alt="DM-32UV metric units"></a>
-
-*DM-32UV metric units*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/dm32-units-us.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/dm32-units-us.png" width="240" alt="DM-32UV US customary units"></a>
-
-*DM-32UV US customary units*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/dm32-gps-metric.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/dm32-gps-metric.png" width="240" alt="GPS · metric"></a>
-
-*GPS · metric*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/dm32-gps-us.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/dm32-gps-us.png" width="240" alt="GPS · US customary"></a>
-
-*GPS · US customary*
-
-### D-STAR and satellite tracking
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/db25d-dstar.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/db25d-dstar.png" width="320" alt="DB25-D D-STAR tools"></a>
-
-*DB25-D D-STAR tools*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/dm32-dstar.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/dm32-dstar.png" width="240" alt="DM-32UV D-STAR tools"></a>
-
-*DM-32UV D-STAR tools*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/dm32-dstar-heard.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/dm32-dstar-heard.png" width="240" alt="DM-32UV D-STAR heard caller"></a>
-
-*DM-32UV D-STAR heard caller*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/dm32-satellite.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/dm32-satellite.png" width="240" alt="DM-32UV satellite tracking"></a>
-
-*DM-32UV satellite tracking*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/db25d-satellite.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/db25d-satellite.png" width="320" alt="DB25-D satellite tracking"></a>
-
-*DB25-D satellite tracking*
-
-### DB25-D speaker selection · DM-32UV ACARS
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/db25d-speaker.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/db25d-speaker.png" width="320" alt="Built-in speaker"></a>
-
-*Built-in speaker*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/db25d-speaker-handmic.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/db25d-speaker-handmic.png" width="320" alt="Hand microphone speaker"></a>
-
-*Hand microphone speaker*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/dm32-acars.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/dm32-acars.png" width="240" alt="ACARS receive status"></a>
-
-*ACARS receive status*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/dm32-acars-presets.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/dm32-acars-presets.png" width="240" alt="ACARS frequency presets"></a>
-
-*ACARS frequency presets*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/dm32-acars-message.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/firmware-d93cde0d/dm32-acars-message.png" width="240" alt="Fictional decoded ACARS message"></a>
-
-*Fictional decoded ACARS message*
-
-### CPS v0.4.12 — repeater imports and firmware flasher
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.12/repeaters-ham.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.12/repeaters-ham.png" width="800" alt="HAM repeater import"></a>
-
-*HAM repeater import*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.12/repeaters-gmrs.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.12/repeaters-gmrs.png" width="800" alt="GMRS repeater import"></a>
-
-*GMRS repeater import*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.12/flasher-db25d.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.12/flasher-db25d.png" width="800" alt="DB25-D matched BIN/JSON"></a>
-
-*DB25-D matched BIN/JSON*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.12/flasher-dm32.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.12/flasher-dm32.png" width="800" alt="DM-32UV matched BIN/JSON"></a>
-
-*DM-32UV matched BIN/JSON*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.12/flasher-dm1701.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.12/flasher-dm1701.png" width="800" alt="DM-1701 flash-only mode"></a>
-
-*DM-1701 flash-only mode*
-
-### CPS v0.4.10 — historical gallery
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/channel-dstar.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/channel-dstar.png" width="800" alt="D-STAR channel editor"></a>
-
-*D-STAR channel editor*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/channel-p25.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/channel-p25.png" width="800" alt="P25 channel editor"></a>
-
-*P25 channel editor*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/codeplug-dark.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/codeplug-dark.png" width="800" alt="Dark codeplug editor"></a>
-
-*Dark codeplug editor*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/codeplug-light.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/codeplug-light.png" width="800" alt="Light codeplug editor"></a>
-
-*Light codeplug editor*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/flasher-db25d.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/flasher-db25d.png" width="800" alt="DB25-D flasher"></a>
-
-*DB25-D flasher*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/flasher-dm1701.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/flasher-dm1701.png" width="800" alt="DM-1701 DFU flasher"></a>
-
-*DM-1701 DFU flasher*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/flasher-dm32.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/flasher-dm32.png" width="800" alt="DM-32UV flasher"></a>
-
-*DM-32UV flasher*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/ham-gmrs-zones.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/ham-gmrs-zones.png" width="800" alt="Separate HAM / GMRS zones"></a>
-
-*Separate HAM / GMRS zones*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/native-display.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/native-display.png" width="800" alt="Native display and units settings"></a>
-
-*Native display and units settings*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/native-settings.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/native-settings.png" width="800" alt="Offline native settings"></a>
-
-*Offline native settings*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/radio-digital-settings.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/radio-digital-settings.png" width="800" alt="Digital radio settings"></a>
-
-*Digital radio settings*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/repeaters-combined.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/repeaters-combined.png" width="800" alt="Combined repeater directory"></a>
-
-*Combined repeater directory*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/repeaters-gmrs.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/repeaters-gmrs.png" width="800" alt="GMRS repeater import"></a>
-
-*GMRS repeater import*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/repeaters-ham.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/repeaters-ham.png" width="800" alt="HAM repeater import"></a>
-
-*HAM repeater import*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/repeaters-metric.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/repeaters-metric.png" width="800" alt="Metric repeater distances"></a>
-
-*Metric repeater distances*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/satellite-profiles.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.10/satellite-profiles.png" width="800" alt="Satellite profiles"></a>
-
-*Satellite profiles*
-
-### CPS v0.4.9 — historical gallery
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.9/repeaters-combined.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.9/repeaters-combined.png" width="800" alt="Combined repeater directory"></a>
-
-*Combined repeater directory*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.9/repeaters-gmrs.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.9/repeaters-gmrs.png" width="800" alt="GMRS repeater import"></a>
-
-*GMRS repeater import*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.9/repeaters-ham.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.9/repeaters-ham.png" width="800" alt="HAM repeater import"></a>
-
-*HAM repeater import*
-
-### CPS v0.4.7 — historical gallery
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.7/repeaters-combined.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.7/repeaters-combined.png" width="800" alt="Combined repeater directory"></a>
-
-*Combined repeater directory*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.7/repeaters-gmrs.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.7/repeaters-gmrs.png" width="800" alt="GMRS repeater import"></a>
-
-*GMRS repeater import*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.7/repeaters-ham.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.7/repeaters-ham.png" width="800" alt="HAM repeater import"></a>
-
-*HAM repeater import*
-
-### CPS v0.4.3 — historical gallery
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.3/codeplug-dark.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.3/codeplug-dark.png" width="800" alt="Dark codeplug editor"></a>
-
-*Dark codeplug editor*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.3/codeplug-light.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.3/codeplug-light.png" width="800" alt="Light codeplug editor"></a>
-
-*Light codeplug editor*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.3/firmware-flasher.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.3/firmware-flasher.png" width="800" alt="Firmware flasher"></a>
-
-*Firmware flasher*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.3/native-settings.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.3/native-settings.png" width="800" alt="Offline native settings"></a>
-
-*Offline native settings*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.3/repeaters.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.3/repeaters.png" width="800" alt="Repeater import"></a>
-
-*Repeater import*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.3/satellites.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/cps-v0.4.3/satellites.png" width="800" alt="Satellite profiles"></a>
-
-*Satellite profiles*
-
-### Standard radio interface — FM, DMR, GPS, themes and menus
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/home_vfo.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/home_vfo.png" width="320" alt="160 by 128 FM VFO simulator screen"></a>
-
-*160 by 128 FM VFO simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/home_vfo.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/home_vfo.png" width="240" alt="240 by 320 FM VFO simulator screen"></a>
-
-*240 by 320 FM VFO simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/home_dmr_lastheard.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/home_dmr_lastheard.png" width="320" alt="160 by 128 DMR home / last heard simulator screen"></a>
-
-*160 by 128 DMR home / last heard simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/home_dmr_lastheard.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/home_dmr_lastheard.png" width="240" alt="240 by 320 DMR home / last heard simulator screen"></a>
-
-*240 by 320 DMR home / last heard simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/home_dual.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/home_dual.png" width="320" alt="160 by 128 Dual watch simulator screen"></a>
-
-*160 by 128 Dual watch simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/home_dual.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/home_dual.png" width="240" alt="240 by 320 Dual watch simulator screen"></a>
-
-*240 by 320 Dual watch simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/channels.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/channels.png" width="320" alt="160 by 128 Channel list simulator screen"></a>
-
-*160 by 128 Channel list simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/channels.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/channels.png" width="240" alt="240 by 320 Channel list simulator screen"></a>
-
-*240 by 320 Channel list simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/channel.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/channel.png" width="320" alt="160 by 128 Channel editor simulator screen"></a>
-
-*160 by 128 Channel editor simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/channel.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/channel.png" width="240" alt="240 by 320 Channel editor simulator screen"></a>
-
-*240 by 320 Channel editor simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/zones.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/zones.png" width="320" alt="160 by 128 Zones simulator screen"></a>
-
-*160 by 128 Zones simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/zones.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/zones.png" width="240" alt="240 by 320 Zones simulator screen"></a>
-
-*240 by 320 Zones simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/contacts.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/contacts.png" width="320" alt="160 by 128 Contacts simulator screen"></a>
-
-*160 by 128 Contacts simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/contacts.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/contacts.png" width="240" alt="240 by 320 Contacts simulator screen"></a>
-
-*240 by 320 Contacts simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/messages.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/messages.png" width="320" alt="160 by 128 DMR messaging simulator screen"></a>
-
-*160 by 128 DMR messaging simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/messages.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/messages.png" width="240" alt="240 by 320 DMR messaging simulator screen"></a>
-
-*240 by 320 DMR messaging simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/gps_sky.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/gps_sky.png" width="320" alt="160 by 128 GPS sky view simulator screen"></a>
-
-*160 by 128 GPS sky view simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/gps_sky.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/gps_sky.png" width="240" alt="240 by 320 GPS sky view simulator screen"></a>
-
-*240 by 320 GPS sky view simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/aprs_station.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/aprs_station.png" width="320" alt="160 by 128 APRS station details simulator screen"></a>
-
-*160 by 128 APRS station details simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/aprs_station.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/aprs_station.png" width="240" alt="240 by 320 APRS station details simulator screen"></a>
-
-*240 by 320 APRS station details simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/satellite_passes.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/satellite_passes.png" width="320" alt="160 by 128 Satellite pass prediction simulator screen"></a>
-
-*160 by 128 Satellite pass prediction simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/satellite_passes.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/satellite_passes.png" width="240" alt="240 by 320 Satellite pass prediction simulator screen"></a>
-
-*240 by 320 Satellite pass prediction simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/scan_actions.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/scan_actions.png" width="320" alt="160 by 128 Scan actions simulator screen"></a>
-
-*160 by 128 Scan actions simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/scan_actions.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/scan_actions.png" width="240" alt="240 by 320 Scan actions simulator screen"></a>
-
-*240 by 320 Scan actions simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/hotspot.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/hotspot.png" width="320" alt="160 by 128 Hotspot simulator screen"></a>
-
-*160 by 128 Hotspot simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/hotspot.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/hotspot.png" width="240" alt="240 by 320 Hotspot simulator screen"></a>
-
-*240 by 320 Hotspot simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/settings_sound.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/settings_sound.png" width="320" alt="160 by 128 Sound settings simulator screen"></a>
-
-*160 by 128 Sound settings simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/settings_sound.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/settings_sound.png" width="240" alt="240 by 320 Sound settings simulator screen"></a>
-
-*240 by 320 Sound settings simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/home_dmr__light.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/home_dmr__light.png" width="320" alt="160 by 128 Light theme simulator screen"></a>
-
-*160 by 128 Light theme simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/home_dmr__light.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/home_dmr__light.png" width="240" alt="240 by 320 Light theme simulator screen"></a>
-
-*240 by 320 Light theme simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/home_dmr__high_contrast.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/home_dmr__high_contrast.png" width="320" alt="160 by 128 High contrast theme simulator screen"></a>
-
-*160 by 128 High contrast theme simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/home_dmr__high_contrast.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/home_dmr__high_contrast.png" width="240" alt="240 by 320 High contrast theme simulator screen"></a>
-
-*240 by 320 High contrast theme simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/home_dmr__night.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/home_dmr__night.png" width="320" alt="160 by 128 Night red theme simulator screen"></a>
-
-*160 by 128 Night red theme simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/home_dmr__night.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/home_dmr__night.png" width="240" alt="240 by 320 Night red theme simulator screen"></a>
-
-*240 by 320 Night red theme simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/home_dmr__light_blue.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/160x128/home_dmr__light_blue.png" width="320" alt="160 by 128 Light blue accent simulator screen"></a>
-
-*160 by 128 Light blue accent simulator screen*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/home_dmr__light_blue.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/240x320/home_dmr__light_blue.png" width="240" alt="240 by 320 Light blue accent simulator screen"></a>
-
-*240 by 320 Light blue accent simulator screen*
-
-### Simulator contact sheets
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/sheets/160x128.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/sheets/160x128.png" width="800" alt="DB25-D full contact sheet"></a>
-
-*DB25-D full contact sheet*
-
-<a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/sheets/240x320.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/screens/sheets/240x320.png" width="800" alt="DM-32UV full contact sheet"></a>
-
-*DM-32UV full contact sheet*
+All firmware screenshots are simulator captures. CPS screenshots use test data or verified release files. No physical radio flashing or RF reception is implied.
 
 Both radios have Dark, Light, High Contrast, Night (red), and Night Shift Green themes, plus eight highlight colors
 outside the single-color night themes. MDC supports single-packet IDs with PTT send off by default; POCSAG supports
@@ -571,7 +156,7 @@ outside the single-color night themes. MDC supports single-packet IDs with PTT s
 
 | Gallery | Browse |
 |---|---|
-| Custom firmware and CPS | [All versioned screenshots](docs/ux/ke5eua/) |
+| Custom firmware and CPS | [All individual versioned screenshots](docs/ux/ke5eua/) |
 | DB25-D display size | [All 160 × 128 screens](docs/ux/screens/160x128/) · [Contact sheet](docs/ux/screens/sheets/160x128.png) |
 | DM-32UV display size | [All 240 × 320 screens](docs/ux/screens/240x320/) · [Contact sheet](docs/ux/screens/sheets/240x320.png) |
 | Other upstream display sizes | [Complete simulator gallery](docs/ux/screens/) |
