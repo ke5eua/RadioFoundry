@@ -5,6 +5,8 @@
 #define UI_H
 
 #include "ui_app.h"
+#include "config.h"
+#include <stddef.h>
 
 void ui_start(void);
 // The boot splash without the boot text, drawn as soon as the display is up (the start-up task, before the storage and
@@ -22,4 +24,8 @@ uint8_t ui_backlight(void);
 // apply. Lets a test hold a level whose PWM it measures
 void ui_brightness_override(uint8_t pct);
 
+#if CONFIG_CPS_SETTINGS && CONFIG_DEBUGLINK && CONFIG_UI_SETTINGS
+size_t ui_cps_settings_request(const uint8_t *req, uint16_t len, uint8_t *out, size_t cap);
+size_t ui_cps_settings_execute(const uint8_t *req, uint16_t len, uint8_t *out, size_t cap);
+#endif
 #endif

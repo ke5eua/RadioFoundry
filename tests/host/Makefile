@@ -21,7 +21,7 @@ SANITIZERS := address,undefined
 SANFLAGS := $(if $(filter 1,$(SANITIZE)),-fsanitize=$(SANITIZERS) -fno-sanitize-recover=undefined -fno-omit-frame-pointer)
 export ASAN_OPTIONS ?= abort_on_error=0:detect_stack_use_after_return=1:strict_string_checks=1
 export UBSAN_OPTIONS ?= print_stacktrace=1:halt_on_error=1
-CFLAGS  := -std=gnu99 -Wall -Wextra -Wno-unused-parameter -g $(COVFLAGS) $(SANFLAGS) -I$(CORE) -I$(ROOT)/drivers -Iout/gen '-D__attribute__(x)='  # the firmware's linker section attributes are ARM ELF only;
+CFLAGS  := -std=gnu99 -Wall -Wextra -Wno-unused-parameter -g $(COVFLAGS) $(SANFLAGS) -I$(CORE) -I$(ROOT)/drivers -Iout/gen -DCONFIG_KE5EUA_GREEN=1 -DCONFIG_KE5EUA_SPLASH=1 '-D__attribute__(x)='  # the firmware's linker section attributes are ARM ELF only;
 # out/gen: the language tables and the text keys i18n.h includes (below)
 # For the few tests that take minutes at -O0. Optimizing turns on _FORTIFY_SOURCE where the compiler defaults it (Ubuntu's
 # GCC: the CI runners), and its printf wrappers rely on always_inline, which CFLAGS' -D__attribute__(x)= removes, so they
@@ -144,7 +144,32 @@ lrrpTest: lrrpTest.c fuzz.h $(CORE)/dmr/dmrLrrp.c $(CORE)/dmr/dmrLrrp.h $(CORE)/
 FEC     := $(filter-out $(RXSEEN),$(wildcard $(CORE)/fec/*.c))
 TESTS   += fecTest airFramerTest
 fecTest: fecTest.c $(FEC) $(wildcard $(CORE)/fec/*.h)
-	$(CC) $(CFLAGS) -Wshadow -o $@ fecTest.c $(FEC)
+	$(CC) $(CFLAGS) -Wshadow -DCONFIG_DSTAR=1 -o $@ fecTest.c $(FEC)
+
+# D-STAR DV (core/dstar, docs/spec/dstar.md): the header coding against tools/dstar_ref.py's vectors, the soft
+# Viterbi decoder, slow data, whole transmissions through the deframer; then the engine on the air interface: two
+# engines back to back, and one transmission through the soft modem's transmitter and receiver
+TESTS   += dstarTest dstarEngineTest
+DSTARFR := $(CORE)/dstar/dstar_fec.c $(CORE)/dstar/dstar_frame.c $(CORE)/fec/conv.c $(CORE)/fec/crc16.c
+DSTAREN := $(DSTARFR) $(CORE)/dstar/dstar_engine.c $(CORE)/air/air_voice.c $(CORE)/air/air_session.c \
+	   $(CORE)/air/air_framer.c $(CORE)/air/air_softmodem.c $(CORE)/air/air_softmodem_tx.c
+
+dstarTest: dstarTest.c $(DSTARFR) $(wildcard $(CORE)/dstar/*.h) $(CORE)/fec/conv.h ../vectors/dstar.txt
+	$(CC) $(CFLAGS) -I. -Wshadow -DCONFIG_DSTAR=1 -o $@ dstarTest.c $(DSTARFR)
+
+dstarEngineTest: dstarEngineTest.c $(DSTAREN) $(wildcard $(CORE)/dstar/*.h $(CORE)/air/*.h)
+	$(CC) $(CFLAGS) -I$(ROOT)/hal -Wshadow -DCONFIG_DSTAR=1 -o $@ dstarEngineTest.c $(DSTAREN) -lm
+
+run: run-dstar
+run-dstar: dstarTest dstarEngineTest
+	./dstarTest
+	./dstarEngineTest
+ifneq ($(PYTHON),)
+	$(PYTHON) -B $(ROOT)/tools/dstar_ref.py --self-test
+	@$(PYTHON) -B $(ROOT)/tools/dstar_ref.py vectors | cmp -s - ../vectors/dstar.txt || \
+		{ echo "tests/vectors/dstar.txt differs from tools/dstar_ref.py vectors"; exit 1; }
+endif
+.PHONY: run-dstar
 
 # P25 data units, their FEC and a call through the framer (core/p25)
 P25     := $(CORE)/p25/p25_unit.c $(CORE)/p25/p25_rx.c $(CORE)/p25/p25_call.c
@@ -239,7 +264,17 @@ p25p2Test: p25p2Test.c $(P25P2) $(wildcard $(CORE)/p25/*.h) $(wildcard $(CORE)/a
 # The full-rate voice path: engine frames through the full-rate decoder to PCM blocks (core/imbe/imbeVoice.c)
 TESTS   += imbeVoiceTest
 imbeVoiceTest: imbeVoiceTest.c $(CORE)/imbe/imbeVoice.c $(CORE)/imbe/imbeVoice.h $(MBE) $(wildcard $(CORE)/mbe/*.h) $(CORE)/dsp/miclimit.h
-	$(CC) $(CFLAGS) -I$(ROOT)/hal -Wshadow -DCONFIG_IMBE=1 -o $@ imbeVoiceTest.c $(CORE)/imbe/imbeVoice.c $(MBE) -lm
+	$(CC) $(CFLAGS) -I$(ROOT)/hal -Wshadow -DCONFIG_IMBE=1 -DCONFIG_IMBE_TX_TRIM=1 -o $@ imbeVoiceTest.c $(CORE)/imbe/imbeVoice.c $(MBE) -lm
+# The same path on the 2400 bit/s codec (D-STAR's voice): beside the full-rate codec, and as a build with D-STAR alone
+# has it, without (none of the full-rate codec's files linked)
+TESTS   += imbeVoice2400Test imbeVoice2400OnlyTest
+MBECORE := $(filter-out $(CORE)/mbe/imbe_%.c,$(MBE))
+imbeVoice2400Test: imbeVoice2400Test.c $(CORE)/imbe/imbeVoice.c $(CORE)/imbe/imbeVoice.h $(MBE) $(MBE2400) $(FEC) $(wildcard $(CORE)/mbe/*.h)
+	$(CC) $(CFLAGS) -I$(ROOT)/hal -Wshadow -DCONFIG_IMBE=1 -DCONFIG_IMBE_FULL=1 -DCONFIG_MBE2400=1 -o $@ imbeVoice2400Test.c \
+		$(CORE)/imbe/imbeVoice.c $(MBE) $(MBE2400) $(FEC) -lm
+imbeVoice2400OnlyTest: imbeVoice2400Test.c $(CORE)/imbe/imbeVoice.c $(CORE)/imbe/imbeVoice.h $(MBECORE) $(MBE2400) $(FEC) $(wildcard $(CORE)/mbe/*.h)
+	$(CC) $(CFLAGS) -I$(ROOT)/hal -Wshadow -DCONFIG_IMBE=1 -DCONFIG_IMBE_FULL=0 -DCONFIG_MBE2400=1 -o $@ imbeVoice2400Test.c \
+		$(CORE)/imbe/imbeVoice.c $(MBECORE) $(MBE2400) $(FEC) -lm
 
 # Flattened peaks put back (core/dsp/flatfill.h)
 TESTS   += flatfillTest
@@ -318,8 +353,8 @@ POSLIB  := $(CORE)/position/position.c $(NMEALIB)
 APRSLIB := $(CORE)/aprs/ax25.c $(CORE)/aprs/hdlc.c $(CORE)/aprs/afsk.c $(CORE)/aprs/kiss.c $(CORE)/aprs/aprs_fmt.c \
            $(CORE)/aprs/aprs_beacon.c $(CORE)/aprs/aprs_igate.c
 
-aprsTest: aprsTest.c $(APRSLIB) $(NMEALIB) $(wildcard $(CORE)/aprs/*.h)
-	$(CC) $(CFLAGS) -o $@ aprsTest.c $(APRSLIB) $(NMEALIB) -lm
+aprsTest: aprsTest.c $(APRSLIB) $(CRC16) $(NMEALIB) $(wildcard $(CORE)/aprs/*.h)
+	$(CC) $(CFLAGS) -o $@ aprsTest.c $(APRSLIB) $(NMEALIB) -lm $(CRC16)
 
 run: $(TESTS)
 	./spkAuxTest
@@ -359,6 +394,8 @@ run: $(TESTS)
 	./p25TrunkTest
 	./p25p2Test
 	./imbeVoiceTest
+	./imbeVoice2400Test
+	./imbeVoice2400OnlyTest
 	./hrc6000AirTest
 	./radioKeysTest
 	./zoneShareTest
@@ -526,8 +563,26 @@ radioCoreTestAir: $(RCAIR) $(wildcard $(CORE)/radio/*.h) $(wildcard $(CORE)/dmr/
                   $(CORE)/ui/ui_svc.h $(wildcard $(CORE)/nxdn/*.h) $(wildcard $(CORE)/p25/*.h) $(wildcard $(CORE)/ysf/*.h) \
                   $(wildcard $(CORE)/air/*.h) $(wildcard $(CORE)/dmr/ambe/*.h)
 	$(CC) $(CFLAGS) $(CORE_HAL) -I. -DDMR_RX_TRACE=0 -DCONFIG_DMR_IP_GATEWAY=0 -DCONFIG_SFR=1 -DCONFIG_APRS=0 \
-		-DCONFIG_P25=1 -DCONFIG_NXDN=1 -DCONFIG_NXDN_SCRAMBLER=1 -DCONFIG_YSF=1 -DCONFIG_AIR_RAW=1 -DCONFIG_RADIO_DETOUR=1 \
+		-DCONFIG_P25=1 -DCONFIG_NXDN=1 -DCONFIG_NXDN_SCRAMBLER=1 -DCONFIG_YSF=1 -DCONFIG_AIR_RAW=1 -DCONFIG_RADIO_DETOUR=1 -DCONFIG_REPEATER_LIST=1 \
 		-o $@ $(RCAIR) -lm
+# D-STAR in the radio core (CONFIG_DSTAR), the only air mode of the build: the far end is a D-STAR engine on the fake
+# board.air, the voice goes through the PCM voice path on the 2400 bit/s codec (no full-rate codec linked), in the memory
+# the vocoder lends. And with every other air mode beside it, no lending vocoder for P25
+TESTS   += radioCoreTestDstar radioCoreTestAirDstar
+DSTARRC := $(CORE)/radio/radio_dstar.c $(CORE)/radio/radio_dstar_ur.c $(CORE)/dstar/dstar_engine.c \
+           $(CORE)/dstar/dstar_frame.c $(CORE)/dstar/dstar_fec.c $(CORE)/dstar/dstar_codeplug.c
+RCDSTAR := $(RCORE) $(DSTARRC) $(CORE)/radio/radio_air_mem.c $(CORE)/radio/radio_air_voice.c $(CORE)/air/air_voice.c \
+           $(CORE)/air/air_session.c $(CORE)/air/air_framer.c $(FEC) $(CORE)/imbe/imbeVoice.c $(CORE)/radio/radio_imbe.c \
+           $(MBECORE) $(MBE2400) $(CORE)/hostlink/build_info.c
+radioCoreTestDstar: $(RCDSTAR) $(wildcard $(CORE)/radio/*.h) $(wildcard $(CORE)/dmr/call/*.h) $(CORE)/dmr/dmrDataService.h \
+                    $(CORE)/ui/ui_svc.h $(wildcard $(CORE)/dstar/*.h) $(wildcard $(CORE)/air/*.h)
+	$(CC) $(CFLAGS) $(CORE_HAL) -I. -DDMR_RX_TRACE=0 -DCONFIG_DMR_IP_GATEWAY=0 -DCONFIG_SFR=1 -DCONFIG_APRS=0 \
+		-DCONFIG_DSTAR=1 -DCONFIG_AIR_RAW=1 -o $@ $(RCDSTAR) -lm
+radioCoreTestAirDstar: $(RCAIR) $(DSTARRC) $(MBE2400) $(wildcard $(CORE)/radio/*.h) $(wildcard $(CORE)/dmr/call/*.h) \
+                       $(CORE)/dmr/dmrDataService.h $(CORE)/ui/ui_svc.h $(wildcard $(CORE)/dstar/*.h) $(wildcard $(CORE)/air/*.h)
+	$(CC) $(CFLAGS) $(CORE_HAL) -I. -DDMR_RX_TRACE=0 -DCONFIG_DMR_IP_GATEWAY=0 -DCONFIG_SFR=1 -DCONFIG_APRS=0 \
+		-DCONFIG_P25=1 -DCONFIG_NXDN=1 -DCONFIG_NXDN_SCRAMBLER=1 -DCONFIG_YSF=1 -DCONFIG_DSTAR=1 -DCONFIG_AIR_RAW=1 \
+		-DCONFIG_RADIO_DETOUR=1 -DCONFIG_REPEATER_LIST=1 -o $@ $(RCAIR) $(DSTARRC) $(MBE2400) -lm
 # The same with a modem that plays the voice itself (play hooks): an NXDN and a YSF call's frames go to it, and the
 # board's speaker path opens for the call
 TESTS   += radioCoreTestAirModemVoice
@@ -621,7 +676,7 @@ FMONLY  := -DCONFIG_DMR=0 -DCONFIG_DMR_PRIVACY=0 -DCONFIG_DMR_TALKER_ALIAS=0 -DC
 APRSRT  := aprsRadioTest.c $(CORE)/radio/radio_sm.c $(CORE)/codeplug/codeplug_keys.c $(CORE)/radio/tones.c $(CORE)/radio/tx_limit.c $(CORE)/radio/volume_pot.c $(CORE)/radio/scan.c $(CORE)/radio/beep.c $(CORE)/radio/spk_aux.c $(CORE)/radio/sigtone.c \
            $(CORE)/radio/vibe.c $(CORE)/codeplug/codeplug_talk.c $(CORE)/codeplug/zone_shift.c $(CORE)/codeplug/zone_settle.c \
            $(CORE)/radio/battery.c $(CORE)/radio/morse.c $(CORE)/settings/settings.c $(CORE)/storage/storage.c \
-           $(CORE)/radio/radio_am.c $(CORE)/radio/radio_bcast.c $(CORE)/aprs/aprs.c $(CORE)/aprs/aprs_ax25.c $(CORE)/aprs/aprs_dmr.c $(CORE)/aprs/aprs_host.c $(APRSLIB) \
+           $(CORE)/radio/radio_am.c $(CORE)/radio/radio_bcast.c $(CORE)/aprs/aprs.c $(CORE)/aprs/aprs_ax25.c $(CORE)/aprs/aprs_dmr.c $(CORE)/aprs/aprs_host.c $(APRSLIB) $(CRC16) \
            $(CORE)/usbaudio/audio_mux.c $(CORE)/usbaudio/pcm_slip.c $(CORE)/ui/ui_svc_aprs.c \
            $(POSLIB) $(CORE)/ui/ui_svc_position.c
 
@@ -693,7 +748,7 @@ miclevelTest: miclevelTest.c $(ROOT)/drivers/audio/miclevel/miclevel.h
 	$(CC) $(CFLAGS) -Wshadow -o $@ miclevelTest.c -lm
 # ADC audio as PCM for the APRS demodulator (drivers/audio/adc_pcm): the ring, the bias, a packet through the demodulator
 TESTS   += adcPcmTest
-ADCPCM  := adcPcmTest.c $(CORE)/aprs/ax25.c $(CORE)/aprs/hdlc.c $(CORE)/aprs/afsk.c
+ADCPCM  := adcPcmTest.c $(CORE)/fec/crc16.c $(CORE)/aprs/ax25.c $(CORE)/aprs/hdlc.c $(CORE)/aprs/afsk.c
 adcPcmTest: $(ADCPCM) $(ROOT)/drivers/audio/adc_pcm/adc_pcm.h $(CORE)/aprs/afsk.h
 	$(CC) $(CFLAGS) -Wshadow -o $@ $(ADCPCM) -lm
 # The sample tap's codes (drivers/audio/sample_tap): the same levels as the boards' own formulas before it was shared
@@ -739,7 +794,7 @@ boardBandTest: boardBandTest.c $(ROOT)/hal/board.h
 	$(CC) $(CFLAGS) -I$(ROOT)/hal -Wshadow -o $@ boardBandTest.c
 
 run: run-core
-run-core: radioCoreTest radioTaskTest radioTaskTestModes radioCoreTestNoVfoDmr radioCoreTestModemVoice radioCoreTestNoAm radioCoreTestP25 radioCoreTestP25NoCodec radioCoreTestP25T radioCoreTestP25T2 radioCoreTestP25T2Lend radioCoreTestNxdn radioCoreTestNxdnModemVoice radioCoreTestP25Nxdn radioCoreTestAprs radioCoreTestAprsDmr radioFeaturesTest radioFeaturesTestNoDual roamTest radioListenBandsTest inputTest switchFollowTest aprsRadioTest quadratureTest serialmicTest anytoneMicTest btAtTest miclevelTest resampleTest tapStreamTest radioCoreTestAir radioCoreTestAirModemVoice \
+run-core: radioCoreTest radioTaskTest radioTaskTestModes radioCoreTestNoVfoDmr radioCoreTestModemVoice radioCoreTestNoAm radioCoreTestP25 radioCoreTestP25NoCodec radioCoreTestP25T radioCoreTestP25T2 radioCoreTestP25T2Lend radioCoreTestNxdn radioCoreTestNxdnModemVoice radioCoreTestP25Nxdn radioCoreTestAprs radioCoreTestAprsDmr radioFeaturesTest radioFeaturesTestNoDual roamTest radioListenBandsTest inputTest switchFollowTest aprsRadioTest quadratureTest serialmicTest anytoneMicTest btAtTest miclevelTest resampleTest tapStreamTest radioCoreTestAir radioCoreTestAirModemVoice radioCoreTestDstar radioCoreTestAirDstar \
           adcPcmTest sampleTapTest lineTapTest lineTonesTest rx2LinkTest rx2DmrTest dlMemTest keyassignTest volumePotTest volumePotTestTuned powerSwitchTest powerOffTest powerOffTestButton startUpTest boardBandTest batteryTest afskTonegenTest imageStampTest imageStampTestKept bt01Test btDevTest radioCoreTestYsfAprs
 	./aprsRadioTest
 	./afskTonegenTest
@@ -754,6 +809,8 @@ run-core: radioCoreTest radioTaskTest radioTaskTestModes radioCoreTestNoVfoDmr r
 	./radioCoreTestNxdnModemVoice
 	./radioCoreTestP25Nxdn
 	./radioCoreTestAir
+	./radioCoreTestDstar
+	./radioCoreTestAirDstar
 	./radioCoreTestAirModemVoice
 	./radioCoreTestYsfAprs
 	./radioCoreTestP25T
@@ -1041,7 +1098,7 @@ i18nTestDefault: i18nTest.c $(I18N) $(LANG_H) $(wildcard $(CORE)/ui/*.h $(CORE)/
 # the long-press rules; uiSim renders screens to PNG (make ui-gallery: docs/ux/screens/, contact sheets in
 # docs/ux/screens/sheets/). Built without the __attribute__ override above so the weak service stubs
 # (ui_svc_stub.c) give way to the simulator's.
-UIAPP   := $(UI) $(CORE)/ui/ui_app.c $(CORE)/ui/ui_menus.c $(CORE)/ui/ui_rooms.c $(CORE)/ui/ui_find.c $(CORE)/ui/ui_aprs.c $(CORE)/ui/ui_position.c $(CORE)/ui/ui_gps.c $(CORE)/ui/ui_satellite.c $(CORE)/ui/ui_dual.c $(CORE)/ui/ui_bt.c $(CORE)/bt/bt_kind.c $(CORE)/radio/tones.c \
+UIAPP   := $(UI) $(CORE)/ui/ui_app.c $(CORE)/ui/ui_menus.c $(CORE)/ui/ui_rooms.c $(CORE)/ui/ui_find.c $(CORE)/ui/ui_aprs.c $(CORE)/ui/ui_dstar.c $(CORE)/radio/radio_dstar_ur.c $(CORE)/ui/ui_position.c $(CORE)/ui/ui_gps.c $(CORE)/ui/ui_satellite.c $(CORE)/ui/ui_dual.c $(CORE)/ui/ui_bt.c $(CORE)/bt/bt_kind.c $(CORE)/radio/tones.c \
            $(CORE)/codeplug/codeplug_talk.c $(CORE)/codeplug/zone_edit.c $(CORE)/codeplug/zone_shift.c $(CORE)/radio/radio_am.c \
            $(CORE)/radio/radio_bcast.c $(CORE)/support/sha256.c $(CORE)/support/image_hash.c \
            $(CORE)/support/support_info.c sim/ui_sim.c sim/ui_png.c
@@ -1050,13 +1107,13 @@ ABOUT_H := out/gen/rfoundry_about.h
 $(shell python3 $(ROOT)/tools/gen_about.py $(ROOT)/AUTHORS $(ROOT)/platform/stm32f4/THIRD_PARTY $(ABOUT_H) >/dev/null)
 UIFLAGS := -std=gnu99 -Wall -Wextra -Wno-unused-parameter -Wshadow -g $(COVFLAGS) $(SANFLAGS) -I$(CORE) -I$(ROOT)/hal -I. -Iout/gen \
            '-DGFX_FB_BYTES=(320u*320u*2u)' -DGFX_MAX_ROWS=320 -DCONFIG_FONT_XL=1 -DFONT_BOTH -DGFX_INDEXED=1 -DGFX_FIT_TRACE \
-           -DCONFIG_BT=1 -DCONFIG_FOTA=1
+           -DCONFIG_BT=1 -DCONFIG_FOTA=1 -DCONFIG_KE5EUA_GREEN=1 -DCONFIG_KE5EUA_SPLASH=1
 UIDEPS  := $(UIAPP) $(ABOUT_H) $(LANG_H) $(wildcard $(CORE)/ui/*.h $(CORE)/ui/fonts/*.inc sim/ui_sim.h)
 TESTS   += uiFlowTest uiFlowTestNoColor uiSim
 TESTS   += uiFlowTestSatellite uiSimLangs
 
 uiFlowTest: uiFlowTest.c $(UIDEPS)
-	$(CC) $(UIFLAGS) -DCONFIG_P25=1 -DCONFIG_P25_TRUNK=1 -DCONFIG_NXDN=1 -DCONFIG_YSF=1 -DCONFIG_BENCH_DIAG=1 -o $@ uiFlowTest.c $(UIAPP) -lz
+	$(CC) $(UIFLAGS) -DCONFIG_P25=1 -DCONFIG_P25_TRUNK=1 -DCONFIG_NXDN=1 -DCONFIG_YSF=1 -DCONFIG_DSTAR=1 -DCONFIG_BENCH_DIAG=1 -o $@ uiFlowTest.c $(UIAPP) -lz
 
 # The same flows built as a radio with only a monochrome screen builds them (CONFIG_UI_COLOR=n): no color rows;
 # without a translation (CONFIG_LANG_ES=n): the Language screen dims Spanish; and with the backlight tests
@@ -1475,6 +1532,18 @@ run: run-taskStack
 run-taskStack: taskStackTest
 	./taskStackTest
 .PHONY: run-taskStack
+
+# D-STAR on the debug link: the dstar and dstar_rx view sections, DL_CMD_DSTAR, the counter reset
+# (core/debuglink/debuglink_view_dstar.c; the radio core and the voice path are faked)
+DLDSTAR := debuglinkDstarTest.c $(CORE)/debuglink/debuglink_view_dstar.c $(CORE)/debuglink/dl_fmt.c
+TESTS   += debuglinkDstarTest
+debuglinkDstarTest: $(DLDSTAR) $(wildcard $(CORE)/debuglink/*.h) $(CORE)/radio/radio_dstar.h $(CORE)/imbe/imbeVoice.h
+	$(CC) $(CFLAGS) -I$(ROOT)/hal -Wshadow -DCONFIG_DSTAR=1 -o $@ $(DLDSTAR)
+
+run: run-debuglinkDstar
+run-debuglinkDstar: debuglinkDstarTest
+	./debuglinkDstarTest
+.PHONY: run-debuglinkDstar
 
 # The RTOS heap's size (core/app/rtos_heap.h): every order of taking and freeing the blocks fits
 TESTS   += rtosHeapTest
@@ -2260,6 +2329,24 @@ run-nxdncp: nxdnCodeplugTest
 	./nxdnCodeplugTest
 .PHONY: run-nxdncp
 
+# D-STAR in the codeplug (core/dstar/dstar_codeplug.c): the shared vectors, the field filter, a channel's fields from
+# its tag, the radio-wide record, the editor's writer; built with CONFIG_DSTAR off as well, where only the registry and
+# the parked channel are checked
+TESTS   += dstarCodeplugTest dstarCodeplugOffTest
+DSTARCP := $(CPTAG) $(CORE)/codeplug/codeplug_tag.c $(CORE)/codeplug/codeplug_records.c $(CORE)/dstar/dstar_codeplug.c
+
+dstarCodeplugTest: dstarCodeplugTest.c $(DSTARCP) $(wildcard $(CORE)/codeplug/*.h $(CORE)/dstar/*.h) ../vectors/channel-modes.txt
+	$(CC) $(CFLAGS) -I$(ROOT)/hal -I. -Wshadow -DCONFIG_DSTAR=1 -o $@ dstarCodeplugTest.c $(DSTARCP)
+
+dstarCodeplugOffTest: dstarCodeplugTest.c $(DSTARCP) $(wildcard $(CORE)/codeplug/*.h $(CORE)/dstar/*.h)
+	$(CC) $(CFLAGS) -I$(ROOT)/hal -I. -Wshadow -DCONFIG_DSTAR=0 -o $@ dstarCodeplugTest.c $(DSTARCP)
+
+run: run-dstarcp
+run-dstarcp: dstarCodeplugTest dstarCodeplugOffTest
+	./dstarCodeplugTest
+	./dstarCodeplugOffTest
+.PHONY: run-dstarcp
+
 TESTS   += ysfCodeplugTest
 YSFCP   := $(CPTAG) $(CORE)/codeplug/codeplug_talk.c $(CORE)/codeplug/codeplug_tag.c $(CORE)/codeplug/codeplug_records.c $(CORE)/ysf/ysf_codeplug.c
 
@@ -2644,3 +2731,79 @@ run: run-hrc-pcm
 run-hrc-pcm: hrc7000PcmTest
 	./hrc7000PcmTest
 .PHONY: run-hrc-pcm
+
+TESTS += rptListTest acarsTest
+rptListTest: rptListTest.c $(CORE)/codeplug/rpt_list.c $(CORE)/aprs/aprs_fmt.c sim/sim_flash.c
+	$(CC) $(CFLAGS) -I$(ROOT)/hal -I. -Wshadow -DCONFIG_REPEATER_LIST=1 -o $@ $^ -lm
+acarsTest: acarsTest.c $(CORE)/acars/acars.c
+	$(CC) $(CFLAGS) -I$(ROOT)/hal -I. -Wshadow -o $@ $^ -lm
+
+TESTS += aprsRadioAcarsTest
+aprsRadioAcarsTest: $(APRSRT) $(CORE)/acars/acars.c $(CORE)/acars/acars_rx.c
+	$(CC) $(CFLAGS) $(CORE_HAL) -I. $(FMONLY) -DCONFIG_ACARS=1 -o $@ $^ -lm
+
+# Targeted UI integration build of the otherwise optional RF tools.
+PORT_UI := $(UIAPP) $(CORE)/codeplug/rpt_list.c $(CORE)/aprs/aprs_fmt.c $(CORE)/ui/ui_rpt.c $(CORE)/ui/ui_acars.c $(CORE)/acars/acars.c sim/sim_repeaters.c
+uiFlowTestPort: uiFlowTest.c $(PORT_UI) $(UIDEPS)
+	$(CC) $(UIFLAGS) -DCONFIG_REPEATER_LIST=1 -DCONFIG_ACARS=1 -o $@ uiFlowTest.c $(PORT_UI) -lm -lz
+run: run-radiofoundry-port
+run-radiofoundry-port: rptListTest acarsTest aprsRadioAcarsTest uiFlowTestPort db25dSpeakerRouteTest
+	@mkdir -p out
+	python3 $(ROOT)/tools/repeaters/rptlist.py build sim/sim_repeaters.csv --out out/rpt-list-test.bin --built 0
+	./rptListTest out/rpt-list-test.bin flash > out/rpt-list-test.log
+	grep "damaged: refused" out/rpt-list-test.log
+	grep "short map: refused" out/rpt-list-test.log
+	./acarsTest
+	./aprsRadioAcarsTest
+	./db25dSpeakerRouteTest
+	./uiFlowTestPort --port
+	python3 rptlistToolTest.py
+.PHONY: run-radiofoundry-port
+
+# The direct CPS menu protocol uses the same UI descriptors in the simulator.
+cpsSettingsMenuTest: cpsSettingsMenuTest.c $(UIDEPS)
+	$(CC) $(UIFLAGS) -DCONFIG_CPS_SETTINGS=1 -DCONFIG_DEBUGLINK=1 -DCONFIG_P25=1 -DCONFIG_NXDN=1 -DCONFIG_YSF=1 -DCONFIG_DSTAR=1 -o $@ cpsSettingsMenuTest.c $(UIAPP) -lz
+
+TESTS += pocsagTest
+pocsagTest: pocsagTest.c $(CORE)/pocsag/pocsag.c $(CORE)/pocsag/pocsag_demod.c
+	$(CC) $(CFLAGS) -o $@ $^
+run: run-pocsag
+run-pocsag: pocsagTest aprsRadioPocsagTest cpsSettingsPocsagTest
+	./pocsagTest
+	./aprsRadioPocsagTest
+	./cpsSettingsPocsagTest
+.PHONY: run-pocsag
+
+TESTS += aprsRadioPocsagTest
+aprsRadioPocsagTest: $(APRSRT) $(wildcard $(CORE)/pocsag/*.c)
+	$(CC) $(CFLAGS) $(CORE_HAL) -I. $(FMONLY) -DCONFIG_POCSAG=1 -o $@ $^ -lm
+
+cpsSettingsPocsagTest: cpsSettingsMenuTest.c $(UIDEPS) $(CORE)/ui/ui_pocsag.c
+	$(CC) $(UIFLAGS) -DCONFIG_CPS_SETTINGS=1 -DCONFIG_DEBUGLINK=1 -DCONFIG_P25=1 -DCONFIG_NXDN=1 -DCONFIG_YSF=1 -DCONFIG_DSTAR=1 -DCONFIG_POCSAG=1 -o $@ cpsSettingsMenuTest.c $(UIAPP) $(CORE)/ui/ui_pocsag.c -lz
+uiFlowTestPocsag: uiFlowTest.c $(PORT_UI) $(UIDEPS) $(CORE)/ui/ui_pocsag.c
+	$(CC) $(UIFLAGS) -DCONFIG_REPEATER_LIST=1 -DCONFIG_ACARS=1 -DCONFIG_POCSAG=1 -o $@ uiFlowTest.c $(PORT_UI) $(CORE)/ui/ui_pocsag.c -lm -lz
+
+TESTS += mdcTest
+mdcTest: mdcTest.c $(CORE)/mdc/mdc.c $(CORE)/aprs/afsk.c $(CORE)/aprs/hdlc.c $(CORE)/fec/crc16.c
+	$(CC) $(CFLAGS) -o $@ $^
+run: run-mdc
+run-mdc: mdcTest
+	./mdcTest
+.PHONY: run-mdc
+
+TESTS += aprsRadioMdcTest
+aprsRadioMdcTest: $(APRSRT) $(wildcard $(CORE)/mdc/*.c) $(wildcard $(CORE)/pocsag/*.c) $(wildcard $(CORE)/acars/*.c)
+	$(CC) $(CFLAGS) $(CORE_HAL) -I. $(FMONLY) -DCONFIG_MDC1200=1 -DCONFIG_POCSAG=1 -DCONFIG_ACARS=1 -o $@ $^ -lm
+
+cpsSettingsMdcTest: cpsSettingsMenuTest.c $(UIDEPS) $(CORE)/ui/ui_mdc.c $(CORE)/ui/ui_pocsag.c
+	$(CC) $(UIFLAGS) -DCONFIG_CPS_SETTINGS=1 -DCONFIG_DEBUGLINK=1 -DCONFIG_P25=1 -DCONFIG_NXDN=1 -DCONFIG_YSF=1 -DCONFIG_DSTAR=1 -DCONFIG_POCSAG=1 -DCONFIG_MDC1200=1 -o $@ cpsSettingsMenuTest.c $(UIAPP) $(CORE)/ui/ui_mdc.c $(CORE)/ui/ui_pocsag.c -lz
+run-mdc-integration: aprsRadioMdcTest cpsSettingsMdcTest
+	./aprsRadioMdcTest
+	./cpsSettingsMdcTest
+run: run-mdc-integration
+.PHONY: run-mdc-integration
+
+uiFlowTestMdc: uiFlowTest.c $(PORT_UI) $(UIDEPS) $(CORE)/ui/ui_mdc.c $(CORE)/ui/ui_pocsag.c
+	$(CC) $(UIFLAGS) -DCONFIG_REPEATER_LIST=1 -DCONFIG_ACARS=1 -DCONFIG_POCSAG=1 -DCONFIG_MDC1200=1 -o $@ uiFlowTest.c $(PORT_UI) $(CORE)/ui/ui_mdc.c $(CORE)/ui/ui_pocsag.c -lm -lz
+uiSimMdc: uiSim.c $(PORT_UI) $(UIDEPS) $(CORE)/ui/ui_mdc.c $(CORE)/ui/ui_pocsag.c
+	$(CC) $(UIFLAGS) -DCONFIG_REPEATER_LIST=1 -DCONFIG_ACARS=1 -DCONFIG_POCSAG=1 -DCONFIG_MDC1200=1 -o $@ uiSim.c $(PORT_UI) $(CORE)/ui/ui_mdc.c $(CORE)/ui/ui_pocsag.c -lm -lz

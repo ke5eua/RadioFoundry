@@ -169,6 +169,15 @@ endif
 ifeq ($(CONFIG_APRS),y)
 CORE_DIRS += core/aprs
 endif
+ifeq ($(CONFIG_POCSAG),y)
+CORE_DIRS += core/pocsag
+endif
+ifeq ($(CONFIG_MDC1200),y)
+CORE_DIRS += core/mdc
+endif
+ifeq ($(CONFIG_ACARS),y)
+CORE_DIRS += core/acars
+endif
 ifeq ($(CONFIG_AIR),y)
 CORE_DIRS += core/air core/fec
 endif
@@ -180,6 +189,9 @@ CORE_DIRS += core/nxdn
 endif
 ifeq ($(CONFIG_YSF),y)
 CORE_DIRS += core/ysf
+endif
+ifeq ($(CONFIG_DSTAR),y)
+CORE_DIRS += core/dstar
 endif
 ifeq ($(CONFIG_MBE),y)
 CORE_DIRS += core/mbe

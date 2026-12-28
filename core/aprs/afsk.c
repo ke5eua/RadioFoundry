@@ -36,6 +36,8 @@ void afsk_mod_init(afsk_mod_t *m, uint32_t rate)
 	m->rate = rate;
 }
 
+void afsk_mod_space(afsk_mod_t *m, uint16_t hz) { m->space_hz = hz; }
+
 void afsk_mod_mark_gain(afsk_mod_t *m, uint16_t q12)
 {
 	m->mark_q12 = q12;
@@ -43,7 +45,7 @@ void afsk_mod_mark_gain(afsk_mod_t *m, uint16_t q12)
 
 size_t afsk_mod(afsk_mod_t *m, const uint8_t *tones, uint32_t nbits, int16_t amp, int16_t *out, size_t max)
 {
-	uint32_t inc_mark = phase_inc(AFSK_MARK_HZ, m->rate), inc_space = phase_inc(AFSK_SPACE_HZ, m->rate);
+	uint32_t inc_mark = phase_inc(AFSK_MARK_HZ, m->rate), inc_space = phase_inc(m->space_hz ? m->space_hz : AFSK_SPACE_HZ, m->rate);
 	// Full scale: the gain never wraps a sample
 	int32_t amp_mark = m->mark_q12 ? fxp_clamp(((int32_t)amp * m->mark_q12) >> 12, -32767, 32767) : amp;
 	size_t n = 0;
@@ -96,7 +98,7 @@ size_t afsk_mod(afsk_mod_t *m, const uint8_t *tones, uint32_t nbits, int16_t amp
 _Static_assert(HP_A(AFSK_WIN_MAX * AFSK_BAUD + AFSK_BAUD / 2u - 1u) <= HP_A_MIX_MAX,
 	       "AFSK_HPF_HZ too low for AFSK_RATE_MAX: the high passed path's mix would overflow 32 bits");
 
-bool afsk_demod_init(afsk_demod_t *d, uint32_t rate, afsk_frame_fn fn, void *ctx)
+static bool demod_init(afsk_demod_t *d, uint32_t rate, uint16_t space, afsk_frame_fn fn, void *ctx)
 {
 	memset(d, 0, sizeof(*d));
 	uint32_t win = (rate + AFSK_BAUD / 2u) / AFSK_BAUD;
@@ -107,7 +109,7 @@ bool afsk_demod_init(afsk_demod_t *d, uint32_t rate, afsk_frame_fn fn, void *ctx
 	d->hp_a = HP_A(rate);
 	d->win = (uint16_t)win;
 	d->inc_mark = phase_inc(AFSK_MARK_HZ, rate);
-	d->inc_space = phase_inc(AFSK_SPACE_HZ, rate);
+	d->inc_space = phase_inc(space, rate);
 	d->back_mark = d->inc_mark * win;
 	d->back_space = d->inc_space * win;
 	d->pll_step = (int32_t)phase_inc(AFSK_BAUD, rate);
@@ -126,6 +128,19 @@ bool afsk_demod_init(afsk_demod_t *d, uint32_t rate, afsk_frame_fn fn, void *ctx
 }
 
 // |(i, q)| within about 3 %: max(M, 7/8 M + 1/2 m) of the larger and smaller part
+bool afsk_demod_init(afsk_demod_t *d, uint32_t rate, afsk_frame_fn fn, void *ctx)
+{
+	return demod_init(d, rate, AFSK_SPACE_HZ, fn, ctx);
+}
+
+bool afsk_demod_tones_init(afsk_demod_t *d, uint32_t rate, uint16_t space_hz, afsk_bit_fn fn, void *ctx)
+{
+	if (!fn || !space_hz || !demod_init(d, rate, space_hz, NULL, ctx))
+		return false;
+	d->tone_fn = fn;
+	return true;
+}
+
 static uint32_t mag(int32_t i, int32_t q)
 {
 	uint32_t a = (uint32_t)(i < 0 ? -i : i), b = (uint32_t)(q < 0 ? -q : q);
@@ -184,9 +199,11 @@ static void path_sample(afsk_demod_t *d, afsk_path_t *p, int32_t x, int32_t x_ol
 		if (p == &d->path[0]) {
 			d->bits++;
 		}
-		size_t n = hdlc_dec_bit(&p->hdlc, mark);
-		if (n != 0) {
-			deliver(d, &p->hdlc, n);
+		if (d->tone_fn) {
+			d->tone_fn((unsigned)(p - d->path), mark, d->ctx);
+		} else {
+			size_t n = hdlc_dec_bit(&p->hdlc, mark);
+			if (n != 0) deliver(d, &p->hdlc, n);
 		}
 	}
 	if (mark != p->last_mark) {

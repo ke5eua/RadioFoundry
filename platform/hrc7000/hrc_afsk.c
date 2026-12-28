@@ -170,8 +170,8 @@ static void run(void)
 
 static bool tx_start(const uint8_t *t, uint16_t n, uint16_t baud, uint16_t mark, uint16_t space, uint8_t level)
 {
-	if (modem == NULL || busy || n == 0 || baud != AFSK_BAUD || mark != AFSK_MARK_HZ || space != AFSK_SPACE_HZ) {
-		return false;	// afsk_mod makes Bell 202 only
+	if (modem == NULL || busy || n == 0 || baud != AFSK_BAUD || mark != AFSK_MARK_HZ || (space != AFSK_SPACE_HZ && !(CONFIG_MDC1200 && space == 1800u))) {
+		return false;	// unsupported tone pair
 	}
 	if (!route(true)) {
 		return false;
@@ -181,6 +181,7 @@ static bool tx_start(const uint8_t *t, uint16_t n, uint16_t baud, uint16_t mark,
 	int32_t a = (int32_t)level * hooks->amp_per_level;
 	amp = (int16_t)(a > 32000 ? 32000 : a);
 	afsk_mod_init(&mod, 8000u);
+	afsk_mod_space(&mod, space);
 	afsk_mod_mark_gain(&mod, hooks->mark_q12);
 	run();
 	return true;

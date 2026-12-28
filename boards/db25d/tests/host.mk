@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 The RadioFoundry Authors
+# Copyright (c) 2026 Michael D. Hopwood Jr.
 # This board's host tests, included by tests/host/Makefile and run from there. HERE is this directory, read while the
 # file is included; recipes use $< (the test, first) and $^ instead, which keep the paths they were given
 HERE := $(dir $(lastword $(MAKEFILE_LIST)))
@@ -25,3 +26,9 @@ run-boards:: db25dCalTest bootDb25dTest displayDb25dTest
 	./db25dCalTest
 	./bootDb25dTest
 	./displayDb25dTest
+
+TESTS += db25dSpeakerRouteTest
+db25dSpeakerRouteTest: $(HERE)db25dSpeakerRouteTest.c $(HERE)../speaker_route.h
+	$(CC) $(CFLAGS) -Wshadow -o $@ $<
+run-boards:: db25dSpeakerRouteTest
+	./db25dSpeakerRouteTest

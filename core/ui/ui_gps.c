@@ -10,6 +10,7 @@
 #include <string.h>
 #include "ui_nav.h"
 #include "fmt.h"
+#include "ui_svc.h"
 #include "i18n.h"
 
 enum { PG_STATUS, PG_SKY, PG_SIGNAL, PG_GRID, PG_COUNT };
@@ -40,7 +41,7 @@ static color_t sys_color(uint8_t sys)
 		RGB565(0x00, 0x58, 0xC8), RGB565(0xC0, 0x18, 0x18), RGB565(0x98, 0x70, 0x00), RGB565(0x00, 0x80, 0x38),
 		RGB565(0x78, 0x30, 0xC0),
 	};
-	if (!CONFIG_UI_COLOR || gfx_bpp() == 1 || sys >= UI_GNSS_COUNT || ui_theme_get() == UI_THEME_NIGHT)
+	if (!CONFIG_UI_COLOR || gfx_bpp() == 1 || sys >= UI_GNSS_COUNT || (ui_theme_get() == UI_THEME_NIGHT || (CONFIG_KE5EUA_GREEN && ui_theme_get() == UI_THEME_NIGHT_GREEN)))
 		return ui_col.fg;
 	bool light_bg = ((ui_col.bg >> 5) & 0x3Fu) > 0x20u;
 	return light_bg ? light[sys] : dark[sys];
@@ -206,15 +207,13 @@ static void draw_status(const ui_position_t *p, int y)
 		}
 		if (p->alt_ok) {
 			sb_init(&b, buf, sizeof buf);
-			sb_i32(&b, p->alt_m);
-			sb_str(&b, " m");
+			sb_altitude(&b, p->alt_m, ui_svc_setting_get(UI_SET_US_UNITS) != 0);
 			if (!row(&y, TR(GPS_LABEL_ALT, "Alt"), buf, ui_col.fg))
 				return;
 		}
 		if (p->speed_kmh != 0xFFFFu) {
 			sb_init(&b, buf, sizeof buf);
-			sb_u32(&b, p->speed_kmh, 1);
-			sb_str(&b, " km/h");
+			sb_speed(&b, p->speed_kmh, ui_svc_setting_get(UI_SET_US_UNITS) != 0);
 			if (p->course != 0xFFFFu) {
 				sb_chr(&b, ' ');
 				sb_compass(&b, p->course);

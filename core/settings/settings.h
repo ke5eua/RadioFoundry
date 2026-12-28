@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 The RadioFoundry Authors
+// Copyright (c) 2026 Michael D. Hopwood Jr.
 // The radio's own settings, kept across power cycles (docs/spec/settings-store.md): where the radio was (zone,
 // channel, VFO), the VFO's settings and the user's preferences. Stored as versioned records appended to a ring of
 // flash sectors (board.flash->map settings area): a record is valid only once its commit word is programmed, so a
@@ -264,7 +265,15 @@ typedef struct {
 	// DMR AES: the end of the MI positions reserved for our overs (dmrAesSeq_t, dmr-voice.md 5.1; appended: an older
 	// record reads 0, no position yet). A restart starts here, past every position sent
 	uint32_t aes_mi_res;
+	uint32_t theme_extra;		// bit 0: green theme; bit 1: US customary units; old records read 0
+	uint32_t pager_cfg; // bits 0-20 capcode, bit 21 filter enabled, bits 22-23 baud (0=1200)
+	uint32_t mdc_cfg; // unit ID in bits 0-15; RX and PTT ID options below
 } settings_t;
+
+#define SETTINGS_MDC_RX (1u << 16)
+#define SETTINGS_MDC_BEGIN (1u << 17)
+#define SETTINGS_MDC_END (1u << 18)
+#define SETTINGS_MDC_TX_MASK (SETTINGS_MDC_BEGIN | SETTINGS_MDC_END)
 
 // Pages: settings_t is stored as records of SETTINGS_PAGE_BYTES each (settings-store.md 2.1). Only the pages its size
 // needs are written, each with its own length, so settings_t grows by appending fields; the record's page field
@@ -377,7 +386,20 @@ static inline void settings_set_aprs_cp_ssid(settings_t *s, uint8_t ssid_plus_1)
 #define SETTINGS_HOME_LABEL_FIRST	0x80u
 // Each reader has an _of form that takes the field's value, for a caller that read just that field (SETTINGS_FIELD)
 static inline uint8_t settings_theme_of(uint8_t theme) { return theme & SETTINGS_SMALL_MASK; }
-static inline uint8_t settings_theme(const settings_t *s) { return settings_theme_of(s->theme); }
+#define SETTINGS_THEME_NIGHT_GREEN 4u
+#define SETTINGS_DISPLAY_US_UNITS 2u
+static inline uint8_t settings_theme_extended(uint8_t theme, uint32_t extra)
+{
+	return CONFIG_KE5EUA_GREEN && settings_theme_of(theme) == 0 && (extra & 1u) != 0 ?
+		SETTINGS_THEME_NIGHT_GREEN : settings_theme_of(theme);
+}
+static inline uint8_t settings_theme(const settings_t *s) { return settings_theme_extended(s->theme, s->theme_extra); }
+static inline void settings_set_theme(settings_t *s, uint8_t theme)
+{
+	bool green = CONFIG_KE5EUA_GREEN && theme == SETTINGS_THEME_NIGHT_GREEN;
+	s->theme = (uint8_t)((s->theme & ~SETTINGS_SMALL_MASK) | (green ? 0 : theme & SETTINGS_SMALL_MASK));
+	s->theme_extra = (s->theme_extra & ~1u) | (green ? 1u : 0u);
+}
 static inline uint8_t settings_updown_home_of(uint8_t updown_home)
 {
 	return (updown_home & 3u) <= 2u ? updown_home & 3u : 0;
@@ -411,8 +433,8 @@ static inline void settings_set_crash_contact(settings_t *s, uint16_t num)
 
 // settings_t.sound_flags (bits 2..3 reserved, 0)
 #define SETTINGS_KNOB_LOCK		0x01u	// the volume knob does nothing while the keys are locked (Settings > Key lock > Knob when locked Off)
-#define SETTINGS_SOUND_HANDSET_SPK	0x02u	// the hand microphone's speaker plays beside the radio's own (Settings > Sound > Hand mic
-						// speaker; 0 = off, as an older record reads). radio_set_speaker_out, SPK_OUT_HANDSET
+#define SETTINGS_SOUND_HANDSET_SPK	0x02u	// the hand microphone's speaker instead of the built-in speaker (Settings > Sound > Audio output;
+						// 0 = Built-in, as an older record reads). radio_set_speaker_out, SPK_OUT_HANDSET
 #define SETTINGS_TONES_OFF_SHIFT	4	// radio_settings_t.tones_off, the radio's own copy of the codeplug's tone keys
 #define SETTINGS_TONES_OFF_MASK		0xF0u
 

@@ -337,19 +337,19 @@ const LEFT = (() => {
 })();
 // gone: the ones that left; the record: the presets' features now, with extra and without lacks.
 // tooBig(features): bytes a build of them is over the radio's flash, or 0; builds: the service makes the others
-const updatePage = async ({ gone, extra = [], lacks = [], preset = "full", tooBig = () => 0, builds = false }) => {
-	const now = LEFT.radio.config.full.filter((n) => !gone.includes(n)).sort();
-	const radio = new FakeVersionRadio(FB.boards[LEFT.radio.flash.board].debuglink_names[0], { preset });
+const updatePage = async ({ gone, extra = [], lacks = [], preset = "full", tooBig = () => 0, builds = false, selected = LEFT.radio }) => {
+	const now = selected.config.full.filter((n) => !gone.includes(n)).sort();
+	const radio = new FakeVersionRadio(FB.boards[selected.flash.board].debuglink_names[0], { preset });
 	const features = [...now.filter((n) => !lacks.includes(n)), ...extra];
-	const radios = (d) => ({ ...d, radios: d.radios.map((r) => (r.id !== LEFT.radio.id ? r
+	const radios = (d) => ({ ...d, radios: d.radios.map((r) => (r.id !== selected.id ? r
 		: { ...r, config: Object.fromEntries(Object.entries(r.config).map(([id, on]) => [id, on.filter((n) => !gone.includes(n))])) })) });
 	const p = await openPage("#update", { radio, radios, service: (url, init) => {
 		if (url.includes("builds/match")) return { features, from_update: false };
 		const over = init.method === "POST" && url.endsWith("/builds") ? tooBig(JSON.parse(init.body).features) : 0;
-		return over ? { id: "b", status: "failed", error: `too big: FLASH overflowed by ${over} bytes` } : builds ? built(LEFT.radio)(url) : undefined;
+		return over ? { id: "b", status: "failed", error: `too big: FLASH overflowed by ${over} bytes` } : builds ? built(selected)(url) : undefined;
 	} });
 	await p.press("Connect", 300);
-	await p.until(new RegExp(LEFT.radio.name));
+	await p.until(new RegExp(selected.name));
 	return { p, now };
 };
 const allSent = (p) => p.calls.map((c) => c.match(/POST \S+\/builds (\{.*)/)?.[1]).filter(Boolean).map((x) => JSON.parse(x).features);
@@ -455,11 +455,13 @@ test("Edit Build keeps its label and the changes, and Undo Changes is there only
 	assert.deepEqual(buttons(), [1, 0]);
 });
 
+const LANGUAGE_RADIO = RADIOS.find((r) => r.flash.backend !== "anytone-update" && !r.variant_of && !r.variant_boards?.length && r.config.full.includes("LANG_ES") && r.config.amateur.includes("LANG_ES"));
+
 test("Undo Changes after an edited build that left a language out: the radio's own build keeps the language", async () => {
-	const full = LEFT.radio.config.full, own = full.filter((n) => /^LANG_/.test(n));
-	assert.ok(own.length && own.some((n) => LEFT.radio.config.amateur.includes(n)), "a language in both presets");
+	const full = LANGUAGE_RADIO.config.full, own = full.filter((n) => /^LANG_/.test(n));
+	assert.ok(own.length && own.some((n) => LANGUAGE_RADIO.config.amateur.includes(n)), "a language in both presets");
 	// only the edited build is too big with its languages
-	const { p } = await updatePage({ gone: [], builds: true, tooBig: (on) => (on.length < full.length && own.some((n) => on.includes(n)) ? 30000 : 0) });
+	const { p } = await updatePage({ selected: LANGUAGE_RADIO, gone: [], builds: true, tooBig: (on) => (on.length < full.length && own.some((n) => on.includes(n)) ? 30000 : 0) });
 	await p.press("Edit Build", 300);
 	await p.press("For amateur radio", 100);
 	await p.press("Build Firmware", 600);
@@ -513,11 +515,11 @@ test("a custom build too big for the radio opens in Edit Build with its own feat
 });
 
 test("a preset with a language too big for the radio: only the languages nobody uses go by themselves", async () => {
-	const pack = "LANG_IT", own = LEFT.radio.config.full.filter((n) => /^LANG_/.test(n));
+	const pack = "LANG_IT", own = LANGUAGE_RADIO.config.full.filter((n) => /^LANG_/.test(n));
 	assert.ok(own.length, "a radio with a language in Full");
-	const first = [...LEFT.radio.config.full, pack].sort(), less = first.filter((n) => !own.includes(n));
+	const first = [...LANGUAGE_RADIO.config.full, pack].sort(), less = first.filter((n) => !own.includes(n));
 	for (const fits of [true, false]) {
-		const { p } = await updatePage({ gone: [], extra: [pack], preset: "custom", builds: true,
+		const { p } = await updatePage({ selected: LANGUAGE_RADIO, gone: [], extra: [pack], preset: "custom", builds: true,
 			tooBig: (on) => (own.some((n) => on.includes(n)) ? 30000 : fits ? 0 : 18132) });
 		assert.match(p.text(), /Full \(Italian\)/);
 		await p.press("Update", 600);

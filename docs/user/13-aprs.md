@@ -198,3 +198,25 @@ In USB network mode the radio does both without the helper. APRS programs connec
 port 8001 directly ([Services on the radio](15-usb-network.md#services-on-the-radio)). The radio logs in to an
 APRS-IS server itself ([APRS-IS from the radio](15-usb-network.md#aprs-is-from-the-radio)). KISS on USB must be on
 for both.
+
+## Nearby repeaters
+
+**Tools > HAM repeaters** or **GMRS repeaters** searches a loaded directory using the GPS or fixed position. Search by call sign or name, filter by mode, and select **Try** for temporary VFO operation or **Add to channels** to save a channel. **End try** restores the previous channel or VFO. GMRS repeater inputs can be used for transmission when listed and within the radio’s transmit bands; unknown inputs and off-air entries remain receive-only. Use equipment and frequencies authorized for your service. Only available on builds with the [repeater list](../spec/repeater-list.md).
+
+## ACARS receive (experimental)
+
+On supported builds, **Tools > ACARS RX** offers airband presets and displays CRC-valid conventional ACARS messages, audio peak, sample count and capture gaps. Select a preset to monitor it in AM; transmission is locked out. Messages are held in RAM, not stored. Over-the-air reception has not yet been verified.
+
+
+## POCSAG receive (experimental)
+
+On builds with POCSAG enabled, program an FM receive-only channel in the CPS for
+the paging frequency. Select that channel, then open **Tools > POCSAG RX**.
+Choose 512, 1200 or 2400 baud. Set a capcode to filter pages, or clear it to
+monitor all addresses. The last four received pages are available until power
+off. Select a message to read the text.
+
+The baud rate and capcode also appear under Settings > Connections and in the
+offline CPS settings profile. In that profile, -1 means all capcodes.
+This tool never transmits paging data. Reception through the radio's audio
+path has not yet been verified over the air.

@@ -187,6 +187,7 @@ const hal_flash_map_t board_flash_map = {
 	.satellite_size = CONFIG_SATELLITE_TLE ? 0x003000u : 0u,	// 3 sectors; 8 KB remains for the stub write test
 	.openfw_eeprom = 0x700000u,
 	.openfw_flash = 0x720000u,
+	.repeater_addr = CONFIG_REPEATER_LIST ? 0xEE0000u : 0u,
 	.openfw_end = 0xF00000u,
 	.calibration_addr = 0,
 	.calibration_size = 0,

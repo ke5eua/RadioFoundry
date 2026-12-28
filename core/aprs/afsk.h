@@ -32,12 +32,15 @@ typedef struct {
 	uint32_t phase;		// oscillator phase, 2^32 = one turn
 	uint32_t frac;		// where in the bit the next sample is, in 1/rate of a bit
 	uint32_t bit;		// tone bits done
+	uint16_t space_hz; // zero uses Bell 202 space
 	uint16_t mark_q12;	// the mark tone's amplitude over the space tone's, Q12 (0: the same)
 } afsk_mod_t;
 
 void afsk_mod_init(afsk_mod_t *m, uint32_t rate);
 // After afsk_mod_init: play the mark tone at q12 / 4096 of the amplitude the space tone gets. A transmitter whose audio
 // path rises with frequency (pre-emphasis) sends the space tone louder; a board evens them out with this
+// Select a 1200 baud tone pair with 1200 Hz mark and the specified space.
+void afsk_mod_space(afsk_mod_t *m, uint16_t hz);
 void afsk_mod_mark_gain(afsk_mod_t *m, uint16_t q12);
 // Audio for bits [m->bit, nbits) of tones, up to max samples at amplitude amp. Returns the samples written; call
 // again until it returns 0
@@ -45,6 +48,7 @@ size_t afsk_mod(afsk_mod_t *m, const uint8_t *tones, uint32_t nbits, int16_t amp
 
 // A frame the demodulator found (FCS good): bytes without the FCS
 typedef void (*afsk_frame_fn)(const uint8_t *frame, size_t n, void *ctx);
+typedef void (*afsk_bit_fn)(unsigned path, bool mark, void *ctx);
 
 #define AFSK_PATHS		2	// the audio as received, and high passed
 
@@ -77,6 +81,7 @@ typedef struct {
 	size_t last_len;
 	uint32_t last_at;		// sample count when it was delivered
 	afsk_frame_fn fn;
+	afsk_bit_fn tone_fn;
 	void *ctx;
 	uint32_t samples, bits;		// counters: bits are the received path's
 	uint32_t frames, dups;		// frames delivered, and copies dropped
@@ -84,6 +89,8 @@ typedef struct {
 
 // False when the rate can't be handled (below 7200 Hz or a correlator over AFSK_WIN_MAX)
 bool afsk_demod_init(afsk_demod_t *d, uint32_t rate, afsk_frame_fn fn, void *ctx);
+// Raw tone decisions for a different 1200-baud protocol, in place of HDLC framing.
+bool afsk_demod_tones_init(afsk_demod_t *d, uint32_t rate, uint16_t space_hz, afsk_bit_fn fn, void *ctx);
 void afsk_demod(afsk_demod_t *d, const int16_t *s, size_t n);
 // The HDLC decoders' frames with a bad FCS and aborts, summed over the paths
 uint32_t afsk_demod_fcs_errors(const afsk_demod_t *d);

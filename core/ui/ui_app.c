@@ -167,7 +167,7 @@ static void update_focus_target(void)
 		ui_svc_focus_target(0, false);
 }
 
-#if CONFIG_BACKLIGHT_TEST || CONFIG_SATELLITE_TLE
+#if CONFIG_BACKLIGHT_TEST || CONFIG_SATELLITE_TLE || CONFIG_POCSAG
 // Screens from the top down to stack level `from` leave the stack: each runs its leave hook (the backlight tests give
 // the light back)
 static void left(uint8_t from)
@@ -506,6 +506,11 @@ static void recent_update(const radio_view_t *v)
 	if (!(y->flags & RADIO_YSF_RX))
 		recent_ysf_src[0] = 0;
 	recent_ysf_open = (y->flags & RADIO_YSF_RX) && !y->src[0];
+#endif
+#if CONFIG_DSTAR
+	// A D-STAR transmission heard: Home's last-heard line says how long ago (the view keeps who and what)
+	if (v->ch.mode == RADIO_MODE_DSTAR && (v->dstar.flags & RADIO_DSTAR_RX) != 0)
+		ui_st.dstar_heard_ms = now != 0 ? now : 1;
 #endif
 	bool tx = v->state == RS_TX && d->active;
 	if (tx && !recent_tx && d->target_id != 0) {
@@ -1231,6 +1236,12 @@ bool ui_talk_step(int dir)
 
 bool ui_home_key(const input_event_t *ev)
 {
+#if CONFIG_REPEATER_LIST
+	if (view->trying && is_nav(ev)) {
+		radio_req_try_end();
+		return true;
+	}
+#endif
 #if CONFIG_DUAL_WATCH
 	if (ui_dual_home_key(ev))
 		return true;
@@ -1346,6 +1357,10 @@ bool ui_home_key(const input_event_t *ev)
 #if CONFIG_YSF
 		else if (ui_view()->ch.mode == RADIO_MODE_YSF)
 			ui_rooms_open();	// beside * (quick settings): a YSF call has no caller's actions
+#endif
+#if CONFIG_DSTAR
+		else if (ui_view()->ch.mode == RADIO_MODE_DSTAR)
+			ui_push(SCR_DSTAR, 0);	// a D-STAR caller has a callsign, no ID: the actions are UR's (ui_dstar.c)
 #endif
 		else
 			open_caller_actions();
@@ -1526,6 +1541,9 @@ static void quick_unavailable(uint8_t kind)
 			view->ch.mode == RADIO_MODE_P25 ? TR(QUICK_WHY_FM_ONLY_P25_CHANNEL, "FM only: this is a P25 channel") :
 			view->ch.mode == RADIO_MODE_NXDN ? TR(QUICK_WHY_FM_ONLY_NXDN_CHANNEL, "FM only: this is NXDN") :
 			view->ch.mode == RADIO_MODE_YSF ? TR(QUICK_WHY_FM_ONLY_YSF_CHANNEL, "FM only: this is YSF") :
+#if CONFIG_DSTAR
+			view->ch.mode == RADIO_MODE_DSTAR ? TR(QUICK_WHY_FM_ONLY_DSTAR_CHANNEL, "FM only: this is D-STAR") :
+#endif
 			TR(WHY_NOT_IN_BUILD, "Not in this build"));
 		break;
 	case QT_PRIVACY: ui_toast(TR(WHY_PRIVACY_NOT_IN_BUILD, "Privacy: not in this build")); break;
@@ -1627,8 +1645,8 @@ static void quick_activate(int tile)
 		ui_st.quick_edit = true;	// the hint row says what Up / Down and the digits do
 		break;
 	case QT_MODE: {
-		// FM, DMR, P25, NXDN, YSF in turn: the air modes where the board runs them (the view may change at once:
-		// the host simulator)
+		// FM, DMR, P25, NXDN, YSF, D-STAR in turn: the air modes where the board runs them (the view may change at
+		// once: the host simulator)
 		uint32_t feat = ui_svc_features();
 		bool p25 = (feat & UI_FEAT_P25) != 0, nxdn = (feat & UI_FEAT_NXDN) != 0, ysf = (feat & UI_FEAT_YSF) != 0;
 		uint8_t m = view->ch.mode;
@@ -1636,6 +1654,9 @@ static void quick_activate(int tile)
 			m == RADIO_MODE_DMR && p25 ? RADIO_MODE_P25 :
 			(m == RADIO_MODE_DMR || m == RADIO_MODE_P25) && nxdn ? RADIO_MODE_NXDN :
 			(m == RADIO_MODE_DMR || m == RADIO_MODE_P25 || m == RADIO_MODE_NXDN) && ysf ? RADIO_MODE_YSF :
+#if CONFIG_DSTAR
+			m != RADIO_MODE_DSTAR && (feat & UI_FEAT_DSTAR) != 0 ? RADIO_MODE_DSTAR :
+#endif
 			RADIO_MODE_FM;
 		static char msg[12];	// the toast keeps the pointer
 		sbuf_t b;
@@ -2139,6 +2160,9 @@ static bool roams_known;
 
 void ui_app_init(const radio_view_t *v)
 {
+#if CONFIG_REPEATER_LIST
+	ui_rpt_reset();
+#endif
 #if CONFIG_DMR_ROAMING
 	roams_known = false;
 #endif
@@ -2456,6 +2480,13 @@ void ui_app_key(const input_event_t *ev)
 		return;
 	}
 	if (ev->action == ACT_CONTEXT && ev->gesture == GESTURE_LONG) {
+#if CONFIG_DSTAR
+		if (view->ch.mode == RADIO_MODE_DSTAR) {
+			if (stack[sp].scr != SCR_DSTAR)
+				ui_push(SCR_DSTAR, 0);	// D-STAR's talk target is UR
+			return;
+		}
+#endif
 		if (!CONFIG_DMR || view->ch.mode != RADIO_MODE_DMR)
 			ui_toast(TR(TALK_WHY_DMR_CHANNELS_ONLY, "Talk target: DMR channels only"));
 		else if (stack[sp].scr != SCR_PICKER)
@@ -2463,6 +2494,13 @@ void ui_app_key(const input_event_t *ev)
 		return;
 	}
 	if (ev->action == ACT_TALK_TARGET && (ev->gesture == GESTURE_PRESS || ev->gesture == GESTURE_LONG)) {
+#if CONFIG_DSTAR
+		if (view->ch.mode == RADIO_MODE_DSTAR) {
+			if (stack[sp].scr != SCR_DSTAR)
+				ui_push(SCR_DSTAR, 0);
+			return;
+		}
+#endif
 		if (CONFIG_DMR && view->ch.mode == RADIO_MODE_DMR)
 			ui_push(SCR_PICKER, 0);
 		else
@@ -2796,6 +2834,15 @@ __attribute__((noinline)) bool ui_app_tick(const radio_view_t *v, uint32_t now_m
 	ui_app_set_view(v);
 	now = now_ms;
 	ui_st.now_ms = now_ms;
+#if CONFIG_ACARS
+	ui_acars_tick(now_ms);
+#endif
+#if CONFIG_POCSAG
+	ui_pocsag_tick(now_ms);
+#endif
+#if CONFIG_MDC1200
+	ui_mdc_tick(now_ms);
+#endif
 	knob_tick(v);
 	ui_svc_poll();
 	ui_svc_keys_poll();

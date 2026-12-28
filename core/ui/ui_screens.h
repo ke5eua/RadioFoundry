@@ -122,6 +122,9 @@ typedef struct {
 	uint16_t ysf_last_bearing;
 	uint32_t ysf_last_m;
 #endif
+#if CONFIG_DSTAR
+	uint32_t dstar_heard_ms;	// when the last D-STAR transmission was heard (Home's activity when idle); 0: none
+#endif
 	uint8_t diag_first;	// first board line on the diagnostics page
 	bool locked;		// keys locked (long QUICK)
 	bool scanning;
@@ -213,7 +216,7 @@ typedef struct {
 extern ui_colors_t ui_col;
 // Color theme on color displays (Settings > Display), the values of settings_t.theme. Night is shades of pure red
 // on black, for eyes adapted to the dark: it has no highlight color of its own choosing
-enum { UI_THEME_DARK, UI_THEME_LIGHT, UI_THEME_HIGH_CONTRAST, UI_THEME_NIGHT, UI_THEME_COUNT };
+enum { UI_THEME_DARK, UI_THEME_LIGHT, UI_THEME_HIGH_CONTRAST, UI_THEME_NIGHT, UI_THEME_NIGHT_GREEN, UI_THEME_COUNT = CONFIG_KE5EUA_GREEN ? 5 : 4 };
 // After ui_layout_init; a value out of range is the dark theme
 void ui_theme_set(uint8_t theme);
 uint8_t ui_theme_get(void);
@@ -237,6 +240,12 @@ void ui_draw_hint(const char *text, bool toast);
 void ui_draw_bottom(const ui_state_t *s, const char *hint);
 // The banner, if one is up, over the lower part of the screen
 void ui_draw_banner(const ui_state_t *s);
+
+#if CONFIG_DSTAR
+// What UR is, for Home's talk line and D-STAR's Send to row (ui_dstar.c): ur is what PTT sends
+// (radio_dstar_sends_t.ur), longer adds "once" / "for now"
+void ui_dstar_ur_text(const radio_dstar_view_t *d, const char *ur, sbuf_t *b, bool longer);
+#endif
 
 // One row of a list screen
 #define UI_ITEM_DIM	0x01u	// not available here (shown, explained on SELECT)
@@ -279,6 +288,7 @@ int ui_list_rows(const ui_list_t *l);
 bool ui_list_body_fits(const ui_state_t *s, const ui_list_t *l);
 
 // The boot screen: the mark, the name, the owner's two boot text lines (empty: left out), board and version
+void ui_draw_startup_splash(const char *board_name, const char *version, const char *line1, const char *line2);
 void ui_draw_splash(const char *board_name, const char *version, const char *line1, const char *line2);
 void ui_draw_home(const radio_view_t *v, const ui_state_t *s);
 #if CONFIG_DUAL_WATCH
@@ -334,10 +344,14 @@ const char *ui_power_name(uint8_t level, uint32_t tx_hz);
 // (dmr-trunking.md 7.6), else "Phone line"; false (nothing written) for any other source
 bool ui_sb_gw_caller(sbuf_t *b, uint32_t src);
 
-#if CONFIG_YSF
+#if CONFIG_YSF || CONFIG_DSTAR
 // A YSF caller with what the call is: "DN: N1ABC", "VW: N1ABC", "DATA: N0RPT" (RADIO_YSF_SUB_*; a voice we don't play
 // has the callsign alone)
 void sb_ysf_caller(sbuf_t *b, uint8_t sub, const char *call);
+#endif
+#if CONFIG_DSTAR
+// "M0XYZ/5100": a D-STAR callsign and its suffix
+void sb_dstar_call(sbuf_t *b, const char *call, const char *suffix);
 #endif
 
 #endif

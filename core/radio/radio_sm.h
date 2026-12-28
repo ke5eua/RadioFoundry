@@ -16,6 +16,9 @@
 #include "radio/beep.h"	// beep_seg_t
 #include "radio/volume_pot.h"
 #include "radio/sigtone.h"	// SIG_STEPS
+#if CONFIG_MDC1200
+#include "mdc/mdc.h"
+#endif
 #if CONFIG_APRS
 #include "aprs/aprs.h"
 #endif
@@ -180,6 +183,7 @@ typedef enum {
 	RREQ_BEEP,		// arg: beep_t, arg2: delay in ms (0 = now)
 	RREQ_TONE_BURST,	// arg: 1 on, 0 off; arg2: the burst's longest time in ms (0 = until off or the TX time-out)
 	RREQ_TONE_BURST_KEY,	// arg: 1 down, 0 up; at least RADIO_BURST_MIN_MS
+	RREQ_TRY, RREQ_TRY_END,
 	RREQ_SETTINGS,		// radio_task.c: a pending value changed (arg: its bit, 0 the settings); never radio_sm_request
 	RREQ_POWER_OFF,		// switching off: ARS deregistration (radio_power_off_busy until done); arg 1 = canceled
 	RREQ_RELOAD,		// the settings' preferences changed: read them again (codeplug changes are noticed alone)
@@ -217,6 +221,7 @@ typedef enum {
 	RREQ_SPLIT,		// arg: RADIO_SPLIT_*
 	RREQ_YSF_SET,		// radio_task.c: the same for YSF (radio_ysf_set_settings)
 	RREQ_YSF_WX,		// radio_task.c: a room command was armed (radio_ysf_wx_arm): send it as a short transmission
+	RREQ_DSTAR_UR,		// D-STAR UR (CONFIG_DSTAR): arg = mode | ref[0..2] << 8, arg2 = ref[3..6] (radio_req_dstar_ur)
 #if CONFIG_RADIO_DETOUR
 	RREQ_DETOUR,		// a detour: arg RADIO_DETOUR_MARK (arg2: backstop ms) or _RETURN
 #endif
@@ -288,6 +293,9 @@ typedef struct {
 	bool manual, manual_private, manual_saving, hear_all_latch;	// DMR: a talk target for now, hear all latched
 	uint8_t manual_ts;
 	uint32_t manual_id;
+#if CONFIG_DSTAR
+	radio_dstar_keep_t dstar;	// D-STAR: UR and the routing chosen for now, a command waiting for PTT
+#endif
 } radio_dual_keep_t;
 #endif
 
@@ -403,7 +411,7 @@ typedef struct {
 	bool led_timed;			// a timed signal was showing at the last outputs(): the tick keeps calling it
 	bool hotspot;			// hotspot mode: the host link owns the modem
 #if CONFIG_AIR
-	// An air-framed mode (P25, NXDN, YSF; radio_air.h)
+	// An air-framed mode (P25, NXDN, YSF, D-STAR; radio_air.h)
 	bool air_tx;			// a transmission runs in the engine (from prepare until it is done and cleared)
 	bool air_keyed;			// board.radio->tx() keyed for it (until tx_off)
 #endif
@@ -464,6 +472,11 @@ typedef struct {
 #endif
 	batt_t batt;
 	uint32_t batt_ms;		// last battery reading
+#if CONFIG_MDC1200
+	uint32_t mdc_cfg, mdc_ms; // captured on the physical PTT press
+	uint8_t mdc_phase;
+	uint8_t mdc_tones[MDC_BYTES];
+#endif
 	uint32_t tx_end_ms;		// end of the last transmission (battery readings wait)
 #if CONFIG_BEEP
 	uint8_t beep_due;		// a beep asked for later (RREQ_BEEP arg2), BEEP_NONE = none
@@ -711,6 +724,9 @@ bool radio_sm_t3_brief(radio_sm_t *sm);	// true: the brief changed
 extern radio_roam_detail_t radio_roamd;	// roaming's detail; view.roam is its brief
 #endif
 void radio_sm_init(radio_sm_t *sm, uint32_t now_ms);
+#if CONFIG_REPEATER_LIST
+bool radio_sm_try(radio_sm_t *sm, const radio_try_t *t, uint32_t now_ms);
+#endif
 void radio_sm_request(radio_sm_t *sm, const radio_req_t *req, uint32_t now_ms);
 // Every RADIO_POLL_MS: status, squelch, audio, LEDs, TX time-out
 void radio_sm_poll(radio_sm_t *sm, uint32_t now_ms);

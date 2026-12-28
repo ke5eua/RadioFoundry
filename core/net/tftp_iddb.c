@@ -7,6 +7,7 @@
 // sector holding the header is erased first (the radio then has no database), the records are programmed as they
 // arrive, each read back, and the header is programmed last into its still erased bytes. Nothing here goes through
 // the sector journal: the areas hold nothing but the database.
+#include "codeplug/rpt_list.h"
 #include <string.h>
 #include "net/tftp_iddb.h"
 #include "net/tftp_codeplug.h"
@@ -48,7 +49,13 @@ static uint32_t phys(uint32_t img)
 uint32_t tftp_iddb_image_end(void)
 {
 	const hal_flash_map_t *m = map();
-	return m == NULL ? 0 : m->openfw_end - m->openfw_flash + FL_IMAGE;
+	if (!m) return 0;
+	uint32_t end = m->openfw_end;
+#if CONFIG_REPEATER_LIST
+	uint32_t rpt = rpt_list_base();
+	if (rpt && rpt < end) end = rpt;
+#endif
+	return end - m->openfw_flash + FL_IMAGE;
 }
 
 // Image address of record byte s (the records back to back, as in iddb.bin after the header)

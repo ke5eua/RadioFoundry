@@ -13,7 +13,10 @@ import { foldLetters } from "../fields.js";
 // The room for the ID database: a radio's codeplug end as an image address (radios.json codeplug {base, end})
 export function iddbEnd(radio) {
 	const cp = radio?.codeplug;
-	return cp && cp.end > cp.base ? cp.end - cp.base : Infinity;
+	if (!cp || cp.end <= cp.base) return Infinity;
+	const end = cp.end - cp.base;
+	return (cp.base === 0 && end === 0x1120000) || (cp.base === 0x700000 && end === 0x800000)
+		? end - 0x20000 : end;
 }
 
 // The ID database's size for these records ([{id, text}]) and how many fit before end. Format N: textLen characters

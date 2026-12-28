@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 The RadioFoundry Authors
+// Copyright (c) 2026 Michael D. Hopwood Jr.
 // DB25-D pin map by GPIO pin index (0-31 bank A, 32-63 B, 64-95 C; docs/spec/hardware-db25d.md 3)
 #ifndef DB25D_PINS_H
 #define DB25D_PINS_H
 
 #define PIN_MIC_RXD		0x09	// UART1 RXD; the mic's PTT pulls it low
-#define PIN_SPK_MIC		0x0F	// hand mic speaker, low = on, with PIN_SPK_BODY low too (hardware-db25d.md 3.3). Also
+#define PIN_SPK_MIC		0x0F	// hand mic speaker, low = on (hardware-db25d.md 3.3a). Also
 					// PWM0's pad: io_init gives it to the GPIO (board.c DIPLEX0_SPK_MIC_GPIO)
 #define PIN_NAND_CS		0x12	// SPI NAND chip select, low = selected
 #define PIN_BCAST_AUDIO		0x13	// FM broadcast audio enable

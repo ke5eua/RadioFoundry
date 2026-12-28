@@ -161,6 +161,15 @@ typedef struct {
 
 typedef struct {
 	bool can_rf;		// an FM APRS transmission could start now (nothing else on the air, no PTT, no scan ...)
+	#if CONFIG_ACARS
+	bool acars_rx;
+#endif
+#if CONFIG_MDC1200
+	bool mdc_rx;
+#endif
+#if CONFIG_POCSAG
+	bool pocsag_rx;
+#endif
 	bool fm_rx;		// receiving FM (the receive path's audio is worth demodulating)
 	uint32_t rx_hz;		// on this frequency: APRS receive runs only on the APRS frequency
 	bool on_dmr;		// the channel is DMR with the call stack running (digital positions can go out); with dual

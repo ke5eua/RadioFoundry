@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 The RadioFoundry Authors
-// The speakers a radio plays through besides the one in its body (Settings > Sound > Hand mic speaker;
-// docs/spec/radio-features.md 4.2a): a set of SPK_OUT_* bits (hal_radio.h) the board switches through
-// hal_radio_t.speaker_select. The body speaker always plays, so an output here is one the user turns on beside it.
+// Copyright (c) 2026 Michael D. Hopwood Jr.
+// The alternate speaker outputs (Settings > Sound > Audio output; docs/spec/radio-features.md 4.2a):
+// SPK_OUT_* bits (hal_radio.h) passed to hal_radio_t.speaker_select. Zero selects the built-in speaker;
+// on DB25-D, SPK_OUT_HANDSET selects only the speaker in the hand mic.
 //
 // Threading: any task. The call stores the set and hands it to the board, which drives its own pins from its speaker
 // path. RAM only: the UI stores the setting (settings_t.sound_flags) and applies it at start-up.
