@@ -6,7 +6,19 @@ Maintained by Michael D. Hopwood Jr. (KE5EUA). This fork builds on [RadioFoundry
 
 [Releases](https://github.com/ke5eua/RadioFoundry/releases) · [Features](#firmware-feature-matrix) · [CPS](#desktop-cps-v0412) · [Building](#build-both-radios) · [User manual](docs/user/README.md)
 
-**Release source:** [`ke5eua/repeater-acars-speaker`](https://github.com/ke5eua/RadioFoundry/tree/ke5eua/repeater-acars-speaker) · [December 28, 2026 release](https://github.com/ke5eua/RadioFoundry/releases/tag/ke5eua-2026.12.28-cps-0.4.12). The firmware and CPS described below are from this feature branch, not the upstream-compatible `main` branch.
+**Development branch:** [`ke5eua/repeater-acars-speaker`](https://github.com/ke5eua/RadioFoundry/tree/ke5eua/repeater-acars-speaker) · [December 28, 2026 release](https://github.com/ke5eua/RadioFoundry/releases/tag/ke5eua-2026.12.28-cps-0.4.12). The firmware and CPS described below are from this feature branch, not the upstream-compatible `main` branch.
+
+## Source and release status
+
+| Channel | Revision | Status |
+|---|---|---|
+| Published firmware and CPS | `6f3eb19b` / CPS v0.4.12 | Downloadable release; use the matching BIN and JSON |
+| Synced custom source | [`00562881`](https://github.com/ke5eua/RadioFoundry/commit/0056288190203819e599ac73bb657506d4abbb28) | Includes upstream through `eca1b721`; both firmware targets built from the identical source tree at `25239cfc` |
+| Fork main | [`f2c6a4d7`](https://github.com/ke5eua/RadioFoundry/commit/f2c6a4d7ed2a12c5b005943aeadad4797ccdf489) | Upstream-compatible branch; custom feature work remains separate |
+
+The December 28 source sync incorporates upstream DMR trunking and slot terminator fixes. Both custom targets retain
+the exact 117 resolved release switches. The newly synced binaries have not replaced the downloadable release;
+CPS v0.4.12 is validated against the published revision, not every future firmware revision.
 
 ## MDC-1200 and POCSAG release — December 28, 2026
 
@@ -40,6 +52,8 @@ The DM-1701 remains a CPS USB DFU flash-only target; no DM-1701 firmware is buil
 
 ## Screenshots
 
+[Radio interface](#radio-interface-gallery) · [Custom features](#firmware-feature-gallery) · [Desktop CPS](#desktop-cps-v0412) · [Full screenshot archive](#full-screenshot-archive)
+
 These are actual firmware UI simulator renders from the KE5EUA green/logo build, not photographs of hardware.
 
 | DB25-D / PRO | DM-32UV |
@@ -47,7 +61,34 @@ These are actual firmware UI simulator renders from the KE5EUA green/logo build,
 | <img src="docs/ux/ke5eua/db25d-logo.png" width="240" alt="DB25-D KE5EUA startup logo"> | <img src="docs/ux/ke5eua/dm32-logo.png" width="240" alt="DM-32UV KE5EUA startup logo"> |
 | <img src="docs/ux/ke5eua/db25d-green.png" width="240" alt="DB25-D Night Shift Green theme"> | <img src="docs/ux/ke5eua/dm32-green.png" width="240" alt="DM-32UV Night Shift Green theme"> |
 
-Both radios offer Dark (default), Light, High Contrast, Night (red) and Night Shift Green. Select **Settings > Display > Theme > Night Shift Green**. The original KE5EUA / WRJV225 artwork is embedded; factory bootloader status screens remain unchanged.
+Both radios offer Dark (default), Light, High Contrast, Night (red) and Night Shift Green. Select **Settings > Display > Theme > Night Shift Green**. The original KE5EUA / WRJV225 artwork is embedded; factory bootloader status screens remain unchanged. Outside the single-color night themes, eight accent colors are available: Default, Red, Orange, Yellow, Teal, Light blue, Purple and Pink.
+
+### Radio interface gallery
+
+Representative upstream UI simulator captures at the two supported display sizes. These illustrate the shared interface
+and may use a different simulator configuration from the KE5EUA release. They are not additional claims of enabled
+features or hardware testing. See the exact build matrix below.
+
+| Screen | DB25-D display size | DM-32UV display size |
+|---|---|---|
+| FM VFO | <img src="docs/ux/screens/160x128/home_vfo.png" width="240" alt="160 by 128 FM VFO simulator screen"> | <img src="docs/ux/screens/240x320/home_vfo.png" width="180" alt="240 by 320 FM VFO simulator screen"> |
+| DMR home / last heard | <img src="docs/ux/screens/160x128/home_dmr_lastheard.png" width="240" alt="160 by 128 DMR home / last heard simulator screen"> | <img src="docs/ux/screens/240x320/home_dmr_lastheard.png" width="180" alt="240 by 320 DMR home / last heard simulator screen"> |
+| Dual watch | <img src="docs/ux/screens/160x128/home_dual.png" width="240" alt="160 by 128 Dual watch simulator screen"> | <img src="docs/ux/screens/240x320/home_dual.png" width="180" alt="240 by 320 Dual watch simulator screen"> |
+| Channel list | <img src="docs/ux/screens/160x128/channels.png" width="240" alt="160 by 128 Channel list simulator screen"> | <img src="docs/ux/screens/240x320/channels.png" width="180" alt="240 by 320 Channel list simulator screen"> |
+| Channel editor | <img src="docs/ux/screens/160x128/channel.png" width="240" alt="160 by 128 Channel editor simulator screen"> | <img src="docs/ux/screens/240x320/channel.png" width="180" alt="240 by 320 Channel editor simulator screen"> |
+| Zones | <img src="docs/ux/screens/160x128/zones.png" width="240" alt="160 by 128 Zones simulator screen"> | <img src="docs/ux/screens/240x320/zones.png" width="180" alt="240 by 320 Zones simulator screen"> |
+| Contacts | <img src="docs/ux/screens/160x128/contacts.png" width="240" alt="160 by 128 Contacts simulator screen"> | <img src="docs/ux/screens/240x320/contacts.png" width="180" alt="240 by 320 Contacts simulator screen"> |
+| DMR messaging | <img src="docs/ux/screens/160x128/messages.png" width="240" alt="160 by 128 DMR messaging simulator screen"> | <img src="docs/ux/screens/240x320/messages.png" width="180" alt="240 by 320 DMR messaging simulator screen"> |
+| GPS sky view | <img src="docs/ux/screens/160x128/gps_sky.png" width="240" alt="160 by 128 GPS sky view simulator screen"> | <img src="docs/ux/screens/240x320/gps_sky.png" width="180" alt="240 by 320 GPS sky view simulator screen"> |
+| APRS station details | <img src="docs/ux/screens/160x128/aprs_station.png" width="240" alt="160 by 128 APRS station details simulator screen"> | <img src="docs/ux/screens/240x320/aprs_station.png" width="180" alt="240 by 320 APRS station details simulator screen"> |
+| Satellite pass prediction | <img src="docs/ux/screens/160x128/satellite_passes.png" width="240" alt="160 by 128 Satellite pass prediction simulator screen"> | <img src="docs/ux/screens/240x320/satellite_passes.png" width="180" alt="240 by 320 Satellite pass prediction simulator screen"> |
+| Scan actions | <img src="docs/ux/screens/160x128/scan_actions.png" width="240" alt="160 by 128 Scan actions simulator screen"> | <img src="docs/ux/screens/240x320/scan_actions.png" width="180" alt="240 by 320 Scan actions simulator screen"> |
+| Hotspot | <img src="docs/ux/screens/160x128/hotspot.png" width="240" alt="160 by 128 Hotspot simulator screen"> | <img src="docs/ux/screens/240x320/hotspot.png" width="180" alt="240 by 320 Hotspot simulator screen"> |
+| Sound settings | <img src="docs/ux/screens/160x128/settings_sound.png" width="240" alt="160 by 128 Sound settings simulator screen"> | <img src="docs/ux/screens/240x320/settings_sound.png" width="180" alt="240 by 320 Sound settings simulator screen"> |
+| Light theme | <img src="docs/ux/screens/160x128/home_dmr__light.png" width="240" alt="160 by 128 Light theme simulator screen"> | <img src="docs/ux/screens/240x320/home_dmr__light.png" width="180" alt="240 by 320 Light theme simulator screen"> |
+| High contrast theme | <img src="docs/ux/screens/160x128/home_dmr__high_contrast.png" width="240" alt="160 by 128 High contrast theme simulator screen"> | <img src="docs/ux/screens/240x320/home_dmr__high_contrast.png" width="180" alt="240 by 320 High contrast theme simulator screen"> |
+| Night red theme | <img src="docs/ux/screens/160x128/home_dmr__night.png" width="240" alt="160 by 128 Night red theme simulator screen"> | <img src="docs/ux/screens/240x320/home_dmr__night.png" width="180" alt="240 by 320 Night red theme simulator screen"> |
+| Light blue accent | <img src="docs/ux/screens/160x128/home_dmr__light_blue.png" width="240" alt="160 by 128 Light blue accent simulator screen"> | <img src="docs/ux/screens/240x320/home_dmr__light_blue.png" width="180" alt="240 by 320 Light blue accent simulator screen"> |
 
 ### Firmware feature gallery
 
@@ -93,6 +134,16 @@ The following captures are rendered by the native firmware UI simulator using th
 |---|---|
 | <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-satellite.png" width="320" alt="DB25-D satellite track and Doppler-corrected frequencies"> | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-satellite.png" width="240" alt="DM-32UV satellite track and Doppler-corrected frequencies"> |
 
+**Additional custom firmware views**
+
+| Screen | Simulator capture |
+|---|---|
+| DB25 D ham detail | <img src="docs/ux/ke5eua/firmware-d93cde0d/db25d-ham-detail.png" width="320" alt="DB25 D ham detail"> |
+| DM 32UV dstar heard | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-dstar-heard.png" width="240" alt="DM 32UV dstar heard"> |
+| DM 32UV gmrs detail | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-gmrs-detail.png" width="240" alt="DM 32UV gmrs detail"> |
+| DM 32UV gmrs list | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-gmrs-list.png" width="240" alt="DM 32UV gmrs list"> |
+| DM 32UV units | <img src="docs/ux/ke5eua/firmware-d93cde0d/dm32-units.png" width="240" alt="DM 32UV units"> |
+
 [Browse the complete firmware simulator gallery](docs/ux/ke5eua/firmware-d93cde0d/), including the D-STAR heard-caller screen, GMRS list and additional repeater detail views.
 
 
@@ -112,36 +163,69 @@ Actual firmware simulator captures with synthetic received IDs and pager text; n
 |---|---|
 | <img src="docs/ux/ke5eua/firmware-6f3eb19b/db25d-pocsag-message.png" width="320" alt="Synthetic pager message and capcode on DB25-D"> | <img src="docs/ux/ke5eua/firmware-6f3eb19b/dm32-pocsag-message.png" width="240" alt="Synthetic pager message and capcode on DM-32UV"> |
 
-## Highlights
+## Capabilities by radio
 
-| Feature | DB25-D | DM-32UV |
+The following table describes the released configuration and its feature paths. A feature being compiled in does not
+mean that every protocol operation has been verified on physical hardware.
+
+| Mode or capability | DB25-D / PRO | DM-32UV |
 |---|---|---|
-| FM, DMR, P25 Phase 1 and Phase 2 receive, NXDN, YSF, D-STAR | Enabled | Enabled |
-| APRS AFSK and DMR backend, RX and iGate | Enabled | Enabled |
-| GPS, satellite tracking, nearby repeater database | Enabled | Enabled |
-| Exclusive speaker selection | Enabled | Not enabled |
-| AM airband receive, experimental ACARS receive, broadcast FM | Not enabled | Enabled |
-| Split duplex hotspot | Disabled | Enabled |
-| MDC-1200 FM PTT ID encode/decode (experimental) | Enabled | Enabled |
-| POCSAG paging receive (experimental) | Enabled | Enabled |
-| Offline native CPS settings | Enabled | Enabled |
-| Metric / US customary measurements | Enabled | Enabled |
-| English user interface | Enabled | Enabled |
-| Spanish and other translations | Disabled | Disabled |
-| M17 | Not enabled in this release | Not enabled in this release |
+| Analog FM, CTCSS/DCS, DTMF and signaling tones | Enabled | Enabled |
+| DMR Tier II voice and data, both slots | Enabled | Enabled |
+| DMR Tier III trunking, roaming and supplementary services | Enabled | Enabled |
+| P25 Phase 1 conventional and trunking | Enabled | Enabled |
+| P25 Phase 2 TDMA trunked voice | Receive only | Receive only |
+| NXDN conventional 4800 and 9600 bit/s | Enabled | Enabled |
+| YSF / C4FM DN and VW | Enabled | Enabled |
+| D-STAR DV and routing fields | Enabled | Enabled |
+| M17 | Not included | Not included |
+| AM airband, experimental ACARS receive | Not included | Enabled |
+| Broadcast FM | Not included | Enabled |
+| MDC-1200 single-packet FM PTT ID (experimental) | Encode/decode | Encode/decode |
+| POCSAG paging (experimental) | Receive only | Receive only |
 
-D-STAR and experimental ACARS are compiled and host-tested; physical RF performance on these exact custom builds is not established. A compiled mode is not a guarantee of on-air interoperability. Non-amateur-band receive support does not authorize transmission outside permitted bands.
+| Operating tools and settings | DB25-D / PRO | DM-32UV |
+|---|---|---|
+| Channel and VFO operation, scan, dual watch | Enabled | Enabled |
+| Channel, zone and contact editing; zone sharing | Enabled | Enabled |
+| DMR SMS, ARS, GPS, LRRP, TMS and emergency signaling | Enabled | Enabled |
+| DMR privacy/AES and NXDN scrambler code paths | Enabled | Enabled |
+| APRS AFSK, DMR backend, station list, messaging and host-assisted iGate | Enabled | Enabled |
+| GPS position, sky plot, grid locator and satellite TLE pass prediction | Enabled | Enabled |
+| Nearby HAM and GMRS directories, KML import via CPS | Enabled | Enabled |
+| Extended receive, frequency reference trim and key assignment | Enabled | Enabled |
+| Hotspot and single-frequency repeater code paths | Enabled | Enabled |
+| Split duplex hotspot | Off | Enabled |
+| Host serial link, PPP, TCP, HTTP, web control, KISS, rig control, APRS-IS, mDNS, TFTP and SNMP | Enabled | Enabled |
+| Compact DMR ID database and cable programming | Enabled | Enabled |
+| Offline native CPS settings, metric / US customary units | Enabled | Enabled |
+| Five display themes, KE5EUA splash, highlight colors | Enabled | Enabled |
+| Large, extra-large and anti-aliased font options | Off | Enabled |
+| Built-in versus hand-microphone speaker selection | Enabled | Off |
+| NAND storage code path | Enabled | Off |
+| Diagnostics, crash logs, support info and task stack checks | Enabled | Enabled |
+| Bluetooth, VOX, vibration, FOTA, voice capture, native USB networking and USRP | Off | Off |
+| English UI; Spanish and all additional translations disabled | English only | English only |
+
+D-STAR, MDC-1200, POCSAG and ACARS are host-tested, with physical RF performance on the exact custom builds not
+established. Phase 2 is receive-only; other digital-mode transmit/receive capabilities depend on the board provider
+and voice codec. Non-amateur-band receive support does not authorize transmission outside permitted bands.
+
+For detailed protocol behavior, see [FM](docs/user/08-fm.md), [DMR](docs/user/09-dmr.md),
+[P25](docs/spec/p25.md), [Phase 2](docs/spec/p25-phase2.md), [NXDN](docs/spec/nxdn.md),
+[YSF](docs/spec/ysf.md), [D-STAR](docs/spec/dstar.md), [APRS](docs/user/13-aprs.md),
+[satellite operation](docs/user/18-satellite.md) and [radio settings](docs/user/17-settings.md).
 
 ## Firmware feature matrix
 
-Every resolved build switch in the `6f3eb19b` BIN/JSON pairs is listed below. **On** means compiled in; **Off** means disabled or unsupported. These compile-time flags are not individually exposed user settings or proof of physical RF validation.
+Every public resolved build switch from the released configuration files is listed below. **On** means compiled in; **Off** means disabled or unsupported. These compile-time flags are not individually exposed user settings or proof of physical RF validation.
 
 | Target | Enabled | Disabled |
 |---|---:|---:|
 | DB25-D / PRO | 85 | 32 |
 | DM-32UV | 90 | 27 |
 
-All earlier resolved switches are unchanged except for enabling MDC1200 and POCSAG. Spanish and every other translation remain off.
+All 117 switches match the latest tested source builds as well as the release configurations. Spanish and every other translation remain off. The JSON manifest feature list enumerates enabled switches; its off list is not an exhaustive list of hardware-unsupported switches.
 
 | Build switch | DB25-D | DM-32UV |
 |---|---|---|
@@ -283,17 +367,17 @@ Choose **Metric** (default) or **US customary** from the CPS header. Repeater di
 
 CPS v0.4.12 imports Google Earth KML (including RepeaterBook HAM and myGMRS exports), normalizes frequency, offset, tone, callsign and coordinates, skips unlisted tones, and filters invalid records. HAM and GMRS are separate views, with a combined mode for writing the shared nearby-repeater directory. Choose supported entries, preview the conversion, and upload with backup and readback. Codeplug import creates separate HAM/GMRS zones; eligible GMRS repeater pairs can be transmitted on with the updated firmware and CPS. Known standard GMRS repeater pairs (+5 MHz) are eligible for transmit where the radio permits it; unknown inputs and off-air entries remain receive-only. HAM and GMRS uploads preserve the other service, enforce combined capacity, and skip unlisted tones. Reimport earlier GMRS codeplug entries if they were saved as receive-only. Use only authorized equipment and operation; GMRS equipment certification is not established.
 
-Actual v0.4.10 screenshots below use synthetic KML test data:
+Actual v0.4.12 screenshots below use synthetic KML test data:
 
 | HAM repeaters | GMRS repeaters |
 |---|---|
-| ![HAM import](docs/ux/ke5eua/cps-v0.4.10/repeaters-ham.png) | ![GMRS import](docs/ux/ke5eua/cps-v0.4.10/repeaters-gmrs.png) |
+| ![HAM import](docs/ux/ke5eua/cps-v0.4.12/repeaters-ham.png) | ![GMRS import](docs/ux/ke5eua/cps-v0.4.12/repeaters-gmrs.png) |
 
-![Combined repeater upload](docs/ux/ke5eua/cps-v0.4.10/repeaters-combined.png)
+![Combined repeater upload](docs/ux/ke5eua/cps-v0.4.12/repeaters-combined.png)
 
-### CPS screenshots — historical v0.4.10 gallery
+### CPS screenshots — codeplug, settings and firmware flasher
 
-Current desktop captures show the actual CPS running locally. Codeplug records, offline settings profiles and satellite orbital elements are illustrative fixtures; no connected radio was read, changed or flashed. The firmware verification screens use the actual released BIN and JSON files and show local validation only.
+The codeplug, settings and satellite captures below are from v0.4.10; the firmware flasher captures are from v0.4.12. All show the actual CPS running locally. Codeplug records, offline settings profiles and satellite orbital elements are illustrative fixtures; no connected radio was read, changed or flashed. The firmware verification screens use the actual released BIN and JSON files and show local validation only.
 
 **Codeplug editing and digital modes**
 
@@ -321,11 +405,11 @@ Current desktop captures show the actual CPS running locally. Codeplug records, 
 
 | DB25-D — matched release image | DM-32UV — matched release image |
 |---|---|
-| ![DB25-D firmware manifest and image verified](docs/ux/ke5eua/cps-v0.4.10/flasher-db25d.png) | ![DM-32UV firmware manifest and image verified](docs/ux/ke5eua/cps-v0.4.10/flasher-dm32.png) |
+| ![DB25-D firmware manifest and image verified](docs/ux/ke5eua/cps-v0.4.12/flasher-db25d.png) | ![DM-32UV firmware manifest and image verified](docs/ux/ke5eua/cps-v0.4.12/flasher-dm32.png) |
 
 The DM-1701 is supported by the CPS flasher only. No DM-1701 firmware is included or verified:
 
-![DM-1701 flash-only DFU mode, no image selected](docs/ux/ke5eua/cps-v0.4.10/flasher-dm1701.png)
+![DM-1701 flash-only DFU mode, no image selected](docs/ux/ke5eua/cps-v0.4.12/flasher-dm1701.png)
 
 [Browse the complete CPS v0.4.10 screenshot gallery](docs/ux/ke5eua/cps-v0.4.10/). Historical screenshots are retained in the older version folders.
 
@@ -341,6 +425,21 @@ Both release images advertise `CPS_SETTINGS`. Read the settings profile once fro
 
 The editor covers ordinary editable native Settings menu rows (77 descriptors in the host fixture, including unavailable rows; per-model lists differ). It does **not** yet cover every specialized screen: privacy credentials/type, fixed coordinates, signal-tone steps, roaming tools, VFO and advanced APRS fields beyond the codeplug editor require dedicated workflows. Hidden calibration, resets, diagnostics and compile-time switches are not ordinary settings. No live screen mirroring or remote-key editor is exposed.
 
+### Full screenshot archive
+
+All screenshot sets are retained in the repository. Open any folder to see the individual full-resolution images.
+
+| Gallery | Contents |
+|---|---|
+| [Custom radio branding](docs/ux/ke5eua/) | Both startup logos and Night Shift Green previews |
+| [Custom firmware at d93cde0d](docs/ux/ke5eua/firmware-d93cde0d/) | Nearby repeaters, US customary units, speaker selection, D-STAR, satellite tracking and ACARS |
+| [Custom firmware at 6f3eb19b](docs/ux/ke5eua/firmware-6f3eb19b/) | MDC-1200 and POCSAG on both models |
+| [CPS v0.4.12](docs/ux/ke5eua/cps-v0.4.12/) | Latest KML importer, MDC native settings and all three flasher targets |
+| [CPS v0.4.10](docs/ux/ke5eua/cps-v0.4.10/) | Codeplug, modes, radio settings, repeaters, satellites and flashing |
+| [CPS v0.4.9](docs/ux/ke5eua/cps-v0.4.9/) · [v0.4.7](docs/ux/ke5eua/cps-v0.4.7/) · [v0.4.3](docs/ux/ke5eua/cps-v0.4.3/) | Historical CPS screenshots |
+| [160 × 128](docs/ux/screens/160x128/) · [240 × 320](docs/ux/screens/240x320/) | Complete shared firmware simulator galleries by display geometry |
+| [160 × 128 contact sheet](docs/ux/screens/sheets/160x128.png) · [240 × 320 contact sheet](docs/ux/screens/sheets/240x320.png) | All standard simulator screens in one image per display size |
+
 ### Installation
 
 - Linux x86_64: `chmod +x KE5EUA-RadioFoundry-CPS-v0.4.12-x86_64.AppImage` then run it; use `--appimage-extract-and-run` if FUSE is unavailable.
@@ -352,6 +451,8 @@ Use the matched BIN and JSON for the exact radio model. Verify the published SHA
 
 ## Validation and build results
 
+### Published release (6f3eb19b)
+
 | Target | Application bytes | Distributed BIN bytes | Application flash free | Static RAM free |
 |---|---:|---:|---:|---:|
 | DB25-D / PRO | 842,048 | 846,144 (install) | 54,976 | 42,784 |
@@ -362,6 +463,19 @@ Both firmware builds and stack checks passed with C-SKY GCC 15.2.0, LTO disabled
 Windows x64 launcher cross-compiled with Go 1.25.5; all pinned runtime files, application payload and ZIP integrity verified. RPM built with nFPM 2.48.0; header, dependencies, payload and extracted Qt/Node/USB DFU startup verified. Native Windows execution and Fedora installation remain untested.
 
 Physical RF reception, transmit timing/deviation and on-air interoperability are unverified. The screenshots show host simulator and desktop fixture data only. Full upstream CI and physical radio writes are not claimed.
+
+### Synced source (25239cfc; identical firmware source tree at 00562881)
+
+| Target | Application bytes | Install/application BIN bytes | Application flash free | Static RAM free |
+|---|---:|---:|---:|---:|
+| DB25-D / PRO | 843,416 | 847,512 | 53,608 | 42,776 |
+| DM-32UV | 869,448 | 869,448 | 31,672 | 14,592 |
+
+Both builds and stack checks passed with the same release configuration and C-SKY GCC 15.2.0. The targeted
+regressions passed for radio core (including APRS and P25 Phase 2), DMR calls, trunking/access, SCT, D-STAR,
+custom repeater and speaker functions, ACARS, POCSAG, MDC-1200 and native settings descriptors. No full CI,
+physical hardware validation or CPS release requalification is claimed for the synced revision. These are
+development build results, not replacement release downloads.
 
 ## Using MDC-1200 and POCSAG
 
