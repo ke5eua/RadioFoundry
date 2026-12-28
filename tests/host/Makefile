@@ -2782,3 +2782,11 @@ cpsSettingsPocsagTest: cpsSettingsMenuTest.c $(UIDEPS) $(CORE)/ui/ui_pocsag.c
 	$(CC) $(UIFLAGS) -DCONFIG_CPS_SETTINGS=1 -DCONFIG_DEBUGLINK=1 -DCONFIG_P25=1 -DCONFIG_NXDN=1 -DCONFIG_YSF=1 -DCONFIG_DSTAR=1 -DCONFIG_POCSAG=1 -o $@ cpsSettingsMenuTest.c $(UIAPP) $(CORE)/ui/ui_pocsag.c -lz
 uiFlowTestPocsag: uiFlowTest.c $(PORT_UI) $(UIDEPS) $(CORE)/ui/ui_pocsag.c
 	$(CC) $(UIFLAGS) -DCONFIG_REPEATER_LIST=1 -DCONFIG_ACARS=1 -DCONFIG_POCSAG=1 -o $@ uiFlowTest.c $(PORT_UI) $(CORE)/ui/ui_pocsag.c -lm -lz
+
+TESTS += mdcTest
+mdcTest: mdcTest.c $(CORE)/mdc/mdc.c $(CORE)/aprs/afsk.c $(CORE)/aprs/hdlc.c $(CORE)/fec/crc16.c
+	$(CC) $(CFLAGS) -o $@ $^
+run: run-mdc
+run-mdc: mdcTest
+	./mdcTest
+.PHONY: run-mdc

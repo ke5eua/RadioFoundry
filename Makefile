@@ -172,6 +172,9 @@ endif
 ifeq ($(CONFIG_POCSAG),y)
 CORE_DIRS += core/pocsag
 endif
+ifeq ($(CONFIG_MDC1200),y)
+CORE_DIRS += core/mdc
+endif
 ifeq ($(CONFIG_ACARS),y)
 CORE_DIRS += core/acars
 endif

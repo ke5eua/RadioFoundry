@@ -177,6 +177,9 @@
 #ifndef CONFIG_POCSAG
 #define CONFIG_POCSAG 0
 #endif
+#ifndef CONFIG_MDC1200
+#define CONFIG_MDC1200 0
+#endif
 #ifndef CONFIG_ACARS
 #define CONFIG_ACARS 0
 #endif
