@@ -649,3 +649,13 @@ test("the Update page: a double click on Show All Serial Ports opens one chooser
 	assert.equal(checks, before);
 	close();
 });
+
+test("older KE5EUA ACARS_RX reporting is equivalent to the ACARS build switch", () => {
+	const v = { git: "d93cde0d", git_time: "1798390705", preset: "custom", off: "" };
+	const r = { ...RADIO, config: { full: ["ACARS"] } };
+	const f = [{ name: "ACARS", needs: { all: [], any: [] } }];
+	const old = currentBuild(probe(v, "ACARS_RX"), r, [], ["ACARS"], null, f);
+	const canonical = currentBuild(probe(v, "ACARS"), r, [], ["ACARS"], null, f);
+	assert.deepEqual([...old.on], [...canonical.on]);
+	assert.ok(old.known.has("ACARS"));
+});
