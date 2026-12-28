@@ -21,9 +21,11 @@ Maintained by Michael D. Hopwood Jr. (KE5EUA). This fork builds on [RadioFoundry
 | [Linux x86_64 CPS](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/KE5EUA-RadioFoundry-CPS-v0.4.12-x86_64.AppImage) | AppImage |
 | [Ubuntu / Zorin / Debian CPS](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/ke5eua-radiofoundry-cps_0.4.12_all.deb) | DEB |
 | [CPS source](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/KE5EUA-RadioFoundry-CPS-v0.4.12-Source.zip) | ZIP |
-| [SHA-256 checksums](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/KE5EUA-RadioFoundry-6f3eb19b-CPS-0.4.12-SHA256SUMS.txt) | TXT |
+| [Fedora / RPM Linux CPS](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/ke5eua-radiofoundry-cps-0.4.12-1.noarch.rpm) | RPM (noarch) |
+| [Windows x64 CPS](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/KE5EUA-RadioFoundry-CPS-v0.4.12-Windows-x64.zip) | Portable ZIP |
+| [Complete SHA-256 checksums](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.28-cps-0.4.12/KE5EUA-RadioFoundry-6f3eb19b-CPS-0.4.12-SHA256SUMS-complete.txt) | TXT |
 
-Windows and RPM binaries were not built for v0.4.12; the [previous v0.4.11 release](https://github.com/ke5eua/RadioFoundry/releases/tag/ke5eua-2026.12.28-cps-0.4.11) remains available. Use the matching CPS for the new native settings.
+Windows x64 portable and RPM packages have been added to the existing v0.4.12 release. The complete checksum file covers all six build artifacts; the original checksum file remains available for earlier downloads. Use the matching CPS for the new native settings.
 
 ## Supported radios
 
@@ -341,7 +343,8 @@ The editor covers ordinary editable native Settings menu rows (77 descriptors in
 
 - Linux x86_64: `chmod +x KE5EUA-RadioFoundry-CPS-v0.4.12-x86_64.AppImage` then run it; use `--appimage-extract-and-run` if FUSE is unavailable.
 - Ubuntu/Zorin/Debian: `sudo apt install ./ke5eua-radiofoundry-cps_0.4.12_all.deb`.
-- Windows and RPM: no v0.4.12 binary packages yet; source is included.
+- Fedora/RPM: `sudo dnf install ./ke5eua-radiofoundry-cps-0.4.12-1.noarch.rpm`.
+- Windows x64: extract the entire portable ZIP, then run `KE5EUA-RadioFoundry-CPS.exe`. Use `Smoke-test.cmd` to check the bundled runtime.
 
 Use the matched BIN and JSON for the exact radio model. Verify the published SHA-256 sums, back up the codeplug, preserve the appropriate stock codec, use stable power and have a known-good recovery path. The proprietary codec is **not included**.
 
@@ -353,6 +356,8 @@ Use the matched BIN and JSON for the exact radio model. Verify the published SHA
 | DM-32UV | 868,024 | 868,024 | 33,096 | 14,608 |
 
 Both firmware builds and stack checks passed with C-SKY GCC 15.2.0, LTO disabled. Both meet the required 128-byte stack reserve, with zero excess beyond that reserve at the limiting task. No final compiler warnings were reported. The host regression suite included D-STAR (125 checks), ACARS (184), the combined APRS/ACARS/POCSAG/MDC path (911), settings, UI flow and independent MDC wire/PCM tests. CPS v0.4.12 passed 193 automated tests including the C descriptor shim, matching manifests and wrong-model rejection. See TEST-RESULTS.txt within the firmware ZIP.
+
+Windows x64 launcher cross-compiled with Go 1.25.5; all pinned runtime files, application payload and ZIP integrity verified. RPM built with nFPM 2.48.0; header, dependencies, payload and extracted Qt/Node/USB DFU startup verified. Native Windows execution and Fedora installation remain untested.
 
 Physical RF reception, transmit timing/deviation and on-air interoperability are unverified. The screenshots show host simulator and desktop fixture data only. Full upstream CI and physical radio writes are not claimed.
 
