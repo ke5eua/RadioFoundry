@@ -23,7 +23,7 @@ enum { RATE, FILTER, STATUS, FIXED };
 static void start(void)
 {
 	int32_t v = ui_svc_setting_get(UI_SET_PAGER_BAUD);
-	baud = v == 512 || v == 2400 ? (uint16_t)v : 1200;
+	baud = v == 0 || v == 512 || v == 2400 ? (uint16_t)v : 1200;
 	v = ui_svc_setting_get(UI_SET_PAGER_CAPCODE);
 	filter = v < 0 ? POCSAG_CAPCODE_ALL : (uint32_t)v;
 	pocsag_rx_request(true, baud, filter);
@@ -48,7 +48,10 @@ static void item(uint16_t row, ui_item_t *it)
 	switch (row) {
 	case RATE:
 		str_copy(it->label, sizeof it->label, TR(POCSAG_RATE, "Baud rate"));
-		sb_u32(&b, baud, 1);
+		if (baud == 0) {
+			sb_str(&b, TR(VALUE_AUTO, "Auto"));
+			if (view.detected) { sb_chr(&b, ' '); sb_u32(&b, view.detected, 1); }
+		} else sb_u32(&b, baud, 1);
 		break;
 	case FILTER:
 		str_copy(it->label, sizeof it->label, TR(POCSAG_FILTER, "Capcode"));
@@ -92,7 +95,7 @@ static void select(uint16_t row, bool hold)
 {
 	(void)hold;
 	if (row == RATE) {
-		(void)ui_svc_setting_set(UI_SET_PAGER_BAUD, baud == 512 ? 1200 : baud == 1200 ? 2400 : 512);
+		(void)ui_svc_setting_set(UI_SET_PAGER_BAUD, baud == 512 ? 1200 : baud == 1200 ? 2400 : baud == 2400 ? 0 : 512);
 		start();
 	}
 #if CONFIG_CHANNEL_EDIT
@@ -103,7 +106,7 @@ static void select(uint16_t row, bool hold)
 		ui_menus_text(capcode, 7, filter_kept);
 	}
 #endif
-	else if (row >= FIXED && pocsag_rx_message((uint8_t)(row - FIXED), &selected))
+	else if (row >= FIXED && pocsag_rx_open_message((uint8_t)(row - FIXED), &selected))
 		ui_push(SCR_POCSAG_MESSAGE, 0);
 }
 
@@ -148,8 +151,24 @@ const ui_scr_def_t ui_pocsag_message_screen = {
 	.count = detail_count, .item = detail_item,
 };
 
+uint8_t ui_pocsag_unread(void)
+{
+	static pocsag_view_t snap;
+	pocsag_rx_view(&snap);
+	return snap.unread;
+}
+
 void ui_pocsag_tick(uint32_t now)
 {
+	static uint32_t total;
+	static pocsag_view_t snap;
+	pocsag_rx_view(&snap);
+	if (snap.total != total) {
+		total = snap.total;
+		if (ui_svc_setting_get(UI_SET_MESSAGE_TONE)) ui_svc_beep(UI_BEEP_MESSAGE);
+		ui_dirty();
+	}
+
 	if (ui_frame()->scr == SCR_POCSAG && now - last_refresh >= 500u) {
 		last_refresh = now;
 		ui_dirty();

@@ -523,6 +523,7 @@ void pocsag_rx_request(bool on, uint16_t baud, uint32_t capcode)
 {
 	pager_view = (pocsag_view_t){ .requested = on, .active = on, .baud = baud, .filter = capcode, .count = 1, .total = 1 };
 }
+bool pocsag_rx_open_message(uint8_t i, pocsag_message_t *out) { return pocsag_rx_message(i, out); }
 void pocsag_rx_view(pocsag_view_t *out) { *out = pager_view; }
 bool pocsag_rx_message(uint8_t i, pocsag_message_t *out)
 {

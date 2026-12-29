@@ -179,6 +179,7 @@ void ui_acars_tick(uint32_t now_ms);
 #if CONFIG_POCSAG
 extern const ui_scr_def_t ui_pocsag_screen, ui_pocsag_message_screen;
 void ui_pocsag_tick(uint32_t now_ms);
+uint8_t ui_pocsag_unread(void);
 #endif
 #if CONFIG_MDC1200
 extern const ui_scr_def_t ui_mdc_screen;

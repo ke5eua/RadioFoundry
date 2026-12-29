@@ -354,7 +354,7 @@ static __attribute__((noinline)) int32_t setting_get_flash(uint8_t id)
 #if CONFIG_POCSAG
 	case UI_SET_PAGER_BAUD: {
 		uint32_t baud = (SETTINGS_FIELD(pager_cfg) >> 22) & 3u;
-		return baud == 1 ? 512 : baud == 2 ? 2400 : 1200;
+		return baud == 1 ? 512 : baud == 2 ? 2400 : baud == 3 ? 0 : 1200;
 	}
 	case UI_SET_PAGER_CAPCODE: {
 		uint32_t cfg = SETTINGS_FIELD(pager_cfg);
@@ -584,9 +584,9 @@ bool ui_svc_setting_set(uint8_t id, int32_t value)
 #endif
 #if CONFIG_POCSAG
 	case UI_SET_PAGER_BAUD:
-		if (value != 512 && value != 1200 && value != 2400) return false;
+		if (value != 0 && value != 512 && value != 1200 && value != 2400) return false;
 		st = settings_begin();
-		st->pager_cfg = (st->pager_cfg & ~(3u << 22)) | ((value == 512 ? 1u : value == 2400 ? 2u : 0u) << 22);
+		st->pager_cfg = (st->pager_cfg & ~(3u << 22)) | ((value == 512 ? 1u : value == 2400 ? 2u : value == 0 ? 3u : 0u) << 22);
 		settings_end(hal_millis());
 		return true;
 	case UI_SET_PAGER_CAPCODE:

@@ -161,7 +161,8 @@ All firmware screenshots are simulator captures. CPS screenshots use test data o
 
 Both radios have Dark, Light, High Contrast, Night (red), and Night Shift Green themes, plus eight highlight colors
 outside the single-color night themes. MDC supports single-packet IDs with PTT send off by default; POCSAG supports
-512, 1200 and 2400 bit/s, numeric and text pages, and a capcode filter. Both are experimental.
+automatic or fixed 512, 1200 and 2400 bit/s, numeric and text pages, a capcode filter, background reception
+on designated receive-only FM channels, message alerts, and a four-page persistent inbox. Both are experimental.
 
 ### Full screenshot archive
 

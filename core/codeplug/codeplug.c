@@ -61,6 +61,7 @@ static uint32_t fl_base = DEFAULT_FLASH_BASE;
 // there, read as off
 #define SFRB_BAD_CRC_MASK	0x30u
 #define SFRB_BAD_CRC_ON		0x20u
+#define SFRB_PAGER_ON		0x10u // reserved pattern on plain receive-only FM channels
 #define CH_RX_GROUP	0x2Bu
 #define CH_CC		0x2Cu
 #define CH_CONTACT	0x2Eu
@@ -751,6 +752,8 @@ bool codeplug_openfw_decode(const uint8_t *r, channel_t *out)
 	out->roam = (r[CH_LFLAG1] & LFLAG1_ROAM) != 0;
 	out->tone_burst = r[CH_SFR_B] != 0xFFu && (r[CH_SFR_B] & SFRB_TONE_BURST) != 0;	// 0xFF: a writer that fills unknown bytes
 	out->accept_bad_crc = (r[CH_SFR_B] & SFRB_BAD_CRC_MASK) == SFRB_BAD_CRC_ON;
+	out->pager = out->mode == RADIO_MODE_FM && out->rx_only && !(r[CH_LFLAG1] & LFLAG1_SFR) &&
+		(r[CH_SFR_B] & SFRB_BAD_CRC_MASK) == SFRB_PAGER_ON;
 	if (r[CH_LFLAG1] & LFLAG1_SFR) {
 		out->sfr_flag1 = LFLAG1_SFR;
 		out->sfr_a = r[CH_SFR_A];
@@ -802,7 +805,8 @@ void codeplug_openfw_encode(const channel_t *ch, uint8_t *r)
 	// The rest of SFR byte B is kept as read (the SFR fields are read only here). Bits 5-4 are always written, so the
 	// byte is never 0xFF, which reads as "not set"
 	r[CH_SFR_B] = (uint8_t)((r[CH_SFR_B] & ~(SFRB_TONE_BURST | SFRB_BAD_CRC_MASK)) |
-				(ch->tone_burst ? SFRB_TONE_BURST : 0) | (ch->accept_bad_crc ? SFRB_BAD_CRC_ON : 0));
+				(ch->tone_burst ? SFRB_TONE_BURST : 0) | (ch->pager && ch->rx_only && ch->mode == RADIO_MODE_FM && !ch->kind && !ch->sfr_flag1 ? SFRB_PAGER_ON :
+				 ch->accept_bad_crc ? SFRB_BAD_CRC_ON : 0));
 	uint32_t tot = (ch->tot_s + 14u) / 15u;
 	r[CH_TOT] = (uint8_t)(tot > 255u ? 255u : tot);
 	// Each timeslot's talker alias field: its text bit and its position (APRS) bit

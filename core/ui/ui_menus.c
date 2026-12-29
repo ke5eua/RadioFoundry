@@ -2718,7 +2718,7 @@ enum { CE_NAME, CE_NUMBER, CE_MODE, CE_CODE, CE_RX_DGID, CE_YSF_VOICE, CE_RATE,
        CE_DSTAR_UR, CE_DSTAR_RPT1, CE_DSTAR_RPT2, CE_DSTAR_VIA,	// a D-STAR channel's routing (dstar-codeplug.md 2)
 #endif
        CE_RX, CE_TX, CE_POWER, CE_RX_ONLY, CE_BW, CE_RX_TONE, CE_TX_TONE, CE_VOX,
-       CE_BURST, CE_AES, CE_CC, CE_TS, CE_CONTACT, CE_LIST, CE_ID, CE_DMO, CE_BEEP, CE_ALIAS1, CE_ALIAS2, CE_TOT, CE_SCAN, CE_ECO,
+       CE_BURST, CE_PAGER, CE_AES, CE_CC, CE_TS, CE_CONTACT, CE_LIST, CE_ID, CE_DMO, CE_BEEP, CE_ALIAS1, CE_ALIAS2, CE_TOT, CE_SCAN, CE_ECO,
        CE_ZONES, CE_GO, CE_SHARE, CE_SAVE, CE_SAVE_NEW, CE_COUNT, CE_NONE = 0xFF };
 
 #if CONFIG_DSTAR
@@ -2820,7 +2820,7 @@ static const struct { uint8_t off, len, bit; } ced_fields[CE_ZONES] = {
 	[CE_NAME] = CE_FIELD(name), [CE_MODE] = CE_FIELD(mode), [CE_RX] = CE_FIELD(rx_hz), [CE_TX] = CE_FIELD(tx_hz),
 	[CE_POWER] = CE_FIELD(power), [CE_RX_ONLY] = CE_FIELD(rx_only), [CE_BW] = CE_FIELD(bw),
 	[CE_RX_TONE] = CE_FIELD(rx_tone), [CE_TX_TONE] = CE_FIELD(tx_tone), [CE_VOX] = CE_FIELD(vox),
-	[CE_BURST] = CE_FIELD(tone_burst),
+	[CE_BURST] = CE_FIELD(tone_burst), [CE_PAGER] = CE_FIELD(pager),
 	[CE_CC] = CE_FIELD(color_code), [CE_TS] = CE_FIELD(timeslot), [CE_CONTACT] = CE_FIELD(contact),
 	[CE_LIST] = CE_FIELD(listen_list), [CE_ID] = CE_FIELD(dmr_id), [CE_DMO] = CE_FIELD(dmo),
 	[CE_BEEP] = CE_FIELD(no_beep), [CE_ALIAS1] = { offsetof(channel_t, alias_tx), 1, CODEPLUG_ALIAS_TS1_TEXT },
@@ -3144,6 +3144,8 @@ static void ced_build(void)
 			continue;
 		// The radio core skips the burst on a board with no TX tone, so no row for it there (a host board
 		// without a radio keeps the row)
+		if (r == CE_PAGER && (!CONFIG_POCSAG || ced_ch.kind || ced_ch.mode != RADIO_MODE_FM || !ced_ch.rx_only || listen))
+			continue;
 		if (r == CE_BURST && (!CONFIG_FM_TX_TONES || (board.radio != NULL && board.radio->tx_tone == NULL)))
 			continue;
 		// The channel can only keep the saver off: with it off in Settings, "On" here would be wrong
@@ -3346,7 +3348,7 @@ static void chinfo_item(uint16_t i, ui_item_t *it)
 		TRX(CHAN_LABEL_RX, "RX"), TRX(CHAN_LABEL_TX, "TX"), TRN(LABEL_POWER, "Power"),
 		TRN(WORD_RX_ONLY, "RX only"), TRN(CHAN_LABEL_BANDWIDTH, "Bandwidth"),
 		TRN(CHAN_LABEL_RX_TONE, "RX CTCSS/DCS"), TRN(CHAN_LABEL_TX_TONE, "TX CTCSS/DCS"), TRX(WORD_VOX, "VOX"),
-		TRN(WORD_TONE_BURST, "Tone burst"), TRN(CHAN_AES_KEY, "AES key"), TRN(CHAN_LABEL_COLOR_CODE, "Color code"),
+		TRN(WORD_TONE_BURST, "Tone burst"), TRN(POCSAG_TITLE, "POCSAG RX"), TRN(CHAN_AES_KEY, "AES key"), TRN(CHAN_LABEL_COLOR_CODE, "Color code"),
 		TRN(LABEL_TIMESLOT, "Timeslot"), TRN(CHAN_LABEL_TX_CONTACT, "TX contact"),
 		TRN(CHAN_LABEL_RX_GROUP_LIST, "RX group list"), TRN(CHAN_LABEL_OWN_ID, "Own ID"),
 		TRN(CHAN_LABEL_DIRECT_MODE, "Direct mode"), TRN(CHAN_LABEL_TALK_PERMIT_BEEPS, "Talk permit beeps"),
@@ -3494,6 +3496,9 @@ static void chinfo_item(uint16_t i, ui_item_t *it)
 	}
 	case CE_VOX:
 		sb_onoff(&b, ch->vox);
+		break;
+	case CE_PAGER:
+		sb_onoff(&b, ch->pager);
 		break;
 	case CE_BURST:
 		sb_onoff(&b, ch->tone_burst);
@@ -4027,7 +4032,11 @@ static void chinfo_select(uint16_t i, bool hold)
 		ced_edit = r;
 		ced_val = c->power < board.power_count ? c->power : board.power_count;
 		break;
-	case CE_RX_ONLY: c->rx_only = !c->rx_only; break;
+	case CE_RX_ONLY:
+		c->rx_only = !c->rx_only;
+		if (!c->rx_only) c->pager = false;
+		ced_build();
+		break;
 	case CE_BW: c->bw = c->bw == RADIO_BW_25K ? RADIO_BW_12K5 : RADIO_BW_25K; break;
 	case CE_RX_TONE:
 	case CE_TX_TONE:
@@ -4042,6 +4051,7 @@ static void chinfo_select(uint16_t i, bool hold)
 		break;
 	case CE_VOX: c->vox = !c->vox; break;
 	case CE_BURST: c->tone_burst = !c->tone_burst; break;
+	case CE_PAGER: c->pager = !c->pager; break;
 	case CE_CC:
 	case CE_TOT:
 		ced_edit = r;
@@ -7409,8 +7419,8 @@ static const int16_t v_mdc_tx[] = { 0, 1, 2, 3 };
 static const tr_id_t n_mdc_tx[] = { TRN(VALUE_OFF, "Off"), TRN(MDC_BEGIN, "Beginning"), TRN(MDC_END, "End"), TRN(MDC_BOTH, "Both") };
 #endif
 #if CONFIG_POCSAG
-static const int16_t v_pager_baud[] = { 512, 1200, 2400 };
-static const tr_id_t n_pager_baud[] = { TRX(PAGER_BAUD_512, "512"), TRX(PAGER_BAUD_1200, "1200"), TRX(PAGER_BAUD_2400, "2400") };
+static const int16_t v_pager_baud[] = { 512, 1200, 2400, 0 };
+static const tr_id_t n_pager_baud[] = { TRX(PAGER_BAUD_512, "512"), TRX(PAGER_BAUD_1200, "1200"), TRX(PAGER_BAUD_2400, "2400"), TRN(VALUE_AUTO, "Auto") };
 #endif
 static const set_item_t s_connections[] = {
 	TOGGLE(TRN(SET_LABEL_HOTSPOT_ALLOWED, "Hotspot allowed"), "MMDVM", UI_SET_HOTSPOT_AUTO),

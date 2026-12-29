@@ -1085,7 +1085,7 @@ void aprs_ax25_rx_service(const aprs_radio_t *r, uint32_t now_ms)
 	static pocsag_view_t page;
 	pocsag_rx_view(&page);
 	bool pager = r->pocsag_rx && page.requested && own && h->rx_read != NULL && h->rx_stop != NULL &&
-		h->rx_rate_hz >= 3u * page.baud;
+		h->rx_rate_hz >= 3u * (page.baud ? page.baud : 2400u);
 	if (aprs_s.rx_running && (aprs_s.pocsag_running != pager ||
 		(pager && (aprs_s.pocsag_hz != r->rx_hz || aprs_s.pocsag_baud != page.baud ||
 			aprs_s.pocsag_filter != page.filter))))

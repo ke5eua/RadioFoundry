@@ -212,12 +212,20 @@ On supported builds, **Tools > ACARS RX** offers airband presets and displays CR
 ## POCSAG receive (experimental)
 
 On builds with POCSAG enabled, program an FM receive-only channel in the CPS for
-the paging frequency. Select that channel, then open **Tools > POCSAG RX**.
-Choose 512, 1200 or 2400 baud. Set a capcode to filter pages, or clear it to
-monitor all addresses. The last four received pages are available until power
-off. Select a message to read the text.
+the paging frequency. Enable **Background POCSAG RX** for that channel, then
+write the codeplug. Select that channel to receive pages, even on the Home screen.
+For existing receive-only FM channels without this flag, open **Tools > POCSAG RX**
+to listen temporarily. You can also enable POCSAG RX in a channel's radio editor.
+
+Choose **Auto**, 512, 1200 or 2400 baud. Set a capcode to filter pages, or clear
+it to monitor all addresses. Auto shows the acquired rate. The newest four
+pages survive a normal power cycle when the settings store is writable. Select
+a message to read its text and clear its unread status. The Home envelope
+includes unread pages, and **Settings > Sound > Message tone** controls the alert.
 
 The baud rate and capcode also appear under Settings > Connections and in the
-offline CPS settings profile. In that profile, -1 means all capcodes.
+offline CPS settings profile. In that profile, -1 means all capcodes and Auto
+has value 0. Reception pauses during scan, dual watch, host use or a change to
+a different channel; the radio has only one paging receiver.
 This tool never transmits paging data. Reception through the radio's audio
 path has not yet been verified over the air.

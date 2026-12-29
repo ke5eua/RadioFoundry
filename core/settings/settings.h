@@ -17,6 +17,9 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include "config.h"
+#if CONFIG_POCSAG
+#include "pocsag/pocsag.h"
+#endif
 
 #define SETTINGS_LAYOUT		1	// bumped only when a field changes meaning or moves (old records then reset)
 #define SETTINGS_SAVE_DELAY_MS	2000
@@ -266,8 +269,12 @@ typedef struct {
 	// record reads 0, no position yet). A restart starts here, past every position sent
 	uint32_t aes_mi_res;
 	uint32_t theme_extra;		// bit 0: green theme; bit 1: US customary units; old records read 0
-	uint32_t pager_cfg; // bits 0-20 capcode, bit 21 filter enabled, bits 22-23 baud (0=1200)
+	uint32_t pager_cfg; // bits 0-20 capcode, bit 21 filter enabled, bits 22-23 baud (0=1200, 1=512, 2=2400, 3=auto)
 	uint32_t mdc_cfg; // unit ID in bits 0-15; RX and PTT ID options below
+#if CONFIG_POCSAG
+	uint32_t pager_meta; // count bits 0-2, next slot bits 3-4, unread slots bits 8-11
+	pocsag_message_t pager_inbox[4];
+#endif
 } settings_t;
 
 #define SETTINGS_MDC_RX (1u << 16)

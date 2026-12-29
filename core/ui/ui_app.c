@@ -2992,6 +2992,9 @@ __attribute__((noinline)) bool ui_app_tick(const radio_view_t *v, uint32_t now_m
 		entry_cancel();
 	uint16_t unread = ui_svc_msg_unread();
 	unread += aprs_unread();
+#if CONFIG_POCSAG
+	unread += ui_pocsag_unread();
+#endif
 	if (unread != ui_st.unread) {
 		ui_st.unread = unread;
 		dirty = true;

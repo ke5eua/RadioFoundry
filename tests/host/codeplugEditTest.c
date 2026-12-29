@@ -171,6 +171,17 @@ static void test_encode(void)
 	CHECK(r[0x2A] == 0xAF && codeplug_openfw_decode(r, &d) && d.accept_bad_crc && !d.tone_burst);
 	r[0x2A] = 0x30;
 	CHECK(codeplug_openfw_decode(r, &d) && !d.accept_bad_crc);
+	d.mode = RADIO_MODE_FM;
+	d.rx_only = true;
+	d.pager = true;
+	codeplug_openfw_encode(&d, r);
+	CHECK((r[0x2A] & 0x30) == 0x10 && codeplug_openfw_decode(r, &d) && d.pager);
+	d.rx_only = false;
+	codeplug_openfw_encode(&d, r);
+	CHECK(codeplug_openfw_decode(r, &d) && !d.pager);
+	r[0x2A] = 0xFF;
+	r[0x33] |= 4;
+	CHECK(codeplug_openfw_decode(r, &d) && !d.pager);
 }
 
 // A channel's own squelch (0x37; open-firmware-cps.md 7.3.3) as a radio level, and back (#1310)

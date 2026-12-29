@@ -3154,7 +3154,13 @@ int main(int argc, char **argv)
 #endif
 #if CONFIG_POCSAG
 	if (argc > 1 && strcmp(argv[1], "--pager") == 0) {
-		static const flow_t f = { "POCSAG: menu opens", "", "ok 6 up ok", "screen=pocsag shows=POCSAG_RX", 4, false };
+		static const flow_t f = { "POCSAG: menu opens", "",
+#if CONFIG_MDC1200
+			"ok 6 up up ok",
+#else
+			"ok 6 up ok",
+#endif
+			"screen=pocsag shows=POCSAG_RX", CONFIG_MDC1200 ? 5 : 4, false };
 		run_flow(&f, sim_geom_find("240x320"), SIM_MAP_K, "pager");
 		return fails ? 1 : 0;
 	}

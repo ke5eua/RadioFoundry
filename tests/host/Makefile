@@ -2807,3 +2807,11 @@ uiFlowTestMdc: uiFlowTest.c $(PORT_UI) $(UIDEPS) $(CORE)/ui/ui_mdc.c $(CORE)/ui/
 	$(CC) $(UIFLAGS) -DCONFIG_REPEATER_LIST=1 -DCONFIG_ACARS=1 -DCONFIG_POCSAG=1 -DCONFIG_MDC1200=1 -o $@ uiFlowTest.c $(PORT_UI) $(CORE)/ui/ui_mdc.c $(CORE)/ui/ui_pocsag.c -lm -lz
 uiSimMdc: uiSim.c $(PORT_UI) $(UIDEPS) $(CORE)/ui/ui_mdc.c $(CORE)/ui/ui_pocsag.c
 	$(CC) $(UIFLAGS) -DCONFIG_REPEATER_LIST=1 -DCONFIG_ACARS=1 -DCONFIG_POCSAG=1 -DCONFIG_MDC1200=1 -o $@ uiSim.c $(PORT_UI) $(CORE)/ui/ui_mdc.c $(CORE)/ui/ui_pocsag.c -lm -lz
+
+TESTS += pocsagInboxTest
+pocsagInboxTest: pocsagInboxTest.c $(STORE) $(wildcard $(CORE)/pocsag/*.c)
+	$(CC) $(CFLAGS) $(CORE_HAL) -I. -DCONFIG_POCSAG=1 -o $@ $^
+run: run-pocsag-inbox
+run-pocsag-inbox: pocsagInboxTest
+	./pocsagInboxTest
+.PHONY: run-pocsag-inbox

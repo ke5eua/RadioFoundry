@@ -76,7 +76,7 @@ so with two pages a sector is erased once every 64 saves.
 ### 2.1 Pages
 
 `settings_t` is longer than one slot's payload, so it is stored as pages: page k holds bytes `236 * k` on.
-`SETTINGS_PAGES` is the number its size needs (2 now, 424 bytes); the page field allows 16 (3776 bytes). Each page is
+`SETTINGS_PAGES` is the number its size needs (2 for 424 bytes, or 5 for 1100 bytes with the paging inbox); the page field allows 16 (3776 bytes). Each page is
 a record with its own length, so `settings_t` grows by appending fields, and a short page fills the fields it has.
 
 | Rule | Why |
@@ -387,7 +387,11 @@ The extended display preference word retains the green-theme selection in bit 0 
 
 The appended `pager_cfg` word holds the POCSAG capcode in bits 0–20, enables the
 filter in bit 21, and selects the baud rate in bits 22–23 (0 = 1200, 1 = 512,
-2 = 2400). A record from before this word was added reads as zero: 1200 baud
+2 = 2400, 3 = Auto). A record from before this word was added reads as zero: 1200 baud
 and no capcode filter.
 
 The appended `mdc_cfg` word stores the 16-bit MDC unit ID, RX enable at bit 16, and beginning/end PTT ID flags at bits 17/18. Missing fields read as zero (both RX and TX disabled). See [MDC-1200](mdc1200.md).
+
+With POCSAG enabled, the appended 32-bit inbox metadata holds count in bits 0–2, next slot in bits 3–4,
+and unread flags in bits 8–11. Four 168-byte message slots follow it (capcode, function, truncated,
+161-byte NUL-terminated text and alignment). Other builds leave these pages unread.

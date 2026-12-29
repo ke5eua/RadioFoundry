@@ -2614,6 +2614,20 @@ static void test_pager_capture(void)
 	run(100);
 	pocsag_rx_view(&v);
 	CHECK(!v.active && !aprs_rx_listening());
+	chan.pager = true;
+	radio_sm_init(&sm, now);
+	run(100);
+	pocsag_rx_view(&v);
+	CHECK(v.active && v.requested);
+	req(RREQ_PTT, 1);
+	CHECK(hw.tx_calls == 0 && sm.view.state != RS_TX);
+	req(RREQ_PTT, 0);
+	chan.rx_only = false; // even a malformed paging record cannot start capture on a TX channel
+	radio_sm_init(&sm, now);
+	run(100);
+	pocsag_rx_view(&v);
+	CHECK(!v.active);
+	chan.pager = false;
 	fake_afsk = saved;
 }
 #endif

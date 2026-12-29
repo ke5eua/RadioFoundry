@@ -7106,13 +7106,19 @@ static void aprs_poll(radio_sm_t *sm, uint32_t now_ms)
 	r.rx_hz = sm->view.ch.rx_hz;
 #if CONFIG_POCSAG
 	static pocsag_view_t page;
+	uint32_t pager_cfg = SETTINGS_FIELD(pager_cfg);
+	uint32_t pager_rate = (pager_cfg >> 22) & 3u;
+	pocsag_rx_background(!sm->view.vfo && sm->view.ch.pager && !sm->view.ch.kind &&
+		sm->view.ch.mode == RADIO_MODE_FM && sm->view.ch.rx_only,
+		pager_rate == 1 ? 512 : pager_rate == 2 ? 2400 : pager_rate == 3 ? 0 : 1200,
+		pager_cfg & 0x200000u ? pager_cfg & 0x1fffffu : POCSAG_CAPCODE_ALL);
 	pocsag_rx_view(&page);
-	r.pocsag_rx = page.requested && r.fm_rx && sm->view.ch.rx_only && !sm->view.am && !sm->view.bcast &&
+	r.pocsag_rx = page.requested && r.fm_rx && sm->view.ch.mode == RADIO_MODE_FM && sm->view.ch.rx_only && !sm->view.am && !sm->view.bcast &&
 		!sm->view.scan && !sm->hotspot && !sm->host_audio && !BENCH_HELD(sm);
 #if CONFIG_DUAL_WATCH
 	if (dual_running(sm)) r.pocsag_rx = false;
 #endif
-	if (page.requested) r.can_rf = false;
+	if (page.requested) r.can_rf = false; // do not schedule APRS while waiting for paging capture
 	if (r.pocsag_rx) r.fm_rx = false;
 #endif
 #if CONFIG_ACARS
@@ -11523,7 +11529,7 @@ static void battery_poll(radio_sm_t *sm, uint32_t now_ms)
 static bool save_allowed(const radio_sm_t *sm, uint32_t now_ms)
 {
 	if (sm->set.rx_save == 0 || board.radio->rx_sleep == NULL || sm->view.ch.mode != RADIO_MODE_FM || sm->hotspot ||
-			sm->view.state != RS_IDLE || sm->view.monitor || sm->ptt || sm->view.ch.no_eco || sm->view.bcast) {
+			sm->view.state != RS_IDLE || sm->view.monitor || sm->ptt || sm->view.ch.no_eco || (CONFIG_POCSAG && sm->view.ch.pager) || sm->view.bcast) {
 		return false;
 	}
 #if CONFIG_APRS_AFSK

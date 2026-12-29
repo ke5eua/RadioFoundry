@@ -8,11 +8,19 @@ The optional `CONFIG_POCSAG` tool decodes radio-paging code No. 1 described in
 [ITU-R M.584-2, Annex I](https://www.itu.int/rec/R-REC-M.584-2-199711-I/en).
 It has no transmit path.
 
-The radio task reuses the FM sample capture owned by APRS. When the user opens
-Tools > POCSAG RX on an FM receive-only channel, it decodes samples at the
-selected 512, 1200 or 2400 bit/s rate. APRS cannot start an RF job during a pager
-session. Leaving the tool, changing channels or losing samples releases or resets
-the capture. An ordinary FM channel with transmit enabled does not start it.
+The radio task reuses the FM sample capture owned by APRS. Opening Tools > POCSAG RX
+requests manual reception. A plain receive-only FM memory with POCSAG RX enabled
+also requests reception, independent of the screen. It works only while tuned to
+that memory, not while scanning, dual watching, in AM or broadcast FM, or while a
+host owns the receiver. APRS cannot start an RF job during active reception and
+the battery saver cannot sleep a paging channel. Leaving the tool releases only
+the manual request. Leaving the channel or losing samples releases or resets
+the capture. Transmit-capable channels never start the decoder.
+
+The baud setting accepts 512, 1200, 2400 or Auto. Auto runs three symbol clocks
+until one acquires batch synchronization, then decodes only at that rate until
+sync is lost or capture resets. This prevents duplicate pages from the same
+batch. The selected rate is displayed while synchronized.
 
 The demodulator tracks DC offset and symbol transitions. It expects discriminator
 PCM; a radio's FM audio filtering and coupling can distort the NRZ waveform,
@@ -25,13 +33,19 @@ corrects up to two errors per BCH codeword including overall parity, reconstruct
 It discards unfinished messages after an uncorrectable codeword or capture gap.
 Function 0 is numeric; function 3 is 7-bit text. Other functions show the address
 without interpreting nonstandard data. Text is limited to 160 characters;
-a four-message RAM inbox is not persisted across power cycles.
+the newest four messages and their unread flags are written through the existing settings ring.
+Opening a page marks it read. The Home envelope counts unread pages together with
+other unread messages; the existing Message tone setting controls the audible alert.
+The normal two-second settings save delay applies, and flash must be writable.
 
-The baud rate and capcode filter are persistent settings. A capcode of -1 in
+The baud rate and capcode filter are persistent radio-wide settings. The per-memory flag
+uses SFR byte B bits 5–4 = 1 only on plain receive-only FM records (see
+[open firmware codeplug](open-firmware-cps.md)). A capcode of -1 in
 Settings or CPS means all addresses; otherwise it is 0 through 2097151.
 The offline CPS settings protocol exports both using the normal settings
 descriptors. An old settings record defaults to all addresses at 1200 bit/s.
 
 Host tests inject synthesized codewords and discriminator PCM at all three
-rates, exercise capture ownership and dropped samples, and check CPS settings
+rates, exercise automatic detection, capture ownership, dropped samples and flash
+reload, and check CPS settings
 descriptors. Physical radio reception remains experimental.
