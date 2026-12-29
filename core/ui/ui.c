@@ -45,7 +45,6 @@
 #define UI_TASK_STACK_WORDS	516
 #endif
 
-#define SPLASH_MS		1000
 #define SPLASH_POLL_MS		20
 #define FRAME_MIN_MS		50	// at most 20 redraws a second
 #define HOST_TX_FRAME_MS	1000	// while a host transmits
@@ -69,6 +68,7 @@ static uint8_t key_light_now = 0xFF;	// the level last given to set_key_light
 static volatile uint8_t brightness_override;	// one byte: written by the debug link's task, read here
 static uint32_t radio_active_ms;
 static ui_app_status_t status;
+static uint32_t splash_ms;	// when the splash was last drawn (hal_millis)
 static uint32_t rested;	// the last time this task waited (hal_millis)
 static TaskHandle_t ui_handle;
 
@@ -223,24 +223,14 @@ static bool cps_settings_poll(void)
 static void ui_task(void *arg)
 {
 	(void)arg;
-	bool have_fb = gfx_init(board.display);
+	bool have_fb = gfx_width() > 0;	// set up with the splash (ui_boot_message): again would lose its palette
 	input_event_t ev;
 
-	if (have_fb) {
-		ui_layout_init();
-		char line1[17], line2[17];
-		ui_svc_boot_text(line1, line2);
-		// the release name when this is one (v26.11), else the commit
-		gfx_frame_begin();
-		ui_draw_startup_splash(image_stamp_display(), RFOUNDRY_RELEASE[0] != '\0' ? RFOUNDRY_RELEASE : RFOUNDRY_GIT, line1, line2);
-		gfx_flush();
-	}
 	ui_app_init(&view);
 	rested = hal_millis();
 	gfx_set_rest(ui_rest);
 	set_backlight(backlight_wake());
-	vTaskDelay(pdMS_TO_TICKS(SPLASH_MS));
-	while (board.boot_busy != NULL && board.boot_busy())
+	while (ui_splash_holds(hal_millis(), splash_ms) || (board.boot_busy != NULL && board.boot_busy()))
 		vTaskDelay(pdMS_TO_TICKS(SPLASH_POLL_MS));
 	while (input_next(&ev, 0))
 		;	// keys pressed during the splash are dropped
@@ -317,24 +307,39 @@ static void ui_task(void *arg)
 	}
 }
 
-void ui_boot_message(const char *line1, const char *line2)
+static void boot_draw(const char *line1, const char *line2, bool startup)
 {
 	if (!gfx_init(board.display))
 		return;
 	ui_layout_init();
 	gfx_frame_begin();
-	ui_draw_splash(image_stamp_display(), RFOUNDRY_RELEASE[0] != '\0' ? RFOUNDRY_RELEASE : RFOUNDRY_GIT, line1, line2);
+	// the release name when this is one (v26.11), else the commit
+	const char *version = RFOUNDRY_RELEASE[0] != '\0' ? RFOUNDRY_RELEASE : RFOUNDRY_GIT;
+	if (startup)
+		ui_draw_startup_splash(image_stamp_display(), version, line1, line2);
+	else
+		ui_draw_splash(image_stamp_display(), version, line1, line2);
 	gfx_flush();
+	splash_ms = hal_millis();
+}
+
+void ui_boot_message(const char *line1, const char *line2)
+{
+	boot_draw(line1, line2, false);
 }
 
 void ui_boot_splash(void)
 {
-	if (!gfx_init(board.display))
-		return;
-	ui_layout_init();
-	gfx_frame_begin();
-	ui_draw_startup_splash(image_stamp_display(), RFOUNDRY_RELEASE[0] != '\0' ? RFOUNDRY_RELEASE : RFOUNDRY_GIT, "", "");
-	gfx_flush();
+	boot_draw("", "", true);
+}
+
+// Not inlined: its lines would stay on the start-up task's stack through the radio's set-up, its deepest part
+__attribute__((noinline)) void ui_boot_text(void)
+{
+	char line1[17], line2[17];
+	ui_svc_boot_text(line1, line2);
+	if (line1[0] != '\0' || line2[0] != '\0')
+		boot_draw(line1, line2, true);
 }
 
 void ui_start(void)
