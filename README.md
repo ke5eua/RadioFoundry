@@ -6,8 +6,8 @@ Custom multi-mode digital radio firmware and desktop programming software for th
 Maintained by Michael D. Hopwood Jr. (KE5EUA), based on the open-source
 [RadioFoundry project](https://github.com/RadioFoundry/RadioFoundry).
 
-**[Development source on main](https://github.com/ke5eua/RadioFoundry/tree/main)** · **[Download latest release](https://github.com/ke5eua/RadioFoundry/releases/tag/ke5eua-2026.12.29-cps-0.4.13)**
- · [Video](#promotional-video) · [Features](#capabilities-by-radio) · [Screenshots](#screenshots) · [CPS](#desktop-cps-v0413)
+**[Development source on main](https://github.com/ke5eua/RadioFoundry/tree/main)** · **[Download latest release](https://github.com/ke5eua/RadioFoundry/releases/tag/ke5eua-2026.12.29-cps-0.4.14)**
+ · [Video](#promotional-video) · [Features](#capabilities-by-radio) · [Screenshots](#screenshots) · [CPS](#desktop-cps-v0414)
  · [Installation](#installation) · [Building](#build-both-radios)
 
 <a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/db25d-green.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/db25d-green.png" width="320" alt="Radioddity DB25-D / PRO — Night Shift Green"></a>
@@ -33,25 +33,25 @@ Other upstream radios are outside this fork's release scope.
 
 ## Downloads
 
-**Release:** December 29, 2026 · Firmware `bef87d9e` · Desktop CPS **v0.4.13**
+**Release:** December 29, 2026 · Firmware `5d5972fe` · Desktop CPS **v0.4.14**
 
 | Radio | Firmware BIN | JSON manifest |
 |---|---|---|
-| DB25-D / PRO | [Download BIN](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.29-cps-0.4.13/rfoundry-db25d-ke5eua-aprs-bef87d9e.bin) | [Download JSON](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.29-cps-0.4.13/rfoundry-db25d-ke5eua-aprs-bef87d9e.json) |
-| DM-32UV | [Download BIN](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.29-cps-0.4.13/rfoundry-dm32-ke5eua-aprs-bef87d9e.bin) | [Download JSON](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.29-cps-0.4.13/rfoundry-dm32-ke5eua-aprs-bef87d9e.json) |
+| DB25-D / PRO | [Download BIN](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.29-cps-0.4.14/rfoundry-db25d-ke5eua-dmr-5d5972fe.bin) | [Download JSON](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.29-cps-0.4.14/rfoundry-db25d-ke5eua-dmr-5d5972fe.json) |
+| DM-32UV | [Download BIN](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.29-cps-0.4.14/rfoundry-dm32-ke5eua-dmr-5d5972fe.bin) | [Download JSON](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.29-cps-0.4.14/rfoundry-dm32-ke5eua-dmr-5d5972fe.json) |
 
-[Both firmware builds (ZIP)](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.29-cps-0.4.13/KE5EUA-RadioFoundry-APRS-bef87d9e-Firmware.zip) — includes both BIN/JSON pairs,
+[Both firmware builds (ZIP)](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.29-cps-0.4.14/KE5EUA-RadioFoundry-DMR-5d5972fe-Firmware.zip) — includes both BIN/JSON pairs,
 resolved configurations, source patch and test report.
 
-| Desktop CPS v0.4.13 | Download |
+| Desktop CPS v0.4.14 | Download |
 |---|---|
-| Linux x86_64 | [AppImage](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.29-cps-0.4.13/KE5EUA-RadioFoundry-CPS-v0.4.13-x86_64.AppImage) |
-| Ubuntu / Debian / Zorin | [DEB](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.29-cps-0.4.13/ke5eua-radiofoundry-cps_0.4.13_all.deb) |
-| Fedora / RPM-based Linux | [RPM](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.29-cps-0.4.13/ke5eua-radiofoundry-cps-0.4.13-1.noarch.rpm) |
-| Windows x64 | [Portable ZIP](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.29-cps-0.4.13/KE5EUA-RadioFoundry-CPS-v0.4.13-Windows-x64.zip) |
-| CPS source | [Source ZIP](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.29-cps-0.4.13/KE5EUA-RadioFoundry-CPS-v0.4.13-Source.zip) |
+| Linux x86_64 | [AppImage](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.29-cps-0.4.14/KE5EUA-RadioFoundry-CPS-v0.4.14-x86_64.AppImage) |
+| Ubuntu / Debian / Zorin | [DEB](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.29-cps-0.4.14/ke5eua-radiofoundry-cps_0.4.14_all.deb) |
+| Fedora / RPM-based Linux | [RPM](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.29-cps-0.4.14/ke5eua-radiofoundry-cps-0.4.14-1.noarch.rpm) |
+| Windows x64 | [Portable ZIP](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.29-cps-0.4.14/KE5EUA-RadioFoundry-CPS-v0.4.14-Windows-x64.zip) |
+| CPS source | [Source ZIP](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.29-cps-0.4.14/KE5EUA-RadioFoundry-CPS-v0.4.14-Source.zip) |
 
-[SHA-256 checksums](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.29-cps-0.4.13/KE5EUA-RadioFoundry-bef87d9e-CPS-0.4.13-SHA256SUMS-all-assets.txt) · [All releases](https://github.com/ke5eua/RadioFoundry/releases)
+[SHA-256 checksums](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.29-cps-0.4.14/KE5EUA-RadioFoundry-5d5972fe-CPS-0.4.14-SHA256SUMS-all-assets.txt) · [All releases](https://github.com/ke5eua/RadioFoundry/releases)
 
 Use the matching BIN and JSON for your model. The proprietary voice codec is not included.
 
@@ -97,9 +97,10 @@ Use only legally authorized frequencies and equipment. GMRS equipment certificat
 
 [Full firmware feature matrix](#firmware-feature-matrix) · [Radio user manual](docs/user/README.md)
 
-## Desktop CPS v0.4.13
+## Desktop CPS v0.4.14
 
-One desktop application for programming both radios, with light and dark appearance.
+One desktop application for programming both radios, with light and dark appearance. CPS v0.4.14 recognizes both
+new firmware builds and retains compatibility with v0.4.13 firmware.
 
 - Edit channels, zones, contacts, RX groups, DTMF, APRS, DMR IDs and digital mode parameters.
 - Configure the APRS DMR destination in Radio > Network identifiers with matching firmware. The default is 310999;
@@ -182,9 +183,9 @@ outside the single-color night themes. MDC supports single-packet IDs with PTT s
 
 | Platform | Run or install |
 |---|---|
-| AppImage | `chmod +x KE5EUA-RadioFoundry-CPS-v0.4.13-x86_64.AppImage`, then run it |
-| Ubuntu / Debian / Zorin | `sudo apt install ./ke5eua-radiofoundry-cps_0.4.13_all.deb` |
-| Fedora | `sudo dnf install ./ke5eua-radiofoundry-cps-0.4.13-1.noarch.rpm` |
+| AppImage | `chmod +x KE5EUA-RadioFoundry-CPS-v0.4.14-x86_64.AppImage`, then run it |
+| Ubuntu / Debian / Zorin | `sudo apt install ./ke5eua-radiofoundry-cps_0.4.14_all.deb` |
+| Fedora | `sudo dnf install ./ke5eua-radiofoundry-cps-0.4.14-1.noarch.rpm` |
 | Windows x64 | Extract the entire ZIP and run `KE5EUA-RadioFoundry-CPS.exe` |
 
 See [installation guidance](docs/user/02-installing.md) and [radio-specific instructions](docs/user/23-radios.md).
@@ -194,13 +195,15 @@ For AppImage without FUSE, use `--appimage-extract-and-run`. Windows includes `S
 
 | Radio | Application bytes | Distributed BIN bytes | Application flash free | Static RAM free |
 |---|---:|---:|---:|---:|
-| DB25-D / PRO | 844,068 | 848,164 (install) | 52,956 | 42,776 |
-| DM-32UV | 870,100 | 870,100 | 31,020 | 14,592 |
+| DB25-D / PRO | 844,340 | 848,436 (install) | 52,684 | 42,776 |
+| DM-32UV | 870,324 | 870,324 | 30,796 | 14,600 |
 
-Firmware `bef87d9e` includes upstream through `fd74b8c2`. Both builds and stack checks passed with C-SKY GCC
+Firmware `5d5972fe` includes upstream through `fa29b518`: DMR mid-call joining and channel-change fixes,
+caller-name lookup, startup timing, and test coverage. Both builds and stack checks passed with C-SKY GCC
 15.2.0, LTO disabled, and the same 128-byte required stack reserve as the previous release (zero excess reserve
 at the limiting task). The resolved feature configurations are unchanged. There were no compiler warnings.
-Targeted firmware host regressions and all 194 CPS v0.4.13 tests passed. Both actual firmware BIN/JSON pairs
+Targeted firmware host regressions and 238 pure-Python mid-call simulation tests passed.
+All 194 CPS v0.4.14 automated tests passed. Both actual firmware BIN/JSON pairs
 passed CPS manifest validation. AppImage startup and extracted DEB/RPM startup passed with the verified Linux
 runtime. The Windows x64 launcher was cross-compiled with Go 1.25.5 and the portable ZIP and runtime verified.
 
@@ -344,7 +347,7 @@ C-SKY GCC 15.2.0, Python, Bash, GNU Make and initialized submodules are required
 set `RELEASE_DIR` to its extracted directory. See [toolchain setup](docs/dev/building.md).
 
 ```bash
-git clone --branch ke5eua-2026.12.29-cps-0.4.13 https://github.com/ke5eua/RadioFoundry.git
+git clone --branch ke5eua-2026.12.29-cps-0.4.14 https://github.com/ke5eua/RadioFoundry.git
 cd RadioFoundry
 git submodule update --init --recursive
 # Set RELEASE_DIR to the extracted firmware ZIP directory (absolute path).
