@@ -1029,7 +1029,16 @@ void aprs_rx_release(void)
 	if (!aprs_s.rx_running) {
 		return;
 	}
+#if CONFIG_POCSAG
+	if (aprs_s.pager_tap != NULL) {
+		board.radio->pager_raw_stop();
+		aprs_s.pager_tap = NULL;
+	} else
+#endif
 	if (rx_by_board()) {
+#if CONFIG_POCSAG
+		if (aprs_s.pocsag_running && board.afsk->rx_flat != NULL) board.afsk->rx_flat(false);
+#endif
 		if (board.afsk->rx_stop != NULL) {
 			board.afsk->rx_stop();
 		}
@@ -1069,11 +1078,67 @@ uint32_t aprs_mute_hz(void)
 	return aprs_s.cfg.mute ? aprs_cfg_freq(&aprs_s.cfg) : 0u;
 }
 
+#if CONFIG_POCSAG
+// A raw-capable board owns its physical receive mode during this session. Keep
+// the normal FM/APRS/ACARS audio path entirely separate; restore it on release.
+static bool pager_raw_service(const aprs_radio_t *r, const pocsag_view_t *page, uint32_t now)
+{
+	bool want = r->pocsag_rx && page->requested && board.radio != NULL &&
+		board.radio->pager_raw_start != NULL && board.radio->pager_raw_stop != NULL;
+	if (aprs_s.pager_tap && (!want || aprs_s.pocsag_hz != r->rx_hz ||
+	    aprs_s.pocsag_baud != page->baud || aprs_s.pocsag_filter != page->filter))
+		aprs_rx_release();
+	if (!want) return false;
+	pocsag_rx_capture_status(true, true);
+	if (aprs_s.rx_running && !aprs_s.pager_tap) aprs_rx_release();
+	if (!aprs_s.rx_running && (!aprs_s.rx_retry_wait || (int32_t)(now - aprs_s.rx_retry_ms) >= 0)) {
+		const hal_baseband_t *tap = board.radio->pager_raw_start();
+		bool ok = tap && tap->rx_read && pocsag_rx_begin(r->rx_hz, tap->rx_rate_hz, page->baud, page->filter);
+		if (ok && !pocsag_rx_raw(tap)) { pocsag_rx_end(); ok = false; }
+		if (ok) {
+			aprs_s.pager_tap = tap;
+			aprs_s.pocsag_running = aprs_s.rx_running = true;
+			aprs_s.pocsag_hz = r->rx_hz;
+			aprs_s.pocsag_baud = page->baud;
+			aprs_s.pocsag_filter = page->filter;
+			aprs_s.pocsag_lost = tap->rx_lost ? tap->rx_lost() : 0;
+		} else {
+			if (tap) board.radio->pager_raw_stop();
+			pocsag_rx_start_failed();
+			aprs_s.rx_start_fails++;
+			aprs_s.rx_retry_ms = now + RX_RETRY_MS;
+		}
+		aprs_s.rx_retry_wait = !ok;
+	}
+	const hal_baseband_t *tap = aprs_s.pager_tap;
+	if (tap) {
+		int16_t buf[64];
+		// Bound work to a full HRC ring per radio poll.
+		for (uint8_t i = 0; i < 8; i++) {
+			uint16_t n = tap->rx_read(buf, 64);
+			if (tap->rx_lost && tap->rx_lost() != aprs_s.pocsag_lost) {
+				pocsag_rx_gap();
+				aprs_rx_release(); // discard every queued sample after a discontinuity
+				break;
+			}
+			if (!n) break;
+			pocsag_rx_raw_audio(buf, n);
+		}
+	}
+	return true;
+}
+#endif
+
 // The receive path: on while receiving FM with the setting on (radio task, outside the lock)
 void aprs_ax25_rx_service(const aprs_radio_t *r, uint32_t now_ms)
 {
 	const hal_afsk_t *h = board.afsk;
 	bool own = rx_by_board();
+#if CONFIG_POCSAG
+	static pocsag_view_t page;
+	pocsag_rx_view(&page);
+	if (pager_raw_service(r, &page, now_ms)) return;
+#endif
 #if CONFIG_ACARS
 	bool acars = r->acars_rx && own && h->rx_stop != NULL && h->rx_read != NULL && h->rx_rate_hz == ACARS_RATE && acars_frequency(r->rx_hz);
 	if (aprs_s.rx_running && (aprs_s.acars_running != acars || (acars && aprs_s.acars_hz != r->rx_hz)))
@@ -1082,10 +1147,9 @@ void aprs_ax25_rx_service(const aprs_radio_t *r, uint32_t now_ms)
 	const bool acars = false;
 #endif
 #if CONFIG_POCSAG
-	static pocsag_view_t page;
-	pocsag_rx_view(&page);
 	bool pager = r->pocsag_rx && page.requested && own && h->rx_read != NULL && h->rx_stop != NULL &&
 		h->rx_rate_hz >= 3u * (page.baud ? page.baud : 2400u);
+	pocsag_rx_capture_status(r->pocsag_rx, pager);
 	if (aprs_s.rx_running && (aprs_s.pocsag_running != pager ||
 		(pager && (aprs_s.pocsag_hz != r->rx_hz || aprs_s.pocsag_baud != page.baud ||
 			aprs_s.pocsag_filter != page.filter))))
@@ -1111,7 +1175,13 @@ void aprs_ax25_rx_service(const aprs_radio_t *r, uint32_t now_ms)
 		bool ok = pager || acars || afsk_demod_init(&aprs_s.demod, own && h->rx_rate_hz != 0 ? h->rx_rate_hz : 8000u, demod_frame,
 					  NULL);
 		if (ok && own) {
+#if CONFIG_POCSAG
+			if (pager && h->rx_flat != NULL) h->rx_flat(true);
+#endif
 			ok = h->rx_start();
+#if CONFIG_POCSAG
+			if (!ok && pager && h->rx_flat != NULL) h->rx_flat(false);
+#endif
 		} else if (ok) {
 #if RFOUNDRY_APRS_TAP
 			audio_mux_aprs_rx(true);
@@ -1142,6 +1212,7 @@ void aprs_ax25_rx_service(const aprs_radio_t *r, uint32_t now_ms)
 				aprs_s.pocsag_lost = 0;
 				if (h->rx_stats != NULL) h->rx_stats(&blocks, &aprs_s.pocsag_lost);
 			} else {
+				if (h->rx_flat != NULL) h->rx_flat(false);
 				aprs_rx_release();
 			}
 		}
@@ -1158,6 +1229,9 @@ void aprs_ax25_rx_service(const aprs_radio_t *r, uint32_t now_ms)
 #endif
 		aprs_s.rx_retry_wait = !ok;
 		if (!ok) {
+#if CONFIG_POCSAG
+			if (pager) pocsag_rx_start_failed();
+#endif
 			aprs_s.rx_start_fails++;
 			aprs_s.rx_retry_ms = now_ms + RX_RETRY_MS;
 		}

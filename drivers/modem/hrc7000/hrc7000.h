@@ -160,6 +160,7 @@ typedef struct {
 	uint32_t audio_ctl;		// shadow of AUDIO_CONTROL (the CPU's bits)
 	uint32_t subvoice;		// SUBVOICE_COEF before a TX tone (hrc7000_tx_tone)
 	bool tone_on;
+	bool fm_rx_flat : 1;
 	bool tail_mic_off : 1;		// the sub-audio tail muted the microphone (radio task, as tone_dcs)
 	bool tone_dcs : 1;		// DCS was on before the tone (hrc7000_tx_pair): back on after it
 	bool ctcss_back : 1;		// CTCSS was sent before: hrc7000_fm_idle() turns its bit on again (8.2)
@@ -261,6 +262,7 @@ uint16_t hrc7000_sample_gain_q15(int db);
 
 // FM receive / transmit (8.2). wide = 25 kHz. FM receive turns the FM audio path to the speaker on
 void hrc7000_fm_rx(hrc7000_t *d, bool wide);
+void hrc7000_fm_rx_flat(hrc7000_t *d, bool on);
 #define HRC7000_FM_TX_LIMIT_DEF	4u	// the KP value; about 1.65 kHz peak at 25 kHz (BENCH)
 void hrc7000_fm_tx(hrc7000_t *d, bool wide);
 // FM_DEV_COEF for a transmission: the limiter for the bandwidth, the RX and TX deviation coefficients

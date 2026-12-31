@@ -466,6 +466,40 @@ static bool rx(uint32_t hz, radio_bw_t bw, const subtone_t *rx_tone_in)
 	return rx_set(hz, bw, rx_tone_in, false);
 }
 
+#if CONFIG_POCSAG && CONFIG_AIR && !defined(BOARD_EXTERNAL_DESCRIPTOR)
+// Keep the codeplug in FM/RX-only; only the physical RF path is switched. The
+// same discriminator tap used by digital modes owns the modem until release.
+static bool pager_raw_on, pager_tap_owned;
+
+static void pager_raw_stop(void)
+{
+	if (!pager_raw_on) return;
+	if (pager_tap_owned) hrc_tap_stop();
+	pager_tap_owned = false;
+	pager_raw_on = false;
+	const subtone_t tone = rx_tone;
+	set_mode(RADIO_MODE_FM);
+	rx(rx_hz, rx_bw, &tone);
+}
+
+static const hal_baseband_t *pager_raw_start(void)
+{
+	if (!(supported && have_rx && mode == RADIO_MODE_FM && !transmitting && !pager_raw_on))
+		return NULL;
+	const hal_baseband_t *tap = &db25d_copy;
+	const subtone_t tone = rx_tone;
+	set_mode(RADIO_MODE_DMR);
+	pager_raw_on = true;
+	if (!rx(rx_hz, rx_bw, &tone) || !hrc_tap_start()) {
+		pager_raw_stop();
+		return NULL;
+	}
+	pager_tap_owned = true;
+	return tap;
+}
+#endif
+
+
 static void audio(bool on);
 
 // A power level's PA drive (hardware-db25d.md, power levels): five levels from the calibration's two tables. Level 2
@@ -590,6 +624,9 @@ void db25d_burst_off(hrc_rfburst_wait_fn wait)
 // 3.2 "To TX", with the PA ramp after the supply (the stock ramps up from the end of its sequence too, INF)
 static bool tx(uint32_t hz, radio_bw_t bw, uint8_t power, const subtone_t *tx_tone)
 {
+#if CONFIG_POCSAG && CONFIG_AIR && !defined(BOARD_EXTERNAL_DESCRIPTOR)
+	if (pager_raw_on) return false;
+#endif
 	if (mode == RADIO_MODE_DMR) {
 #if CONFIG_DMR && DB25D_DMR_TX
 		return dmr_tx(hz, power);
@@ -1015,6 +1052,10 @@ const hal_radio_t db25d_radio = {
 	.rx = rx,
 	.tx = tx,
 	.tx_off = tx_off,
+#if CONFIG_POCSAG && CONFIG_AIR && !defined(BOARD_EXTERNAL_DESCRIPTOR)
+	.pager_raw_start = pager_raw_start,
+	.pager_raw_stop = pager_raw_stop,
+#endif
 #if CONFIG_DMR
 	.dmr_tx_end = hrc_dmr_tx_end,
 #endif

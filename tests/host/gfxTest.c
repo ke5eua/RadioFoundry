@@ -106,6 +106,35 @@ static void base_view(radio_view_t *v)
 	v->vfo_step_hz = 12500;
 }
 
+// A stored channel's slot number must not affect Home, including dual watch.
+static void test_home_channel_number(void)
+{
+	radio_view_t v;
+	ui_state_t s = {0};
+	base_view(&v);
+	s.battery_pct = 84;
+	for (unsigned dual = 0; dual < 2; dual++) {
+		if (dual) {
+			s.dual.on = true;
+			for (unsigned i = 0; i < 2; i++) {
+				s.dual.pane[i].number = 12 + i;
+				strcpy(s.dual.pane[i].name, "Long channel");
+				s.dual.pane[i].rx_hz = 146520000;
+				s.dual.pane[i].mode = RADIO_MODE_FM;
+			}
+		}
+		ui_draw_home(&v, &s);
+		gfx_flush();
+		v.channel_number = 1024;
+		s.dual.pane[0].number = 1015;
+		s.dual.pane[1].number = 1016;
+		ui_draw_home(&v, &s);
+		flushes = flushed_rows = 0;
+		gfx_flush();
+		CHECK(flushes == 0);
+	}
+}
+
 static void render_set(const char *cls)
 {
 	radio_view_t v;
@@ -639,7 +668,7 @@ static void test_night_palette(void)
 				red = red && (c[i] & 0x07FFu) == 0;
 			CHECK(red);
 			CHECK(ui_col.focus == RGB565(255, 0, 0) && ui_col.strip_bg == ui_col.focus);
-			CHECK(ui_col.focus_fg == 0 && ui_col.strip_warn == 0 && ui_col.chnum == ui_col.fg);
+			CHECK(ui_col.focus_fg == 0 && ui_col.strip_warn == 0);
 		}
 	}
 	CHECK(ui_theme_get() == UI_THEME_NIGHT);
@@ -1118,6 +1147,7 @@ int main(void)
 	// 160x120 color
 	ui_layout_init();
 	render_set("160x120");
+	test_home_channel_number();
 	test_meter_width();
 
 	// Flushing sends only rows whose content changed
@@ -1173,6 +1203,7 @@ int main(void)
 	CHECK(gfx_init(&disp));
 	ui_layout_init();
 	render_set("160x128");
+	test_home_channel_number();
 
 	// A board safe area (a lens over the panel): drawing moves inside it and the margins stay background
 	disp.height = 120;

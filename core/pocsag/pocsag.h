@@ -24,6 +24,9 @@ typedef struct {
 	pocsag_message_fn receive;
 	void *ctx;
 	uint32_t filter, shift;
+	uint32_t preambles, syncs, valid, invalid;
+	uint8_t alternating, preamble_window, search_bits, best_sync;
+	uint32_t fuzzy_syncs;
 	pocsag_message_t message;
 	uint8_t bits, word, character, character_bits, length;
 	bool synced, inverted, active, ended;

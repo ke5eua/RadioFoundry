@@ -40,7 +40,7 @@ Other upstream radios are outside this fork's release scope.
 | DB25-D / PRO | [Download BIN](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.29-cps-0.4.15/rfoundry-db25d-ke5eua-pocsag-652b86e2.bin) | [Download JSON](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.29-cps-0.4.15/rfoundry-db25d-ke5eua-pocsag-652b86e2.json) |
 | DM-32UV | [Download BIN](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.29-cps-0.4.15/rfoundry-dm32-ke5eua-pocsag-652b86e2.bin) | [Download JSON](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.29-cps-0.4.15/rfoundry-dm32-ke5eua-pocsag-652b86e2.json) |
 
-[Both firmware builds (ZIP)](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.29-cps-0.4.15/KE5EUA-RadioFoundry-POCSAG-652b86e2-Firmware.zip) — includes both BIN/JSON pairs,
+[Historical POCSAG firmware builds (ZIP)](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.29-cps-0.4.15/KE5EUA-RadioFoundry-POCSAG-652b86e2-Firmware.zip) — includes both BIN/JSON pairs,
 feature selections in the manifests, source patch and test report.
 
 | Desktop CPS v0.4.15 | Download |
@@ -66,7 +66,7 @@ Use the matching BIN and JSON for your model. The proprietary voice codec is not
 | P25 Phase 2 TDMA | RX only | RX only |
 | NXDN 4800 / 9600, YSF / C4FM, D-STAR DV | Enabled | Enabled |
 | MDC-1200 PTT ID | Encode/decode* | Encode/decode* |
-| POCSAG paging | RX only* | RX only* |
+| POCSAG paging | Off | Off |
 | AM airband | — | RX only |
 | ACARS | — | RX only* |
 | Broadcast FM | — | RX only |
@@ -103,7 +103,7 @@ One desktop application for programming both radios, with light and dark appeara
 new firmware builds and retains compatibility with earlier supported firmware, including v0.4.14.
 
 - Edit channels, zones, contacts, RX groups, DTMF, APRS, DMR IDs and digital mode parameters.
-- Enable background POCSAG reception per receive-only FM channel; select Auto or fixed baud and configure capcode filtering through offline settings.
+- POCSAG reception and its CPS controls are retired in current builds.
 - Configure the APRS DMR destination in Radio > Network identifiers with matching firmware. The default is 310999;
   5057 produces a warning, and existing IDs are not changed automatically.
 - Import and export CSV, qdmr YAML and codeplug files; use presets and undo/redo.
@@ -161,9 +161,7 @@ Selected desktop screenshots are shown below; [all historical and current CPS sc
 All firmware screenshots are simulator captures. CPS screenshots use test data or verified release files. No physical radio flashing or RF reception is implied.
 
 Both radios have Dark, Light, High Contrast, Night (red), and Night Shift Green themes, plus eight highlight colors
-outside the single-color night themes. MDC supports single-packet IDs with PTT send off by default; POCSAG supports
-automatic or fixed 512, 1200 and 2400 bit/s, numeric and text pages, a capcode filter, background reception
-on designated receive-only FM channels, message alerts, and a four-page persistent inbox. Both are experimental.
+outside the single-color night themes. MDC supports experimental single-packet IDs with PTT send off by default.
 
 ### Full screenshot archive
 
@@ -193,7 +191,7 @@ on designated receive-only FM channels, message alerts, and a four-page persiste
 See [installation guidance](docs/user/02-installing.md) and [radio-specific instructions](docs/user/23-radios.md).
 For AppImage without FUSE, use `--appimage-extract-and-run`. Windows includes `Smoke-test.cmd`.
 
-## Build and test status
+## Historical release build and test status (652b86e2)
 
 | Radio | Application bytes | Distributed BIN bytes | Application flash free | Static RAM free |
 |---|---:|---:|---:|---:|
@@ -312,7 +310,7 @@ All 117 resolved configuration switches are identical to the previous published 
 | `P25` | On | On |
 | `P25_PHASE2` | On | On |
 | `P25_TRUNK` | On | On |
-| `POCSAG` | On | On |
+| `POCSAG` | Off | Off |
 | `REF_TRIM` | On | On |
 | `REPEATER_LIST` | On | On |
 | `RX_EXT` | On | On |

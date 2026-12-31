@@ -2571,6 +2571,26 @@ static void test_bs_mode_cleared(void)
 	CHECK(REG(C7_BS_CACH) == 0);
 }
 
+static void test_flat_fm(void)
+{
+	dev.fm_rx_flat = true;
+	hrc7000_attach(&dev, regs, buf);
+	CHECK(!dev.fm_rx_flat);
+	hrc7000_fm_rx(&dev, true);
+	CHECK(REG(C7_FM_BANDWIDTH) == 0x4Fu);
+	hrc7000_fm_rx_flat(&dev, true);
+	CHECK(REG(C7_FM_BANDWIDTH) == 0x0Fu);
+	hrc7000_fm_rx(&dev, false);
+	CHECK(REG(C7_FM_BANDWIDTH) == 0);
+	hrc7000_fm_rx_flat(&dev, false);
+	CHECK(REG(C7_FM_BANDWIDTH) == 0x40u);
+	hrc7000_fm_tx(&dev, true);
+	hrc7000_fm_rx_flat(&dev, true);
+	CHECK(REG(C7_FM_BANDWIDTH) == 0x5Fu);
+	hrc7000_fm_rx_flat(&dev, false);
+	CHECK(REG(C7_FM_BANDWIDTH) == 0x5Fu);
+}
+
 int main(void)
 {
 	test_pure();
@@ -2624,6 +2644,7 @@ int main(void)
 	test_subtone();
 	test_fm_rx_audio();
 	test_prompt_push();
+	test_flat_fm();
 	if (failures) {
 		printf("hrc7000DmrTest: %d failures\n", failures);
 		return 1;

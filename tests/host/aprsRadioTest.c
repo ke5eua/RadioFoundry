@@ -2566,12 +2566,78 @@ static void test_acars_capture_owner(void)
 
 #if CONFIG_POCSAG
 static uint32_t pager_lost;
+static bool pager_flat;
+static void pager_flat_hook(bool on) { pager_flat = on; }
 static void pager_stats(uint32_t *blocks, uint32_t *lost) { *blocks = 0; *lost = pager_lost; }
+static unsigned raw_starts, raw_stops;
+static uint32_t raw_losses;
+static uint32_t raw_lost(void) { return raw_losses; }
+static bool raw_refuse;
+static const int16_t raw_eq[] = {16384};
+static const hal_baseband_t raw_model = {
+	.rx_rate_hz = 8000, .rx_channels = 1, .rx_eq = raw_eq, .rx_eq_n = 1,
+	.rx_read = b_rx_read, .rx_lost = raw_lost,
+};
+static const hal_baseband_t *raw_start(void)
+{
+	raw_starts++;
+	return raw_refuse ? NULL : &raw_model;
+}
+static void raw_stop(void) { raw_stops++; }
+static void test_raw_pager_capture(void)
+{
+	reset();
+	memset(&brx, 0, sizeof brx);
+	const int16_t raw_pcm[64] = { 1000, -1000, 1000 };
+	brx.s = raw_pcm; brx.n = 64;
+	fake_radio.pager_raw_start = raw_start;
+	fake_radio.pager_raw_stop = raw_stop;
+	pocsag_rx_request(true, 1200, POCSAG_CAPCODE_ALL);
+	aprs_radio_t r = { .pocsag_rx = true, .rx_hz = 439987500u };
+	pocsag_view_t v;
+	pocsag_rx_view(&v);
+	uint32_t samples = v.samples;
+	aprs_tick(&r, now);
+	pocsag_rx_view(&v);
+	CHECK(v.active && v.raw && v.samples == samples + 64 && raw_starts == 1 && brx.starts == 0);
+	r.rx_hz++;
+	aprs_tick(&r, now + 25);
+	pocsag_rx_view(&v);
+	CHECK(v.active && v.raw && raw_starts == 2 && raw_stops == 1);
+	r.pocsag_rx = false;
+	aprs_tick(&r, now + 50);
+	pocsag_rx_view(&v);
+	CHECK(!v.active && !v.raw && raw_stops == 2 && hw.tx_calls == 0);
+	r.pocsag_rx = true;
+	raw_refuse = true;
+	aprs_tick(&r, now + 75);
+	pocsag_rx_view(&v);
+	CHECK(!v.active && raw_starts == 3 && brx.starts == 0);
+	aprs_tick(&r, now + 100);
+	CHECK(raw_starts == 3);
+	raw_refuse = false;
+	aprs_tick(&r, now + 1100);
+	pocsag_rx_view(&v);
+	CHECK(v.active && v.raw && raw_starts == 4);
+	uint32_t gaps = v.gaps;
+	raw_losses++;
+	aprs_tick(&r, now + 1125);
+	pocsag_rx_view(&v);
+	CHECK(!v.active && !v.raw && v.gaps == gaps + 1 && raw_stops == 3 && !aprs_rx_listening());
+	aprs_tick(&r, now + 1150);
+	pocsag_rx_view(&v);
+	CHECK(v.active && v.raw && raw_starts == 5);
+	aprs_rx_release();
+	CHECK(raw_stops == 4 && !aprs_rx_listening());
+	pocsag_rx_request(false, 1200, POCSAG_CAPCODE_ALL);
+	fake_radio.pager_raw_start = NULL;
+	fake_radio.pager_raw_stop = NULL;
+}
 static void test_pager_capture(void)
 {
 	hal_afsk_t saved = fake_afsk;
 	fake_afsk = (hal_afsk_t){ .rx_rate_hz = 8000, .rx_start = b_rx_start,
-		.rx_read = b_rx_read, .rx_stop = b_rx_stop, .rx_stats = pager_stats };
+		.rx_read = b_rx_read, .rx_stop = b_rx_stop, .rx_stats = pager_stats, .rx_flat = pager_flat_hook };
 	memset(&brx, 0, sizeof brx);
 	reset();
 	pocsag_rx_request(true, 1200, 1234567);
@@ -2579,14 +2645,14 @@ static void test_pager_capture(void)
 	aprs_tick(&r, now);
 	pocsag_view_t v;
 	pocsag_rx_view(&v);
-	CHECK(v.active && v.hz == r.rx_hz && brx.starts == 1);
+	CHECK(v.active && v.hz == r.rx_hz && brx.starts == 1 && pager_flat);
 	pager_lost++;
 	aprs_tick(&r, now + 25);
 	pocsag_rx_view(&v);
-	CHECK(v.gaps == 1 && !v.active);
+	CHECK(v.gaps == 1 && !v.active && !pager_flat);
 	aprs_tick(&r, now + 50);
 	pocsag_rx_view(&v);
-	CHECK(v.active && brx.starts == 2);
+	CHECK(v.active && brx.starts == 2 && pager_flat);
 	pocsag_rx_request(true, 2400, POCSAG_CAPCODE_ALL);
 	aprs_tick(&r, now + 75);
 	pocsag_rx_view(&v);
@@ -2594,7 +2660,15 @@ static void test_pager_capture(void)
 	r.pocsag_rx = false;
 	aprs_tick(&r, now + 100);
 	pocsag_rx_view(&v);
-	CHECK(!v.active && !aprs_rx_listening() && hw.tx_calls == 0);
+	CHECK(!v.active && !aprs_rx_listening() && hw.tx_calls == 0 && !pager_flat);
+	pocsag_rx_request(false, 1200, POCSAG_CAPCODE_ALL);
+	// A refused start must not leave the modem in flat receive mode.
+	brx.refuse = 1;
+	pocsag_rx_request(true, 1200, POCSAG_CAPCODE_ALL);
+	r.pocsag_rx = true;
+	aprs_tick(&r, now + 125);
+	pocsag_rx_view(&v);
+	CHECK(!v.active && !pager_flat);
 	pocsag_rx_request(false, 1200, POCSAG_CAPCODE_ALL);
 	// The actual radio core only grants the decoder an explicitly RX-only channel.
 	reset();
@@ -3032,6 +3106,7 @@ int main(void)
 #endif
 #if CONFIG_POCSAG
 	test_pager_capture();
+	test_raw_pager_capture();
 #endif
 	#if CONFIG_MDC1200
 	test_mdc();

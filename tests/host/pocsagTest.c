@@ -113,6 +113,81 @@ static void test_pcm(unsigned baud, bool invert)
 	pocsag_demod_gap(&d);
 }
 
+// A deterministic discriminator model: fractional symbol timing, low-pass
+// filtering, AC coupling, receiver offset, noise, and varied sample blocks.
+static void test_distorted(unsigned baud, bool invert, int ppm, unsigned shape, unsigned seed, unsigned sync_errors)
+{
+	pocsag_demod_t d;
+	assert(pocsag_demod_init(&d, 8000, baud, POCSAG_CAPCODE_ALL, receive, NULL));
+	uint32_t words[17];
+	for (unsigned i = 0; i < 17; i++) words[i] = IDLE;
+	words[0] = SYNC ^ sync_errors;
+	words[1] = address(1234560, 0);
+	words[2] = encode(0x100000u | 0x84c2au);
+	received = 0;
+	uint64_t phase = (seed * 2234567891ULL) % 8000000000ULL;
+	uint64_t step = (uint64_t)baud * (1000000 + ppm);
+	uint32_t random = seed;
+	unsigned bit = 0, used = 0;
+	int16_t buf[37];
+	int32_t lp = 0, dc = 0;
+	while (bit < 576 + 17 * 32) {
+		bool high = bit < 576 ? (bit & 1u) != 0 :
+			((words[(bit - 576) / 32] >> (31 - (bit - 576) % 32)) & 1u) != 0;
+		int32_t ideal = high != invert ? 6000 : -6000;
+		lp += (ideal - lp) * (shape == 0 ? 4 : 3) / 4;
+		dc += (lp - dc) / (shape == 0 ? 256 : 64);
+		random = random * 1664525u + 1013904223u;
+		int32_t noise = (int32_t)((random >> 16) & 2047u) - 1024;
+		buf[used++] = (int16_t)(lp - dc + 1800 + noise);
+		if (used == sizeof(buf) / sizeof(buf[0])) {
+			pocsag_demod_pcm(&d, buf, used);
+			used = 0;
+		}
+		phase += step;
+		if (phase >= 8000000000ULL) { phase -= 8000000000ULL; bit++; }
+	}
+	if (used) pocsag_demod_pcm(&d, buf, used);
+	if (received != 1 || message.capcode != 1234560 || strcmp(message.text, "12345")) {
+		fprintf(stderr, "distorted baud=%u invert=%d ppm=%d shape=%u seed=%u syncerr=%u rx=%u best=%u pre=%u sync=%u valid=%u bad=%u text=%s\n",
+			baud, invert, ppm, shape, seed, sync_errors, received, d.decoder.best_sync, d.decoder.preambles, d.decoder.syncs, d.decoder.valid, d.decoder.invalid, message.text);
+		assert(false);
+	}
+	assert(d.decoder.best_sync <= 2);
+}
+
+static void test_sync(void)
+{
+	pocsag_t d;
+	pocsag_init(&d, POCSAG_CAPCODE_ALL, receive, NULL);
+	// A near match without a preamble must not acquire.
+	send_word(&d, SYNC ^ 3u, false);
+	assert(!d.synced && d.best_sync == 2);
+	for (unsigned i=0;i<576;i++) pocsag_bit(&d, (i & 1u) != 0);
+	send_word(&d, SYNC ^ 3u, true);
+	assert(d.synced && d.inverted && d.fuzzy_syncs == 1);
+	for (unsigned i=0;i<16;i++) send_word(&d, IDLE, true);
+	send_word(&d, SYNC ^ 5u, true);
+	assert(d.synced && d.syncs == 2 && d.fuzzy_syncs == 2);
+	send_word(&d, IDLE, true);
+	assert(d.valid == 17);
+	pocsag_reset(&d);
+	for (unsigned i=0;i<576;i++) pocsag_bit(&d, (i & 1u) != 0);
+	send_word(&d, SYNC ^ 7u, false);
+	assert(!d.synced);
+	send_word(&d, SYNC, false);
+	assert(d.synced && d.best_sync == 0);
+	// Random data should not produce pages on this deterministic sequence.
+	pocsag_reset(&d);
+	received = 0;
+	uint32_t r = 739;
+	for (unsigned i=0;i<100000;i++) {
+		r = r*1664525u+1013904223u;
+		pocsag_bit(&d, r >> 31);
+	}
+	assert(!received && !d.syncs);
+}
+
 int main(void)
 {
 	assert(encode(0x7a89c197u >> 11) == IDLE);
@@ -128,6 +203,17 @@ int main(void)
 	}
 	uint32_t w = valid ^ 7u;
 	assert(!pocsag_correct(&w));
+	test_sync();
+	unsigned cases = 0;
+	for (unsigned rate=0; rate<3; rate++)
+		for (unsigned polarity=0; polarity<2; polarity++)
+			for (unsigned shape=0; shape<2; shape++)
+				for (unsigned seed=1; seed<=3; seed++) {
+					const unsigned bauds[] = {512,1200,2400};
+					test_distorted(bauds[rate], polarity, ((int)seed-2)*5000, shape, seed, seed==3 ? 3u : 0u);
+					cases++;
+				}
+	printf("POCSAG: %u distorted PCM cases passed\n", cases);
 	test_pcm(512, false);
 	test_pcm(1200, true);
 	test_pcm(2400, false);
@@ -144,6 +230,7 @@ int main(void)
 	assert(received == 1 && !strcmp(message.text, "1234"));
 	send_word(&d, address(1234560, 3), false);
 	send_word(&d, valid ^ 7u, false);
+	assert(d.invalid == 1 && d.valid > 0 && d.syncs == 1);
 	send_word(&d, IDLE, false);
 	assert(received == 1);
 	pocsag_reset(&d);

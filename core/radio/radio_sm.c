@@ -7118,6 +7118,7 @@ static void aprs_poll(radio_sm_t *sm, uint32_t now_ms)
 #if CONFIG_DUAL_WATCH
 	if (dual_running(sm)) r.pocsag_rx = false;
 #endif
+	if (page.requested) pocsag_rx_rf(sm->view.rssi_dbm);
 	if (page.requested) r.can_rf = false; // do not schedule APRS while waiting for paging capture
 	if (r.pocsag_rx) r.fm_rx = false;
 #endif
@@ -8866,6 +8867,7 @@ static void hotspot_enter(radio_sm_t *sm, uint32_t rx_hz, uint32_t now_ms)
 #if CONFIG_SFR
 	cw_cancel(sm);
 #endif
+	aprs_rx_release(); // release a pager discriminator or FM audio owner before changing RF mode
 	scan_stop(sm, false, now_ms);
 	end_reception(sm, now_ms);
 #if CONFIG_BCAST_FM
@@ -8964,6 +8966,7 @@ static void bench_enter(radio_sm_t *sm, uint32_t now_ms)
 #if CONFIG_SFR
 	cw_cancel(sm);
 #endif
+	aprs_rx_release(); // release a pager discriminator or FM audio owner before changing RF mode
 	scan_stop(sm, false, now_ms);
 	end_reception(sm, now_ms);
 #if CONFIG_BCAST_FM

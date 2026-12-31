@@ -56,6 +56,9 @@ typedef struct {
 	// removed), its length and *frame pointing at it until the next call; 0 when none
 	uint16_t (*rx_frame)(const uint8_t **frame);
 	void (*rx_stop)(void);
+	// Optional request for a flatter receive response before starting binary FSK capture.
+	// Restore the ordinary response on every release or failed start.
+	void (*rx_flat)(bool on);
 	// Optional: blocks of audio taken since start-up, and blocks lost because the core read too late (NULL: not counted)
 	void (*rx_stats)(uint32_t *blocks, uint32_t *lost);
 	// The receive audio doesn't follow the squelch (the board holds it open while the path runs): the squelch needs no

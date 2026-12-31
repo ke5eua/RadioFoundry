@@ -65,6 +65,8 @@ endif
 CONFIG_BCAST_FM ?= n
 CONFIG_AM_RX ?= n
 # KE5EUA default build: English only, keeping the optional Spanish catalog available for custom builds.
+# KE5EUA: retire experimental POCSAG paging in standard builds.
+CONFIG_POCSAG ?= n
 CONFIG_LANG_ES ?= n
 CONFIG_LANG_DEFAULT_ES ?= n
 # VOX reads the microphone level through hal_power_t.mic_level, which this board doesn't have yet

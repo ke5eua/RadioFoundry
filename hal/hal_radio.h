@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include "hal_traits.h"
+#include "hal_baseband.h"
 
 // RADIO_MODE_P25, RADIO_MODE_NXDN, RADIO_MODE_YSF and RADIO_MODE_DSTAR are a channel's modes only (the radio core runs them with the
 // board in RADIO_MODE_DMR, its modem chip's digital mode, docs/spec/p25.md 7, docs/spec/nxdn.md 6, docs/spec/ysf.md
@@ -49,6 +50,11 @@ typedef struct {
 	bool (*tx)(uint32_t hz, radio_bw_t bw, uint8_t power, const subtone_t *tx_tone);
 	// Back to receive with the last rx() settings
 	void (*tx_off)(void);
+	// Optional pager-only discriminator capture. Called by radio task on a tuned receive-only FM channel.
+	// Start returns the actual hardware tap (already started), or NULL with normal FM restored.
+	// Stop releases the tap and restores the same FM tune. Neither operation may enable TX.
+	const hal_baseband_t *(*pager_raw_start)(void);
+	void (*pager_raw_stop)(void);
 	// Optional (DMR): the end of a DMR transmission, once the stack is off the air. Ends it as tx_off() does, but
 	// leaves the receiver as the last burst's switch left it when that is on the last rx() settings: a reply can come
 	// 30 ms after our terminator, in our own timeslot, and a receive set-up then misses it. The modem glue implements

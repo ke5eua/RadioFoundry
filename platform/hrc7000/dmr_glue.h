@@ -77,11 +77,12 @@ extern const hal_baseband_t hrc_baseband;
 #define HRC_BASEBAND(hi_hz, eq, n, at) { \
 	.rx_rate_hz = HRC7000_AIR_RATE_HZ, .rx_channels = 1, .rx_lo_hz = HRC7000_AIR_RX_LO_HZ, .rx_hi_hz = (hi_hz), \
 	.rx_counts_per_khz = 0, .rx_eq = (eq), .rx_eq_n = (n), .rx_eq_at = (at), .rx_start = hrc_tap_start, \
-	.rx_read = hrc_tap_read, .rx_stop = hrc_tap_stop, .now_us = hrc_air_now_us, .rx_time_us = hrc_tap_time }
+	.rx_read = hrc_tap_read, .rx_stop = hrc_tap_stop, .rx_lost = hrc_tap_lost, .now_us = hrc_air_now_us, .rx_time_us = hrc_tap_time }
 bool hrc_tap_start(void);
 uint16_t hrc_tap_read(int16_t *buf, uint16_t max);
 void hrc_tap_stop(void);
 uint32_t hrc_tap_time(void);
+uint32_t hrc_tap_lost(void);
 uint32_t hrc_air_now_us(void);
 // The counters of the session or tap open now (zero when none)
 void hrc_air_stats(hrc7000_air_stats_t *st);

@@ -22,12 +22,18 @@ until one acquires batch synchronization, then decodes only at that rate until
 sync is lost or capture resets. This prevents duplicate pages from the same
 batch. The selected rate is displayed while synchronized.
 
-The demodulator tracks DC offset and symbol transitions. It expects discriminator
-PCM; a radio's FM audio filtering and coupling can distort the NRZ waveform,
-especially at the lower rate. Bench reception through each board's audio path
-has not been verified.
+The demodulator tracks DC offset, uses shallow smoothing and an adaptive
+hysteresis threshold for transition detection, and adjusts a monotonic symbol
+clock toward the observed transitions. It samples the signal at symbol centers.
+Where the receive capture exposes a flat-response option, paging requests it
+only while the capture is active. The normal voice response returns on release
+or failed start. The remaining analog coupling can still distort NRZ symbols;
+bench reception through each board's audio path has not been verified.
 
-The bit-stream decoder looks for batch synchronization in either polarity,
+The bit-stream decoder looks for batch synchronization in either polarity.
+Exact sync can acquire midstream; a sync with one or two bit errors can acquire
+only within 96 bits of a candidate preamble of 64 alternating bits. Once locked,
+the expected batch boundary also accepts up to two sync bit errors. The decoder
 corrects up to two errors per BCH codeword including overall parity, reconstructs
 21-bit capcodes from the address and frame, and joins messages across batches.
 It discards unfinished messages after an uncorrectable codeword or capture gap.
@@ -49,3 +55,21 @@ Host tests inject synthesized codewords and discriminator PCM at all three
 rates, exercise automatic detection, capture ownership, dropped samples and flash
 reload, and check CPS settings
 descriptors. Physical radio reception remains experimental.
+
+## Receiver diagnostics
+
+From Tools > POCSAG RX, select Diagnostics. Capture reports Active, Blocked
+(the current receive mode is ineligible), Unavailable (the audio capture is
+unsupported), or Waiting (capture is eligible but has not started). RSSI is the
+radio's receiver reading in dBm. Sample rate and RX baud are the actual capture
+rate and selected/detected bit rate. Sync lock and polarity report decoder state;
+the last observed polarity remains visible until the next capture starts.
+
+Samples, maximum absolute PCM amplitude, preamble candidates (64 alternating
+bits), batch sync words, valid/corrected codewords, uncorrectable codewords,
+capture gaps, failed starts and received pages are counters or peaks since boot.
+Auto can count preamble candidates independently at more than one bit rate.
+Best sync errors is the lowest Hamming distance to a complete sync candidate
+in either polarity since boot (a dash until data arrives); Near syncs counts
+accepted non-exact sync words. A low distance alone is not evidence of valid RF.
+These diagnostics are volatile and do not change the codeplug or settings layout.

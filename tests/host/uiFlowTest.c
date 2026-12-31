@@ -3162,6 +3162,15 @@ int main(int argc, char **argv)
 #endif
 			"screen=pocsag shows=POCSAG_RX", CONFIG_MDC1200 ? 5 : 4, false };
 		run_flow(&f, sim_geom_find("240x320"), SIM_MAP_K, "pager");
+		static const flow_t diag = { "POCSAG: diagnostics opens", "",
+#if CONFIG_MDC1200
+			"ok 6 up up ok down down down ok",
+#else
+			"ok 6 up ok down down down ok",
+#endif
+			"screen=pocsag-diagnostics shows=Capture", CONFIG_MDC1200 ? 9 : 8, false };
+		run_flow(&diag, sim_geom_find("240x320"), SIM_MAP_K, "pager-diagnostics");
+		run_flow(&diag, sim_geom_find("160x128"), SIM_MAP_K, "pager-diagnostics-small");
 		return fails ? 1 : 0;
 	}
 #endif

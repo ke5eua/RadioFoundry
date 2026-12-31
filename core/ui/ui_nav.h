@@ -67,7 +67,7 @@ typedef enum {
 	SCR_ACARS, SCR_ACARS_FREQ, SCR_ACARS_MESSAGE,
 #endif
 #if CONFIG_POCSAG
-	SCR_POCSAG, SCR_POCSAG_MESSAGE,
+	SCR_POCSAG, SCR_POCSAG_MESSAGE, SCR_POCSAG_DIAG,
 #endif
 #if CONFIG_MDC1200
 	SCR_MDC,
@@ -177,7 +177,7 @@ extern const ui_scr_def_t ui_acars_screen, ui_acars_freq_screen, ui_acars_messag
 void ui_acars_tick(uint32_t now_ms);
 #endif
 #if CONFIG_POCSAG
-extern const ui_scr_def_t ui_pocsag_screen, ui_pocsag_message_screen;
+extern const ui_scr_def_t ui_pocsag_screen, ui_pocsag_message_screen, ui_pocsag_diag_screen;
 void ui_pocsag_tick(uint32_t now_ms);
 uint8_t ui_pocsag_unread(void);
 #endif

@@ -15,6 +15,9 @@
 #include "aprs/aprs_igate.h"	// the digipeater modes are a setting
 #if CONFIG_APRS_AFSK
 #include "aprs/afsk.h"
+#if CONFIG_POCSAG
+#include "hal_baseband.h"
+#endif
 
 #define QUEUE_LEN	2		// frames waiting for the air
 #define QUEUE_HDR	4u		// each frame in the pool: length (16 bits), kind, tries, then the frame
@@ -101,6 +104,7 @@ typedef struct {
 #endif
 #if CONFIG_POCSAG
 	bool pocsag_running;
+	const hal_baseband_t *pager_tap;
 	uint32_t pocsag_hz, pocsag_lost, pocsag_filter;
 	uint16_t pocsag_baud;
 #endif

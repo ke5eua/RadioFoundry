@@ -39,6 +39,8 @@ typedef struct {
 	// Up to max samples (frames x rx_channels) received since the last call; the board buffers 60 ms or more
 	uint16_t (*rx_read)(int16_t *buf, uint16_t max);
 	void (*rx_stop)(void);
+	// Optional monotonically increasing count of receive losses since start.
+	uint32_t (*rx_lost)(void);
 	// Transmit: samples to the modulator, signed 16 bit, positive = above the carrier. The soft modem runs them
 	// through tx_eq first, so the band and scale below are what the path gives with it
 	uint32_t tx_rate_hz;

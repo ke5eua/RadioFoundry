@@ -209,7 +209,9 @@ for both.
 On supported builds, **Tools > ACARS RX** offers airband presets and displays CRC-valid conventional ACARS messages, audio peak, sample count and capture gaps. Select a preset to monitor it in AM; transmission is locked out. Messages are held in RAM, not stored. Over-the-air reception has not yet been verified.
 
 
-## POCSAG receive (experimental)
+## POCSAG receive (historical optional builds)
+
+POCSAG is disabled in current KE5EUA DB25-D and DM-32UV builds. The following instructions apply only to older or explicitly enabled experimental builds.
 
 On builds with POCSAG enabled, program an FM receive-only channel in the CPS for
 the paging frequency. Enable **Background POCSAG RX** for that channel, then
@@ -227,5 +229,7 @@ The baud rate and capcode also appear under Settings > Connections and in the
 offline CPS settings profile. In that profile, -1 means all capcodes and Auto
 has value 0. Reception pauses during scan, dual watch, host use or a change to
 a different channel; the radio has only one paging receiver.
-This tool never transmits paging data. Reception through the radio's audio
+This tool never transmits paging data. Select **Diagnostics** inside POCSAG RX to inspect live capture, RSSI, PCM samples, sync and codeword counters. Best sync errors shows the closest sync match since reboot; Near syncs counts accepted sync words with one or two bit errors. Counters accumulate until reboot. Reception through the radio's audio
 path has not yet been verified over the air.
+
+On the experimental DB25-D and DM-32UV discriminator builds, the Capture row reads **Raw active**. The selected receive-only FM channel remains FM in the codeplug; paging temporarily takes the physical digital discriminator and applies the board-specific receive equalizer when available. The physical digital filter is used rather than the channel voice-bandwidth setting. Release restores normal FM. An unavailable raw path reports a start failure instead of silently reverting to FM audio. Real RF operation remains unverified.

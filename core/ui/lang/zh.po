@@ -94,7 +94,7 @@ msgctxt "ABOUT_VALUE_HWOPT_UNSET"
 msgid "not set"
 msgstr "未设置"
 
-#: core/ui/fmt.c core/ui/ui_aprs.c core/ui/ui_bt.c core/ui/ui_menus.c core/ui/ui_satellite.c core/ui/ui_screens.c
+#: core/ui/fmt.c core/ui/ui_aprs.c core/ui/ui_bt.c core/ui/ui_mdc.c core/ui/ui_menus.c core/ui/ui_satellite.c core/ui/ui_screens.c
 msgctxt "VALUE_OFF"
 msgid "Off"
 msgstr "关"
@@ -149,7 +149,7 @@ msgctxt "ACARS_TITLE"
 msgid "ACARS RX"
 msgstr "ACARS 接收"
 
-#: core/ui/ui_acars.c core/ui/ui_pocsag.c
+#: core/ui/ui_acars.c core/ui/ui_mdc.c core/ui/ui_pocsag.c
 msgctxt "HINT_SELECT_BACK"
 msgid "Select  Back"
 msgstr "选择  返回"
@@ -939,7 +939,7 @@ msgctxt "APRS_VALUE_BOTH"
 msgid "Both"
 msgstr "两者"
 
-#: core/ui/ui_aprs.c core/ui/ui_menus.c core/ui/ui_screens.c
+#: core/ui/ui_aprs.c core/ui/ui_menus.c core/ui/ui_pocsag.c core/ui/ui_screens.c
 msgctxt "VALUE_AUTO"
 msgid "Auto"
 msgstr "自动"
@@ -1114,7 +1114,7 @@ msgctxt "APRS_LABEL_NMEA_ON_USB"
 msgid "NMEA on USB"
 msgstr "USB NMEA"
 
-#: core/ui/ui_aprs.c core/ui/ui_bt.c core/ui/ui_menus.c core/ui/ui_screens.c
+#: core/ui/ui_aprs.c core/ui/ui_bt.c core/ui/ui_mdc.c core/ui/ui_menus.c core/ui/ui_screens.c
 msgctxt "VALUE_ON"
 msgid "On"
 msgstr "开"
@@ -2129,6 +2129,36 @@ msgctxt "GPS_HINT"
 msgid "Up Down page  Back"
 msgstr "上下翻页  返回"
 
+#: core/ui/ui_mdc.c core/ui/ui_menus.c
+msgctxt "SET_MDC_RX"
+msgid "MDC-1200 decode"
+msgstr ""
+
+#: core/ui/ui_mdc.c core/ui/ui_menus.c
+msgctxt "MDC_BEGIN"
+msgid "Beginning"
+msgstr ""
+
+#: core/ui/ui_mdc.c core/ui/ui_menus.c
+msgctxt "MDC_END"
+msgid "End"
+msgstr ""
+
+#: core/ui/ui_mdc.c
+msgctxt "MDC_LISTEN"
+msgid "Listening on FM"
+msgstr ""
+
+#: core/ui/ui_mdc.c
+msgctxt "MDC_WAIT"
+msgid "Enable decode on an FM channel"
+msgstr ""
+
+#: core/ui/ui_mdc.c core/ui/ui_menus.c
+msgctxt "MDC_TITLE"
+msgid "MDC-1200 IDs"
+msgstr ""
+
 #: core/ui/ui_menus.c
 msgctxt "HUB_ROW_LAST_CALLER"
 msgid "Last caller"
@@ -2858,6 +2888,11 @@ msgstr "发射亚音"
 msgctxt "WORD_TONE_BURST"
 msgid "Tone burst"
 msgstr "突发音"
+
+#: core/ui/ui_menus.c core/ui/ui_pocsag.c
+msgctxt "POCSAG_TITLE"
+msgid "POCSAG RX"
+msgstr "POCSAG 接收"
 
 #: core/ui/ui_menus.c
 msgctxt "CHAN_AES_KEY"
@@ -4204,11 +4239,6 @@ msgctxt "RPT_TITLE_GMRS"
 msgid "GMRS repeaters"
 msgstr "GMRS中继台"
 
-#: core/ui/ui_menus.c core/ui/ui_pocsag.c
-msgctxt "POCSAG_TITLE"
-msgid "POCSAG RX"
-msgstr "POCSAG 接收"
-
 #: core/ui/ui_menus.c
 msgctxt "WORD_DUAL_WATCH"
 msgid "Dual watch"
@@ -4795,6 +4825,11 @@ msgid "Save GPS position"
 msgstr "保存 GPS 位置"
 
 #: core/ui/ui_menus.c
+msgctxt "MDC_BOTH"
+msgid "Both"
+msgstr ""
+
+#: core/ui/ui_menus.c
 msgctxt "SET_LABEL_HOTSPOT_ALLOWED"
 msgid "Hotspot allowed"
 msgstr "允许热点"
@@ -4838,6 +4873,16 @@ msgstr "PC 应答数据"
 msgctxt "SET_LABEL_USB_ADDRESS"
 msgid "USB address"
 msgstr "USB 地址"
+
+#: core/ui/ui_menus.c
+msgctxt "SET_MDC_ID"
+msgid "MDC unit ID (decimal)"
+msgstr ""
+
+#: core/ui/ui_menus.c
+msgctxt "SET_MDC_TX"
+msgid "MDC PTT ID send"
+msgstr ""
 
 #: core/ui/ui_menus.c
 msgctxt "SET_PAGER_BAUD"
@@ -5323,6 +5368,131 @@ msgstr "全部"
 msgctxt "POCSAG_TOTAL"
 msgid "Received pages"
 msgstr "收到的消息"
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_DIAGNOSTICS"
+msgid "Diagnostics"
+msgstr ""
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_DIAG_CAPTURE"
+msgid "Capture"
+msgstr ""
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_DIAG_RSSI"
+msgid "RSSI dBm"
+msgstr ""
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_DIAG_RATE"
+msgid "Sample rate"
+msgstr ""
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_DIAG_SAMPLES"
+msgid "Samples"
+msgstr ""
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_DIAG_PEAK"
+msgid "PCM peak"
+msgstr ""
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_DIAG_PREAMBLE"
+msgid "Preamble hits"
+msgstr ""
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_DIAG_SYNC"
+msgid "Sync words"
+msgstr ""
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_DIAG_BEST"
+msgid "Best sync errors"
+msgstr "最佳同步误码"
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_DIAG_FUZZY"
+msgid "Near syncs"
+msgstr "近似同步"
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_DIAG_LOCK"
+msgid "Sync lock"
+msgstr ""
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_DIAG_BAUD"
+msgid "RX baud"
+msgstr ""
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_DIAG_POLARITY"
+msgid "Polarity"
+msgstr ""
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_DIAG_GOOD"
+msgid "Valid words"
+msgstr ""
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_DIAG_BAD"
+msgid "Bad words"
+msgstr ""
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_DIAG_GAPS"
+msgid "Sample gaps"
+msgstr ""
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_DIAG_FAILS"
+msgid "Start failures"
+msgstr ""
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_DIAG_ACTIVE"
+msgid "Active"
+msgstr ""
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_DIAG_BLOCKED"
+msgid "Blocked"
+msgstr ""
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_DIAG_UNSUPPORTED"
+msgid "Unavailable"
+msgstr ""
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_DIAG_WAIT"
+msgid "Waiting"
+msgstr ""
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_DIAG_LOCKED"
+msgid "Locked"
+msgstr ""
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_DIAG_SEARCH"
+msgid "Searching"
+msgstr ""
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_DIAG_INVERTED"
+msgid "Inverted"
+msgstr ""
+
+#: core/ui/ui_pocsag.c
+msgctxt "POCSAG_DIAG_NORMAL"
+msgid "Normal"
+msgstr ""
 
 #: core/ui/ui_pocsag.c
 msgctxt "POCSAG_FUNCTION"

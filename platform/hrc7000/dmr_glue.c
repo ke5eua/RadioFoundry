@@ -719,6 +719,14 @@ HRC_FLASHFUNC void hrc_tap_stop(void)
 	air_give();
 }
 
+HRC_FLASHFUNC uint32_t hrc_tap_lost(void)
+{
+	uint32_t s = hrc_irq_save();
+	uint32_t n = air_on ? AIR->st.overruns + AIR->st.no_half + AIR->st.copy_restarts : 0;
+	hrc_irq_restore(s);
+	return n;
+}
+
 HRC_FLASHFUNC uint32_t hrc_tap_time(void) { return air_on ? hrc7000_air_tap_time(AIR) : hrc_micros(); }
 
 // The receive copy on the RF chip's DMR output (modem-hrc7000.md 10.1), flat; no transmit path from the MCU

@@ -9010,6 +9010,7 @@ const ui_scr_def_t *const ui_scr[SCR_COUNT] = {
 #endif
 #if CONFIG_POCSAG
 	[SCR_POCSAG] = &ui_pocsag_screen, [SCR_POCSAG_MESSAGE] = &ui_pocsag_message_screen,
+	[SCR_POCSAG_DIAG] = &ui_pocsag_diag_screen,
 #endif
 #if CONFIG_MDC1200
 	[SCR_MDC] = &ui_mdc_screen,

@@ -225,11 +225,25 @@ bool hrc_afsk_inject(audio_tap_pull_t p)
 }
 #endif
 
+#if CONFIG_POCSAG
+static void rx_flat(bool on)
+{
+	if (modem != NULL) {
+		uint32_t s = hrc_irq_save();
+		hrc7000_fm_rx_flat(modem, on);
+		hrc_irq_restore(s);
+	}
+}
+#endif
+
 const hal_afsk_t hrc_afsk = {
 	.tx_start = tx_start,
 	.tx_busy = tx_busy,
 	.tx_stop = tx_stop,
 	HRC_FM_RX_AFSK,
+#if CONFIG_POCSAG
+	.rx_flat = rx_flat,
+#endif
 };
 
 const hal_afsk_t hrc_afsk_ungated = {
@@ -237,6 +251,9 @@ const hal_afsk_t hrc_afsk_ungated = {
 	.tx_busy = tx_busy,
 	.tx_stop = tx_stop,
 	HRC_FM_RX_AFSK,
+#if CONFIG_POCSAG
+	.rx_flat = rx_flat,
+#endif
 	.rx_ungated = true,
 };
 #endif

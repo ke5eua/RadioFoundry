@@ -34,6 +34,9 @@ static uint32_t encode(uint32_t info)
 	return w | parity;
 }
 
+static bool raw_input;
+static void feed(int16_t *pcm, uint16_t n) { if (raw_input) pocsag_rx_raw_audio(pcm, n); else pocsag_rx_audio(pcm, n); }
+
 static void page(unsigned baud, uint32_t capcode, bool invert)
 {
 	uint32_t w[17];
@@ -48,11 +51,11 @@ static void page(unsigned baud, uint32_t capcode, bool invert)
 	while (bit < 576 + 17 * 32) {
 		bool high = bit < 576 ? (bit & 1u) != 0 : ((w[(bit-576)/32] >> (31-(bit-576)%32)) & 1u) != 0;
 		pcm[used++] = (high != invert ? 6000 : -6000) + 600;
-		if (used == 80) { pocsag_rx_audio(pcm, used); used = 0; }
+		if (used == 80) { feed(pcm, used); used = 0; }
 		phase += baud;
 		if (phase >= 8000) { phase -= 8000; bit++; }
 	}
-	if (used) pocsag_rx_audio(pcm, used);
+	if (used) feed(pcm, used);
 }
 
 int main(void)
@@ -64,6 +67,12 @@ int main(void)
 	pocsag_view_t v;
 	pocsag_rx_view(&v);
 	assert(v.requested && v.unread == 0);
+	pocsag_rx_rf(-73);
+	pocsag_rx_capture_status(true, true);
+	pocsag_rx_start_failed();
+	pocsag_rx_view(&v);
+	assert(v.rssi_dbm == -73 && v.eligible && v.supported && v.start_failures == 1);
+	uint32_t previous_samples = 0, previous_syncs = 0, previous_valid = 0;
 	pocsag_rx_request(true, 0, POCSAG_CAPCODE_ALL);
 	pocsag_rx_request(false, 0, POCSAG_CAPCODE_ALL);
 	pocsag_rx_view(&v);
@@ -71,14 +80,30 @@ int main(void)
 	const uint16_t rates[] = {512, 1200, 2400, 512, 2400};
 	for (unsigned i=0; i<5; i++) {
 		assert(pocsag_rx_begin(145250000, 8000, 0, POCSAG_CAPCODE_ALL));
+		// Exercise both board FIRs with all three rates on a known signal.
+		static const int16_t eq[2][8] = {
+			{-573,1664,-6427,27833,-7438,1919,-463,-130},
+			{-711,2291,-7732,26366,-3784,54,342,-442},
+		};
+		hal_baseband_t tap = { .rx_rate_hz=8000, .rx_channels=1, .rx_eq=eq[i&1u], .rx_eq_n=8, .rx_eq_at=3 };
+		raw_input = true;
+		assert(pocsag_rx_raw(&tap));
 		page(rates[i], 1234560 + 8*i, i & 1u);
 		pocsag_rx_view(&v);
 		assert(v.total == i+1 && v.detected == rates[i]);
+		assert(v.active && v.rate == 8000 && v.samples > previous_samples);
+		assert(v.raw && v.peak >= 6600 && v.preambles > 0 && v.syncs > previous_syncs);
+		assert(v.synced && v.polarity_known && v.inverted == !!(i & 1u));
+		assert(v.valid > previous_valid && v.invalid == 0);
+		previous_samples = v.samples;
+		previous_syncs = v.syncs;
+		previous_valid = v.valid;
 		assert(v.count == (i < 4 ? i+1 : 4) && v.unread == v.count);
 		pocsag_rx_gap();
 		pocsag_rx_view(&v);
-		assert(v.detected == 0);
+		assert(v.detected == 0 && !v.synced && v.gaps == i + 1 && v.samples == previous_samples);
 		pocsag_rx_end();
+		raw_input = false;
 	}
 	pocsag_message_t m;
 	assert(pocsag_rx_message(0,&m) && m.capcode == 1234592 && !strcmp(m.text,"12345"));
@@ -111,5 +136,5 @@ int main(void)
 	pocsag_rx_view(&v);
 	assert(!v.requested);
 	sim_flash_free();
-	puts("POCSAG auto-rate, both polarities, background request, persistent inbox, unread and filter passed");
+	puts("POCSAG diagnostics, auto-rate, both polarities, background request, persistent inbox, unread and filter passed");
 }

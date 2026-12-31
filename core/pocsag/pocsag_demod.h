@@ -9,8 +9,8 @@
 typedef struct {
 	pocsag_t decoder;
 	uint32_t rate, baud, phase;
-	int32_t mean;
-	int16_t previous;
+	int32_t mean, smooth, envelope;
+	int32_t previous;
 	bool have_previous, high;
 } pocsag_demod_t;
 

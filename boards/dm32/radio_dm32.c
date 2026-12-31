@@ -731,6 +731,46 @@ static bool rx(uint32_t hz, radio_bw_t bw, const subtone_t *tone)
 	return rx_tune(hz, bw, tone, false, false);
 }
 
+#if CONFIG_POCSAG && CONFIG_AIR && !defined(BOARD_EXTERNAL_DESCRIPTOR)
+// Keep the codeplug in FM/RX-only; only the physical RF path is switched. The
+// same discriminator tap used by digital modes owns the modem until release.
+static bool pager_raw_on, pager_tap_owned;
+
+static void pager_raw_stop(void)
+{
+	if (!pager_raw_on) return;
+	if (pager_tap_owned) hrc_tap_stop();
+	pager_tap_owned = false;
+	fd6818_set_air(&fd, FD6818_AIR_OFF);
+	air_rx = FD6818_AIR_OFF;
+	pager_raw_on = false;
+	const subtone_t tone = rx_tone;
+	set_mode(RADIO_MODE_FM);
+	rx(rx_hz, rx_bw, &tone);
+}
+
+static const hal_baseband_t *pager_raw_start(void)
+{
+	if (!(have_rx && mode == RADIO_MODE_FM && !transmitting && !pager_raw_on))
+		return NULL;
+	const hal_baseband_t *tap = &dm32_copy;
+#if !DM32_RF_B_COPY_EQ
+	if (rf_b) tap = &copy_flat;
+#endif
+	const subtone_t tone = rx_tone;
+	air_rx = FD6818_AIR_OTHER; // continuous digital discriminator profile, not DMR burst filtering
+	set_mode(RADIO_MODE_DMR);
+	pager_raw_on = true;
+	if (!rx(rx_hz, rx_bw, &tone) || !hrc_tap_start()) {
+		pager_raw_stop();
+		return NULL;
+	}
+	pager_tap_owned = true;
+	return tap;
+}
+#endif
+
+
 #if CONFIG_AM_RX
 // Air band AM (docs/spec/airband-and-broadcast.md 3.3, hardware-dm32.md 8.7): FM receive with the FD6818's AM set-up
 // (its narrowest filter, the AF output on the AM demodulator, the gain loop). The speaker plays that output straight,
@@ -786,6 +826,9 @@ static void keyup_plan(uint32_t hz)
 
 static bool tx(uint32_t hz, radio_bw_t bw, uint8_t power, const subtone_t *tone)
 {
+#if CONFIG_POCSAG && CONFIG_AIR && !defined(BOARD_EXTERNAL_DESCRIPTOR)
+	if (pager_raw_on) return false;
+#endif
 	if (!board_in_band(hz, true) || rf_unlocked) {
 		return false;
 	}
@@ -1246,6 +1289,10 @@ const hal_radio_t dm32_radio = {
 	.rx = rx,
 	.tx = tx,
 	.tx_off = tx_off,
+#if CONFIG_POCSAG && CONFIG_AIR && !defined(BOARD_EXTERNAL_DESCRIPTOR)
+	.pager_raw_start = pager_raw_start,
+	.pager_raw_stop = pager_raw_stop,
+#endif
 	.dmr_tx_end = hrc_dmr_tx_end,
 	.tx_tone = tx_tone,
 	.tx_tail = tx_tail,

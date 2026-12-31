@@ -58,6 +58,7 @@ void pocsag_init(pocsag_t *d, uint32_t capcode, pocsag_message_fn receive, void 
 {
 	memset(d, 0, sizeof(*d));
 	d->filter = capcode;
+	d->best_sync = 33; // No complete 32-bit candidate yet.
 	d->receive = receive;
 	d->ctx = ctx;
 }
@@ -113,9 +114,11 @@ static void payload(pocsag_t *d, uint32_t word)
 static void codeword(pocsag_t *d, uint32_t word)
 {
 	if (!pocsag_correct(&word)) {
+		d->invalid++;
 		d->active = false; // Do not display potentially incorrect or misattributed data.
 		return;
 	}
+	d->valid++;
 	if (word >> 31) {
 		if (d->active)
 			payload(d, word);
@@ -135,13 +138,38 @@ static void codeword(pocsag_t *d, uint32_t word)
 	d->ended = false;
 }
 
+static uint8_t distance(uint32_t word)
+{
+	// Parallel bit count, constant cost even when searching unsynchronized.
+	word -= (word >> 1) & 0x55555555u;
+	word = (word & 0x33333333u) + ((word >> 2) & 0x33333333u);
+	word = (word + (word >> 4)) & 0x0f0f0f0fu;
+	word += word >> 8;
+	return (uint8_t)((word + (word >> 16)) & 0x3fu);
+}
+
 void pocsag_bit(pocsag_t *d, bool bit)
 {
+	if (d->preamble_window) d->preamble_window--;
+	// Keep a short acquisition window after an alternating preamble. Exact
+	// sync can also acquire midstream; near matches require preamble evidence.
+	if ((d->shift & 1u) != bit) {
+		if (d->alternating < 64 && ++d->alternating == 64 && !d->synced)
+			d->preambles++;
+		if (d->alternating == 64 && !d->synced) d->preamble_window = 96;
+	} else d->alternating = 0;
 	d->shift = (d->shift << 1) | bit;
 	if (!d->synced) {
-		if (d->shift == SYNC || d->shift == ~SYNC) {
-			d->inverted = d->shift != SYNC;
+		if (d->search_bits < 32 && ++d->search_bits < 32) return;
+		uint8_t n = distance(d->shift ^ SYNC);
+		uint8_t best = n > 16 ? 32 - n : n;
+		if (best < d->best_sync) d->best_sync = best;
+		if (best == 0 || (best <= 2 && d->preamble_window)) {
+			d->inverted = n > 16;
 			d->synced = true;
+			d->syncs++;
+			if (best) d->fuzzy_syncs++;
+			d->preamble_window = 0;
 			d->word = d->bits = 0;
 		}
 		return;
@@ -151,11 +179,15 @@ void pocsag_bit(pocsag_t *d, bool bit)
 	d->bits = 0;
 	uint32_t word = d->inverted ? ~d->shift : d->shift;
 	if (d->word == 16) {
-		if (word == SYNC)
+		uint8_t n = distance(word ^ SYNC);
+		if (n <= 2) {
 			d->word = 0; // Messages may span batches.
-		else {
+			d->syncs++;
+			if (n) d->fuzzy_syncs++;
+		} else {
 			d->active = false;
 			d->synced = false;
+			d->search_bits = 0;
 		}
 		return;
 	}

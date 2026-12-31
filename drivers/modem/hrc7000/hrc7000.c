@@ -38,6 +38,7 @@ void hrc7000_attach(hrc7000_t *d, volatile uint32_t *regs, volatile uint8_t *buf
 	d->buf = buf;
 	d->audio_ctl = C7_AUDIO_I2S_SLAVE;
 	d->tone_on = false;
+	d->fm_rx_flat = false;
 	d->ctcss_back = false;
 	d->crit_enter = NULL;
 	d->crit_exit = NULL;
@@ -282,9 +283,23 @@ void hrc7000_codec_dac_to_tx(hrc7000_t *d, bool on)
 	}
 }
 
+// FM_BANDWIDTH bit 6 enables the voice band-pass (modem-hrc7000.md 8.1).
+#define FM_RX_BANDPASS 0x40u
+
+void hrc7000_fm_rx_flat(hrc7000_t *d, bool on)
+{
+	d->fm_rx_flat = on;
+	// Do not touch the TX or digital configuration on a late release.
+	if (hrc7000_rd(d, C7_WORK_MODE) == C7_WORK_MODE_FM && !hrc7000_rd(d, C7_FM_PTT)) {
+		uint32_t bw = hrc7000_rd(d, C7_FM_BANDWIDTH);
+		hrc7000_wr(d, C7_FM_BANDWIDTH, on ? bw & ~FM_RX_BANDPASS : bw | FM_RX_BANDPASS);
+	}
+}
+
 void hrc7000_fm_rx(hrc7000_t *d, bool wide)
 {
-	hrc7000_wr(d, C7_FM_BANDWIDTH, wide ? 0x4F : 0x40);
+	uint32_t bw = wide ? 0x4Fu : 0x40u;
+	hrc7000_wr(d, C7_FM_BANDWIDTH, d->fm_rx_flat ? bw & ~FM_RX_BANDPASS : bw);
 	hrc7000_wr(d, C7_FM_DEV_COEF, wide ? 0x40A20 : 0x40A25);
 	hrc7000_wr(d, C7_FM_PTT, 0);
 	// Not the PCM bits: the PCM stream owns them (platform audio_pcm.c). Clearing the mic PCM bit here stopped a beep's
