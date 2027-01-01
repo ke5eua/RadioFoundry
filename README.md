@@ -48,6 +48,7 @@ feature selections in the manifests, source patch and test report.
 | Linux x86_64 | [AppImage](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2027.01.01-cps-0.4.31/KE5EUA-RadioFoundry-CPS-v0.4.31-x86_64.AppImage) |
 | Ubuntu / Debian / Zorin | [DEB](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2027.01.01-cps-0.4.31/ke5eua-radiofoundry-cps_0.4.31_all.deb) |
 | Fedora / RPM-based Linux | [RPM](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2027.01.01-cps-0.4.31/ke5eua-radiofoundry-cps-0.4.31-1.noarch.rpm) |
+| Arch Linux / CachyOS | [Native package](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2027.01.01-cps-0.4.31/ke5eua-radiofoundry-cps-0.4.31-1-any.pkg.tar.zst) |
 | Windows x64 | [Portable ZIP](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2027.01.01-cps-0.4.31/KE5EUA-RadioFoundry-CPS-v0.4.31-Windows-x64.zip) |
 | CPS source | [Source ZIP](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2027.01.01-cps-0.4.31/KE5EUA-RadioFoundry-CPS-v0.4.31-Source.zip) |
 
@@ -186,9 +187,12 @@ outside the single-color night themes. MDC supports experimental single-packet I
 | AppImage | `chmod +x KE5EUA-RadioFoundry-CPS-v0.4.31-x86_64.AppImage`, then run it |
 | Ubuntu / Debian / Zorin | `sudo apt install ./ke5eua-radiofoundry-cps_0.4.31_all.deb` |
 | Fedora | `sudo dnf install ./ke5eua-radiofoundry-cps-0.4.31-1.noarch.rpm` |
+| Arch Linux / CachyOS | `sudo pacman -U ./ke5eua-radiofoundry-cps-0.4.31-1-any.pkg.tar.zst` |
 | Windows x64 | Extract the entire ZIP and run `KE5EUA-RadioFoundry-CPS.exe` |
 
 See [installation guidance](docs/user/02-installing.md) and [radio-specific instructions](docs/user/23-radios.md).
+For Arch Linux and CachyOS, the native package uses system Python, Qt 5, Node.js, PySerial and USB libraries (no bundled AppImage runtime or FUSE). Launch `ke5eua-radiofoundry-cps` or use the desktop menu. Prefer this package on CachyOS if the AppImage crashes at startup.
+
 For AppImage without FUSE, use `--appimage-extract-and-run`. Windows includes `Smoke-test.cmd`.
 
 ## Current release build and test status (184efa15)
@@ -202,7 +206,7 @@ Merged 33 upstream commits while retaining the configured custom feature sets. P
 
 Both firmware builds and stack checks passed with C-SKY GCC 15.2.0, LTO disabled and a required 128-byte stack reserve (zero additional bytes at the limiting task). Targeted APRS/ACARS, MDC, repeater, settings, theme, speaker and CPS regression tests passed. The broader UI simulator remains imperfect: 104 failures versus 99 on the pre-sync baseline, mainly Spanish and metric-default expectations; no D-STAR failures remained. LeakSanitizer could not run in this environment.
 
-The packaged AppImage passed its startup self-test. DEB and RPM payloads match; RPM metadata was verified. The Windows ZIP was verified, including the updated CPS and unchanged bundled runtime, but not executed on Windows. Physical RF testing and native Fedora installation were not performed.
+The packaged AppImage passed its startup self-test. DEB and RPM payloads match; RPM metadata was verified. The Windows ZIP was verified, including the updated CPS and unchanged bundled runtime, but not executed on Windows. The Arch/CachyOS package passed archive integrity checks, all 11 CPS regression tests (including both firmware manifests), and offscreen GUI startup with system Qt on Linux. Native CachyOS installation and X11 operation have not yet been verified. Physical RF testing and native Fedora installation were not performed.
 
 See [test results](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2027.01.01-cps-0.4.31/TEST-RESULTS.txt) and [build evidence](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2027.01.01-cps-0.4.31/Build-Evidence.zip). Firmware, manifests and CPS identify source commit `184efa15`.
 
