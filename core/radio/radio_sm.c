@@ -8867,7 +8867,9 @@ static void hotspot_enter(radio_sm_t *sm, uint32_t rx_hz, uint32_t now_ms)
 #if CONFIG_SFR
 	cw_cancel(sm);
 #endif
-	aprs_rx_release(); // release a pager discriminator or FM audio owner before changing RF mode
+#if CONFIG_APRS_AFSK
+	aprs_rx_release(); // release the FM audio owner before changing RF mode
+#endif
 	scan_stop(sm, false, now_ms);
 	end_reception(sm, now_ms);
 #if CONFIG_BCAST_FM
@@ -8966,7 +8968,9 @@ static void bench_enter(radio_sm_t *sm, uint32_t now_ms)
 #if CONFIG_SFR
 	cw_cancel(sm);
 #endif
-	aprs_rx_release(); // release a pager discriminator or FM audio owner before changing RF mode
+#if CONFIG_APRS_AFSK
+	aprs_rx_release(); // release the FM audio owner before changing RF mode
+#endif
 	scan_stop(sm, false, now_ms);
 	end_reception(sm, now_ms);
 #if CONFIG_BCAST_FM
