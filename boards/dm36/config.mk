@@ -3,6 +3,12 @@
 include boards/dm32/config.mk
 # (no GPS here, but with D-STAR in the maximal configuration that no longer leaves room for one language more than
 # the shared settings keep)
+MAXIMAL_SKIP := $(MAXIMAL_SKIP) DMR_TRUNK_GW
+MAXIMAL_VARS += CONFIG_DMR_TRUNK_GW=n
+# The TFTP server (codeplug and ID database files over PPP) is off, and stays out of the maximal build: the app region
+# had no room left beside the rest. The codeplug and the ID database still go in over the serial host link
+CONFIG_TFTP ?= n
+MAXIMAL_SKIP += TFTP TFTP_IDDB
 CONFIG_VIBRATE ?= n
 BOARD_NOT_WRITTEN += VIBRATE # the motor is held off at boot
 CONFIG_GPS ?= n
