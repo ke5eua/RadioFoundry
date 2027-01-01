@@ -224,6 +224,7 @@ ysf_none = 12
 mon = 13
 tx_call = 14
 gauge = 16
+dstar = 17
 
 # List sources (theme_list)
 [list]

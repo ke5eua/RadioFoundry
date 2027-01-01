@@ -2210,6 +2210,7 @@ uint32_t theme_flags(const radio_view_t *v, const ui_state_t *s)
 #endif
 #if CONFIG_DSTAR
 	if (v->ch.mode == RADIO_MODE_DSTAR) {
+		THEME_FLAG(DSTAR, true);
 		THEME_FLAG(YSF, true);
 		THEME_FLAG(YSF_NONE, !(v->dstar.flags & RADIO_DSTAR_HEARD));
 	}

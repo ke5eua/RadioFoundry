@@ -172,14 +172,24 @@ uint8_t theme_field(uint8_t id, sbuf_t *b, const theme_ctx_t *c)
 				sb_str(b, TR(STATE_RECEIVING, "Receiving"));
 			return (v->dstar.flags & RADIO_DSTAR_PLAYED) ? 0 : THEME_C_DIM;
 		case THEME_F_CALL_DST:
-			sb_str(b, h.ur);
+			// On short panels, the message takes the destination line: the D-STAR page keeps UR.
+			if (h.msg[0] && gfx_height() <= 128) {
+				sb_chr(b, '"');
+				sb_str(b, h.msg);
+				sb_chr(b, '"');
+			} else
+				sb_str(b, h.ur);
 			return 0;
 		case THEME_F_CALL_INFO:
 			if (v->dstar.flags & RADIO_DSTAR_LATE)
 				sb_str(b, TR(CALL_CHIP_LATE, " late"));
 			return 0;
 		case THEME_F_CALL_ALIAS:
-			sb_str(b, h.msg);
+			if (h.msg[0] && gfx_height() > 128) {
+				sb_chr(b, '"');
+				sb_str(b, h.msg);
+				sb_chr(b, '"');
+			}
 			return 0;
 		case THEME_F_CALL_WHY:
 			if (v->dstar.flags & RADIO_DSTAR_DATA)
@@ -375,6 +385,17 @@ uint8_t theme_field(uint8_t id, sbuf_t *b, const theme_ctx_t *c)
 		sb_str(b, " dBm");
 		break;
 	case THEME_F_TX_TARGET:
+#if CONFIG_DSTAR
+		if (v->ch.mode == RADIO_MODE_DSTAR && v->dstar.tx_repeater) {
+			radio_dstar_sends_t tx;
+			ui_svc_dstar_sends(&tx);
+			// Keep both the destination and the repeater in view when the TX info row does not fit.
+			ui_dstar_ur_text(&v->dstar, tx.ur, b, false);
+			sb_chr(b, ' ');
+			sb_str(b, tx.rpt1);
+			break;
+		}
+#endif
 		// Where the call goes: a talkgroup with its name ("TG 3100 USA"), a private contact's name, else
 		// "Private 9991234"; another digital mode's target; an analog channel's name
 #if CONFIG_DMR
@@ -408,6 +429,14 @@ uint8_t theme_field(uint8_t id, sbuf_t *b, const theme_ctx_t *c)
 		sb_str(b, TR(STATE_TALKING, "TALKING"));
 		break;
 	case THEME_F_TX_INFO:
+#if CONFIG_DSTAR
+		if (v->ch.mode == RADIO_MODE_DSTAR && v->dstar.tx_repeater) {
+			radio_dstar_sends_t tx;
+			ui_svc_dstar_sends(&tx);
+			sb_str(b, tx.rpt1);
+			break;
+		}
+#endif
 #if CONFIG_DMR
 		if (dmr) {
 			if (tx_named(d)) {	// a named private call: its number, the name line has the name

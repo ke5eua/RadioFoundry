@@ -259,6 +259,7 @@ items = [{ one_of = [
 
 [component.large_talk]
 items = [{ one_of = [
+	{ text = "talk_mode", shrink = 2, overflow = "wrap", lines = 2, size_first = true, when = "dstar" },
 	{ text = "tx_state", color = "tx", shrink = 2, when = "tx_call" },
 	{ text = "tx_word", color = "tx", shrink = 2, when = "tx" },
 	{ text = "deny_reason", color = "warn", shrink = 2, overflow = "wrap", lines = 2, size_first = true, when = "denied" },
