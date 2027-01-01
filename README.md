@@ -6,8 +6,8 @@ Custom multi-mode digital radio firmware and desktop programming software for th
 Maintained by Michael D. Hopwood Jr. (KE5EUA), based on the open-source
 [RadioFoundry project](https://github.com/RadioFoundry/RadioFoundry).
 
-**[Development source on main](https://github.com/ke5eua/RadioFoundry/tree/main)** · **[Download latest release](https://github.com/ke5eua/RadioFoundry/releases/tag/ke5eua-2026.12.31-cps-0.4.24)**
- · [Video](#promotional-video) · [Features](#capabilities-by-radio) · [Screenshots](#screenshots) · [CPS](#desktop-cps-v0424)
+**[Development source on main](https://github.com/ke5eua/RadioFoundry/tree/main)** · **[Download latest release](https://github.com/ke5eua/RadioFoundry/releases/tag/ke5eua-2027.01.01-cps-0.4.30)**
+ · [Video](#promotional-video) · [Features](#capabilities-by-radio) · [Screenshots](#screenshots) · [CPS](#desktop-cps-v0430)
  · [Installation](#installation) · [Building](#build-both-radios)
 
 <a href="https://github.com/ke5eua/RadioFoundry/blob/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/db25d-green.png"><img src="https://github.com/ke5eua/RadioFoundry/raw/9d16e94f600704add6ecd0ef7e56343af2d58957/docs/ux/ke5eua/db25d-green.png" width="320" alt="Radioddity DB25-D / PRO — Night Shift Green"></a>
@@ -33,25 +33,25 @@ Other upstream radios are outside this fork's release scope.
 
 ## Downloads
 
-**Release:** December 31, 2026 · Firmware `fd6d1ade` · Desktop CPS **v0.4.24**
+**Release:** January 1, 2027 · Firmware `699e37a5` · Desktop CPS **v0.4.30**
 
 | Radio | Firmware BIN | JSON manifest |
 |---|---|---|
-| DB25-D / PRO | [Download BIN](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.31-cps-0.4.24/rfoundry-db25d-ke5eua-no-pocsag-fd6d1ade.bin) | [Download JSON](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.31-cps-0.4.24/rfoundry-db25d-ke5eua-no-pocsag-fd6d1ade.json) |
-| DM-32UV | [Download BIN](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.31-cps-0.4.24/rfoundry-dm32-ke5eua-no-pocsag-fd6d1ade.bin) | [Download JSON](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.31-cps-0.4.24/rfoundry-dm32-ke5eua-no-pocsag-fd6d1ade.json) |
+| DB25-D / PRO | [Download BIN](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2027.01.01-cps-0.4.30/rfoundry-db25d-ke5eua-main-699e37a5.bin) | [Download JSON](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2027.01.01-cps-0.4.30/rfoundry-db25d-ke5eua-main-699e37a5.json) |
+| DM-32UV | [Download BIN](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2027.01.01-cps-0.4.30/rfoundry-dm32-ke5eua-main-699e37a5.bin) | [Download JSON](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2027.01.01-cps-0.4.30/rfoundry-dm32-ke5eua-main-699e37a5.json) |
 
 [Historical POCSAG firmware builds (ZIP)](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.29-cps-0.4.15/KE5EUA-RadioFoundry-POCSAG-652b86e2-Firmware.zip) — includes both BIN/JSON pairs,
 feature selections in the manifests, source patch and test report.
 
-| Desktop CPS v0.4.24 | Download |
+| Desktop CPS v0.4.30 | Download |
 |---|---|
-| Linux x86_64 | [AppImage](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.31-cps-0.4.24/KE5EUA-RadioFoundry-CPS-v0.4.24-x86_64.AppImage) |
-| Ubuntu / Debian / Zorin | [DEB](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.31-cps-0.4.24/ke5eua-radiofoundry-cps_0.4.24_all.deb) |
-| Fedora / RPM-based Linux | [RPM](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.31-cps-0.4.24/ke5eua-radiofoundry-cps-0.4.24-1.noarch.rpm) |
-| Windows x64 | [Portable ZIP](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.31-cps-0.4.24/KE5EUA-RadioFoundry-CPS-v0.4.24-Windows-x64.zip) |
-| CPS source | [Source ZIP](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.31-cps-0.4.24/KE5EUA-RadioFoundry-CPS-v0.4.24-Source.zip) |
+| Linux x86_64 | [AppImage](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2027.01.01-cps-0.4.30/KE5EUA-RadioFoundry-CPS-v0.4.30-x86_64.AppImage) |
+| Ubuntu / Debian / Zorin | [DEB](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2027.01.01-cps-0.4.30/ke5eua-radiofoundry-cps_0.4.30_all.deb) |
+| Fedora / RPM-based Linux | [RPM](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2027.01.01-cps-0.4.30/ke5eua-radiofoundry-cps-0.4.30-1.noarch.rpm) |
+| Windows x64 | [Portable ZIP](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2027.01.01-cps-0.4.30/KE5EUA-RadioFoundry-CPS-v0.4.30-Windows-x64.zip) |
+| CPS source | [Source ZIP](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2027.01.01-cps-0.4.30/KE5EUA-RadioFoundry-CPS-v0.4.30-Source.zip) |
 
-[SHA-256 checksums](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.31-cps-0.4.24/SHA256SUMS) · [All releases](https://github.com/ke5eua/RadioFoundry/releases)
+[SHA-256 checksums](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2027.01.01-cps-0.4.30/SHA256SUMS) · [All releases](https://github.com/ke5eua/RadioFoundry/releases)
 
 Use the matching BIN and JSON for your model. The proprietary voice codec is not included.
 
@@ -97,9 +97,9 @@ Use only legally authorized frequencies and equipment. GMRS equipment certificat
 
 [Full firmware feature matrix](#firmware-feature-matrix) · [Radio user manual](docs/user/README.md)
 
-## Desktop CPS v0.4.24
+## Desktop CPS v0.4.30
 
-One desktop application for programming both radios, with light and dark appearance. CPS v0.4.24 recognizes both
+One desktop application for programming both radios, with light and dark appearance. CPS v0.4.30 recognizes both
 new firmware builds and retains compatibility with earlier supported firmware, including v0.4.14.
 
 - Edit channels, zones, contacts, RX groups, DTMF, APRS, DMR IDs and digital mode parameters.
@@ -183,15 +183,15 @@ outside the single-color night themes. MDC supports experimental single-packet I
 
 | Platform | Run or install |
 |---|---|
-| AppImage | `chmod +x KE5EUA-RadioFoundry-CPS-v0.4.24-x86_64.AppImage`, then run it |
-| Ubuntu / Debian / Zorin | `sudo apt install ./ke5eua-radiofoundry-cps_0.4.24_all.deb` |
-| Fedora | `sudo dnf install ./ke5eua-radiofoundry-cps-0.4.24-1.noarch.rpm` |
+| AppImage | `chmod +x KE5EUA-RadioFoundry-CPS-v0.4.30-x86_64.AppImage`, then run it |
+| Ubuntu / Debian / Zorin | `sudo apt install ./ke5eua-radiofoundry-cps_0.4.30_all.deb` |
+| Fedora | `sudo dnf install ./ke5eua-radiofoundry-cps-0.4.30-1.noarch.rpm` |
 | Windows x64 | Extract the entire ZIP and run `KE5EUA-RadioFoundry-CPS.exe` |
 
 See [installation guidance](docs/user/02-installing.md) and [radio-specific instructions](docs/user/23-radios.md).
 For AppImage without FUSE, use `--appimage-extract-and-run`. Windows includes `Smoke-test.cmd`.
 
-## Current release build and test status (fd6d1ade)
+## Current release build and test status (699e37a5)
 
 | Radio | Application bytes | Distributed BIN bytes | Application flash free | Static RAM free |
 |---|---:|---:|---:|---:|
@@ -200,11 +200,11 @@ For AppImage without FUSE, use `--appimage-extract-and-run`. Windows includes `S
 
 POCSAG is omitted from the standard builds, saving 7,648 / 7,680 flash bytes and 6,480 / 6,544 static RAM bytes respectively. Experimental work remains available in repository history.
 
-Both firmware builds and stack checks passed with C-SKY GCC 15.2.0, LTO disabled, and a 128-byte required stack reserve (zero additional bytes at the limiting task). Targeted APRS/MDC/ACARS, repeater, codeplug, settings and CPS regression tests passed. The broader simulator suite has the same 150 failing cases as the previous experimental baseline; no new failing cases were observed.
+Both firmware builds and stack checks passed with C-SKY GCC 15.2.0, LTO disabled, and a 128-byte required stack reserve (zero additional bytes at the limiting task). Targeted APRS/MDC/ACARS, repeater, codeplug, settings and CPS regression tests passed. The APRS-disabled build variants also passed. The broader UI simulator has the same 99 failing cases as the unmodified parent; no new failing cases were observed. LeakSanitizer could not run in the build environment.
 
-The AppImage passed its bundled startup self-test. DEB and RPM application payloads match; RPM digests passed. The Windows ZIP was verified but not executed on Windows. Physical RF testing and native Fedora installation were not performed.
+The AppImage passed its bundled startup self-test. DEB and RPM application payloads match by SHA-256; the RPM metadata was verified. The Windows ZIP was verified but not executed on Windows. Physical RF testing and native Fedora installation were not performed.
 
-See [test results](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2026.12.31-cps-0.4.24/TEST-RESULTS.txt) and the release build-evidence ZIP. Firmware source synced in commit `340055a2`; the binaries retain local build ID `fd6d1ade`.
+See [test results](https://github.com/ke5eua/RadioFoundry/releases/download/ke5eua-2027.01.01-cps-0.4.30/TEST-RESULTS.txt) and the release build-evidence ZIP. Firmware source synced to commit `2567f953`, whose tree matches the tested local build `699e37a5` exactly. The binaries, manifests and CPS retain local build ID `699e37a5`.
 
 ## Firmware feature matrix
 
@@ -340,13 +340,13 @@ The resolved configuration switches shown below include POCSAG disabled. On mean
 C-SKY GCC 15.2.0, Python, Bash, GNU Make and initialized submodules are required. Download the matching JSON manifests and set `RELEASE_DIR` to their directory. See [toolchain setup](docs/dev/building.md).
 
 ```bash
-git clone --branch ke5eua-2026.12.31-cps-0.4.24 https://github.com/ke5eua/RadioFoundry.git
+git clone --branch ke5eua-2027.01.01-cps-0.4.30 https://github.com/ke5eua/RadioFoundry.git
 cd RadioFoundry
 git submodule update --init --recursive
 # Set RELEASE_DIR to the downloaded manifest directory (absolute path).
 for board in db25d dm32; do
-    mapfile -t flags < <(python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); print("\n".join("CONFIG_"+f+"="+v for k,v in (("features","y"),("off","n")) for f in m[k].split(",") if f))' "$RELEASE_DIR/rfoundry-$board-ke5eua-no-pocsag-fd6d1ade.json")
-    make BOARD="$board" LTO=0 GITVERSION=fd6d1ade GITDIRTY= RFOUNDRY_GIT_TIME=1798680733 -j4 "${flags[@]}" all stack-check
+    mapfile -t flags < <(python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); print("\n".join("CONFIG_"+f+"="+v for k,v in (("features","y"),("off","n")) for f in m[k].split(",") if f))' "$RELEASE_DIR/rfoundry-$board-ke5eua-main-699e37a5.json")
+    make BOARD="$board" LTO=0 GITVERSION=699e37a5 GITDIRTY= RFOUNDRY_GIT_TIME=1798827359 -j4 "${flags[@]}" all stack-check
 done
 make -C tests/host run-dstar run-radiofoundry-port run-mdc run-mdc-integration
 ```
